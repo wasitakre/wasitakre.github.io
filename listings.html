@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقاراتنا | وسيطك العقاري</title>
+<meta name="description" content="العقارات المعروضة للبيع عند وسيطك العقاري – حامد رافد الحربي، شقق وأراضٍ في جدة ومكة المكرمة بإعلانات مرخّصة.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="icon" type="image/png" href="app-icon.png">
+<meta name="theme-color" content="#283b49">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141d24);--ink:light-dark(#1d2a34,#eef1f3);--mute:light-dark(#5d6b76,#a7b3bc);
+--navy:#283b49;--gold:#c49537;--goldtx:light-dark(#9a7322,#d9ae55);
+--beige:light-dark(#f6f1e7,#1c2731);--line:light-dark(#e6ddcc,#2c3a46);--card:light-dark(#ffffff,#1a252e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--beige);color:var(--ink);font:16.5px/1.7 "Tajawal",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.2;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-wa{background:#1f9d55;color:#fff}.b-wa:hover{background:#188247}
+.b-line{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:46px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.brand b{display:block;font-size:16px;line-height:1.2}
+.brand span{display:block;font-size:14px;color:var(--goldtx);font-weight:700}
+.hd .back{margin-inline-start:auto;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:10px}
+.hd .back:hover{background:var(--beige)}
+.top{background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px) max(5vw,16px)}
+.top .wrap,.main{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(30px,4vw,44px);font-weight:800}
+.top p{color:#cfd8df;margin:8px 0 0;max-width:60ch}
+.main{padding:24px max(5vw,16px) 90px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{color:var(--mute);font-size:15px;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;background:var(--navy)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:3px 12px}
+.bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:19px;font-weight:800}
+.loc{color:var(--mute);font-size:15px;margin-top:-6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--beige);border-radius:12px;padding:6px 8px;text-align:center}
+.stat small{display:block;color:var(--mute);font-size:12px}
+.stat b{font-size:15px;color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin:0}
+.price{background:var(--navy);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.price b{color:#e6c27a;font-size:20px;font-weight:800}
+.lic{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lic a{color:var(--goldtx);font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+footer{background:var(--navy);color:#cfd8df;padding:30px max(5vw,16px);text-align:center;font-size:15px}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="brand" href="index.html" aria-label="وسيطك العقاري"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAACgCAYAAADpTIkCAAAPX0lEQVR42u2de3Rc1XXGv2/fGcmyjB3X4LoEQgHHmpGNQ0IBS5qRMWBizYwNgTg8SmhoFl00IYRHAm0DyOYVCDSkaSHG5m0WJFUSFkYPBxNA1kgWAqWFYkkOkDZNoNg0JQZkS5p79+4fI/Na2JbG0nhGnO8P/2OtkXR+93x3n6P9AMZQlZXLS+YsTB0Ip3GTN5YfNqvi8KlQW3fQYXNKZ045+oU33ugJ3BKPrWQsP6x/56Aa9EiK3GEz+h+PxhO1bokLGFhWzJgGALjQ1DZEYokfzY2feqhb6oIFlpWpAkCJUC4MzO+IxFJfm71kSalb8gIFtkuqAQg7hLTbQ+/IExXViUVu2QsYGACYGUwVJGMU/CJak1gdrUoc5pa/QIF9wCbNwhS5AB46orHExQsWLC9zGAoU2PttEsDBIP9pe6j/l9FY6iSHooCBvd8mQVaZ6frKeOLuOfGlhzskBQrsg9GkhQD5azHtiMQSlzqbLGBgH4omZ5Hy/T+GdzwVqU6d4vAUMLD3bDIAgePBoDkaS9w/t3rJkQ5TgQL70KHbI+W8QKSjsjZ5+fzFi8sdrgIF9kGbxEwz3jq0M/xUtDZV54AVuN61SfJY06AxEk+ujdYmP+2AFTo4VcAgAp5rAdojseSVFdXLDnDA8rL6GABgpORmk7SDSN4k9J+OxOpSDtg4iiIA0Q7IGYC9KOIBZE42CfJzBNdF48mH5lWlIg7YeEEjta+96ZESLxwP1FbCsJ3i5fB+U5gZCZ4deJqOxpL/MNFtUvaPIxoB4PnWR/+4pb1pBUKMwfRnJJGrTRowA+QNlGBjNJ441QEbR/W1Nr3Ym27+ohlPB+2FXGwS70aTOBqGRyKx5E8qY0sqHbDxBNfe9Mhg6VCtmtYDfFNysUkdtknySwqmI/Hk1UecvHyaAzZO+s0TT2zvSzdfK/BiavYTkjlFk8N5JdMFvLZ0sH9jpCZxugM2jupJr+vpSzedReFpBnue4oE52KRqABjnk/hZNJb8abRm6VwHbDzBbWxa5w9pLcy+A+B/9yGaBMgzDEE6WpNccVQsOd0BGye93LX+rd50042qoRjUHsa+2CTxCQrrM7C2yljyiw7YOGpLx7otve1N5wC2DLBf5RpNZi+VOdeAhmgs8fN5saXzHbDxjCbTLY2qoRPM7EqY7YNNKkh+wUewMRJLXlcMNlmUwIZ329u96abv0ZNqwh4EGVByOXQrAEwjeZUPtEfjqTMB0AEbJ/VubHqpp63pyxRbCsOzuUaT2WMAojD9cTSWeDRau+SzDti4gmtpmbyTJwD6bQO2yT5Fk7LUVFqjscSNhVY+NWGAAUB3d+OO3rbmW8X3asz0fgA52eTwbjuAlL/3AktXxpN/ifrCWKsJBezds1vnYy/3ppu/AvESpta1T4duWIUZHoz8MvFYJJ76nAM2ntFkW+Pj5QOyyEwvM9jruUWTNhxNSgKqrZF46ub5VYtnOmA5qjJed+Ke6s+6uxt39KWbb1OGqs30HoB+zjZJTBHgiiEv3B6Npb6M5cs9B2yEmhNfeng0nrxHlU1i/l6f+F+3Pfaffenmr5Ksg9kmEcnZJgnMBu2ByGs7GivjyeMcsD3omGNSkytjiUtF/Q6S5xvMC9RGXEvdm2564m2//CSYXQzgNcnVJlVBwRI1fSoaT/zjvOOX/qkD9iFF4qlT+ifbk0b5PslZGgQgqKP9nN93NuzsSTf/MwJUm+ldIDO52aQCxsmAXOaHtb0ivvQrCxcuDH3sgc1dtOTIaCxxHzRoJnC8aZA9L+3r2W1T8297080XeIrPm1k6p2gSu9LL7UiB3rstmNIcqVm64GMJbP7ixeXReOJbQUY6SPkrAN5wGveYanNH81P+FD3ZNLjIgN/vi02CWAwGT0Zjidsqqpcd/LEBFq2pq8vsLHkakFsIzBwuAhw3vbx+/WBfe8vtHsPVCv0RKYO52yTKKN4lpP/IWJdOhQoNVCRWNweUq03tHBJimt/eLJvbHv0dgK9Fa5MPW4DrKVILs1FacNYmjTbrrdJt3oTcYZULF06JxJJXwpgW8FzAZDzsbxSXym3y5uTFgP4tgP/O5dBNQzAhLTESq0tZUN5K8iYSB6kWRsejnp6God62llUlPqthdjvAnGyy6C2Rlg3FK6qXVQiDeoOdCTLv9jdSPd/Z9CqAiyprUj82s5UUOdHMgDGIVIsj89dscjSWvELEb4fwbNj+tb8R77j2xvTknZ9cYtALCPxh1OkJxQhsOPStBnCzATMKdVdht3eTqzN9bS13qdlm7gdg+ytKFDNFkYvutt7JAXPA8ldEhv3xjnDAcqrS9ACz182s10ErYGDZQykVGjxcIqFqEI25pGRPZIUKw/0IUABYN2gretMtjQAQjSXCDlGBARPxoKpvEHZruGzo9hc2bOh3WAoQGEVgZoGqPUSP1/VubHrJ4ShAYLvsz0yfFeCanvam9Q5DgQIT8WCmW0m7JTwps8rZX4ECowhMNTCztaJ6/eb0+lfc0hcgsF19N1TtGYh3TW9b4+NuyQsUGMWDqb1uZjeXD3B1d3fjDrfchQiMKAXom+kDFgpft6X10f9yy1ygwCaFxVOwzcjVfW1Nzv4KHVjPodO2Y9u2s9Da6rulLQZLbGhw88Lc38OcHDAHzGlCA+u64y8q6uuL/GEx6AiOOFb2zjuDRQuse82C2c+tWfBwQO+HK1eiaNOmKmpSS4Wcs6d8+2yiKWf2l80a05qxvAD79wfml3etWvDtjG8dJWHvLDN4xQhqXlUqEo0nHyL1URB/NoLM3ykkVm8NprREqlNVRXH5++ya4xODO3itJzwmCICBIYUBVkygZh+3ZGq4xLsogF4GyAyYjvAXMJgaKHIyRGsiNck1Zt7NWzrWvVZwwJ5ZfewcM6n3fZ4lQhnIZB3Q84orqaaiNrmMateS/Iy91+Ioh1kyLBPhxWqZUyOxuhvKd267r7u7O7PfgaXvqj4gHNjXLbDLQyEeOBgoAr+oNhQAoDK2rFIR1FNtOUDue0XNcAcC8jCQq/vLZp1dWZO6pqe9Mb3fgHWtWrBUg2ClJ/LZjGbtr9h0xMknTysZLL1YLXMp6U0fHkg3prNkYAaKLDLTDdFY8m6/BN996cmmV/MG7Lk7qyKBWX1gOFNIFiMoAJhbmzhdB7iC5FEKYjwLNYardSYJ5eveoC6rqEnd4B1cdm9PQ8PQuAHrXHvcVG8Hv+HDLg15nOFnFEERXvtGqpLz6GGlqp0OvDtUFXkbuUUeSmKVvb7j7Gg8cU1vW/PGMQfWeWfVaei3lfQ4X33DgF98u+qoWHK6b7jEYN8EZdpY29/obDIARRaa2oZILHmPx9CNw/XW+wbs31YfOzeDUH2gtlxYnO+pbFCRXJ6B1YvI3Fyjv3GyyRIhLwzMT0XiqZt2ytt3/7a1dWDUwJ6785hpvoUvGVT7pudhugbjUHGdj/dUTfIzgdgKMzuNYG72tyvffwQlsyRH3QRm2CYPIfgvZUH5WXNrE9ds3tj81IiBdd1ZfYZvuiLkcd6QD/hFuKsqFy6fopl3rgyIiwmZahbkZH/ZXJVgKwAP5IF7hmZvm+JN8bxP6SjtNtv2LwBFYoHaL6KxunuNk1bInnfVgqM6V1X9XE1/SmLewJBC1YrSAoPMOxGKXAXY1Fzsb1ehhmmw1jOrAfAfe6qsyf4ft6oXOkHNbgHRn3ujFgtDvL+BDiz+yE/oWLPgT7ruXHCtr2jzBF8IAkPGL05QH3pq/dFW/pPcVf70rMJSfe0t523uWP+KjcydvEF563/60k1XeCKLAKwnJae6N1MFSZMPnsXBrlXHnxlStInwagWmDWYUxY8KuWcqA1tV7VvhtzKLft3e0jLazygfBrt5Y+OzvbMmpwA7z4CXchqS8P532DOrq4/uUl1pxDIYMJTDe0qEw95b3KCymcrw1exBT/X6zR1jlKnc0BD0Amtnx5asDxsvh+Eiilc+GosOPXP/sTO407vUVL8hwqlDOewoEigJCYZ8fdNgk0iWFSs0koChE8L6vnHKVH45vf4NAH8Xiaf+FbCVBBMGG9ELTjgUWhYKyXcCxdRc7C8cIoRQU9wHyEkEtkqRlrlSBAZrmOZPPrEvD2nlfW2Nv+ptazoVxM0j7WUlpuYN+Qod5ZbwhCgtEQDWJWTyuAs3nf+HrUNbAHpAsTbeIEzxSmdnw848fls1Y9+ILVEIC2x09lcaFvi+bVXT7x0Cf9UnL+zeAQBlZSj6Elcy/38N5yguMEZ1NVUSEqiqr4E9KCWh6477avo3cEJBZv6GPAKwTV4I9cde0LnBLV0BAwuHBKb2w4NKS688/Pz3LiKdChSYEDDhJgeruBJJXc8Ml6rt5IA5YE4OmJMD5oA5OWBODpgD5uSAOTlgDpiTA+bkgDlNDGAMsPdeGIpBuOZgKID+JiYaklMqq5OfNhg/OsklMBXMhhkdsP0/EyoM2g8sW3ywG6ghEAabAEnnoYlgE9n6K3PvMCcHzMkBc8CcHDAnBwwu87cQT1lhES+/s8wCLXHAcr7FCBr8gK9A/TwVagEEn3PAclRfen0rgFZnhO4d5oA5OWBODpgD5uSAOTlgcDcdeVF9PeQELMzrQ/U0WrWQx4wUNLDkwVWXGQbO8/38ND8NheAt1gX3rkTnbQ4Ycmo5/alJk7yjBiw/D/ykEoE/oIc4S0Sud4kIMr4hM5reSvsgzzcAFrigw8kBc8CcHDAnB8wdnCfCL+EJ99qg2gwIirTn/gQrhoDB7BUDBvYCrAzAEdhdAr4Dhny0e4UQQ57IOZOnb39+T1/b/3+fOAYWbDRDqJjbtE8IS1SVoXlf6tnjoLTOO2JDYAAXdBTCTvP2XvdFUcJFiU4OmJMD5oA5OWBOYw3MOLS3L+l5dfvA/qj81kyw15YOAXVwP1TM29yZrXuf40IbwliewwI1wOzzXWuqppl99NgkMZgZyjJqB+TtYJq95vBCITmna03V73b3s5FUC/Dnvhnz9ThZ9p+pL75Wd1FlDQdMhLspqFfAakY6dG1EwPzAEPZ4PoHzdzsOkAAtWwKieSKWXRSGAF7Fd+dO7r4/RF5vOLLf7ECI9wPb+7wy2AjTIEZ805EJDAgK805nqICHfo/1fGgXdLgo0ckBc3LAHDAnB8zpI8J6EvSEeTujeEL4xAhnFpOeEJ4wbz+bcKQpBBSQOU07R47zpU3BEIGnIXZuOE93AALQo7w+oq/1QmsBfS4cyls1iXgh2TzCW6eVNJnJfF3F0egTm/4fxCce6F15Eg8AAAAASUVORK5CYII=" alt="شعار حامد رافد الحربي"><div><b>حامد رافد الحربي</b><span>وسيطك العقاري</span></div></a>
+  <a class="back" href="index.html">← الرئيسية</a>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <h1>عقاراتنا المعروضة للبيع</h1>
+  <p>شقق وأراضٍ في جدة ومكة المكرمة، كل إعلان مرخّص من الهيئة العامة للعقار. للتفاصيل والمعاينة تواصل معنا على واتساب.</p>
+</div></section>
+
+<main class="main">
+  <div class="filters" role="group" aria-label="تصفية العقارات">
+    <button type="button" data-f="all" aria-pressed="true">الكل</button>
+    <button type="button" data-f="جدة" aria-pressed="false">جدة</button>
+    <button type="button" data-f="مكة المكرمة" aria-pressed="false">مكة المكرمة</button>
+    <button type="button" data-f="شقة" aria-pressed="false">شقق</button>
+    <button type="button" data-f="أرض" aria-pressed="false">أراضٍ</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="cards" id="cards"></div>
+</main>
+
+<footer>
+  <p><b style="color:#fff">حامد رافد الحربي – وسيطك العقاري</b></p>
+  <p>رخصة فــ FAL ــال 1100005350</p>
+  <p>أبو نواف | 0555320697 | info@wasitakre.com</p>
+</footer>
+
+<script>
+{
+const WA='966555320697';
+const L=[{"id": "88137718", "type": "شقة", "beds": 4, "baths": 3, "area": 135, "price": 550000, "district": "الصفا", "city": "جدة", "front": "شمالية", "lic": "1200026730", "img": "10410211", "elan": "https://eservicesredp.rega.gov.sa/public/OfficesBroker/ElanDetails/cd337592-ae85-4a4a-a9cc-01b97da128c9", "note": "مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح"}, {"id": "88137483", "type": "شقة", "beds": 4, "baths": 3, "area": 125, "price": 520000, "district": "الصفا", "city": "جدة", "front": "شمالية", "lic": "1200026730", "img": "10415131", "elan": "https://eservicesredp.rega.gov.sa/public/OfficesBroker/ElanDetails/49a7c958-a96a-449c-a156-f91197beda93"}, {"id": "88096113", "type": "شقة", "beds": 4, "baths": 3, "area": 133, "price": 629000, "district": "الصفا", "city": "جدة", "front": "شمالية", "lic": "1100005350", "img": "10415636", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08def447-b32e-4a5f-8c72-3b99eaf6f2cb"}, {"id": "88137544", "type": "شقة", "beds": 5, "baths": 4, "area": 189, "price": 850000, "district": "الصفا", "city": "جدة", "front": "شمالية", "lic": "1200026730", "img": "10414983", "elan": "https://eservicesredp.rega.gov.sa/public/OfficesBroker/ElanDetails/1e49aab1-cac7-45d5-9d94-d9efc6314f8f"}, {"id": "88096809", "type": "شقة", "beds": 2, "baths": 2, "area": null, "price": 330000, "district": "الصفا", "city": "جدة", "front": "", "lic": "1100005350", "img": "10415402", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08def448-e9f7-4f64-88eb-62495f30e90a"}, {"id": "88137459", "type": "شقة", "beds": 3, "baths": 4, "area": 109, "price": 570000, "district": "السلامة", "city": "جدة", "front": "جنوبية", "lic": "1200026730", "img": "10415273", "elan": "https://eservicesredp.rega.gov.sa/public/OfficesBroker/ElanDetails/9f3bc9bb-73f7-4907-b1a3-35d90176a566"}, {"id": "88096298", "type": "شقة", "beds": 4, "baths": 3, "area": null, "price": 620000, "district": "السلامة", "city": "جدة", "front": "شرقية", "lic": "1100005350", "img": "10415617", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08def550-3a9f-423b-8034-8f0780b03b4d"}, {"id": "87988119", "type": "شقة", "beds": 3, "baths": 3, "area": 100, "price": 530000, "district": "السلامة", "city": "جدة", "front": "شرقية", "lic": "1100005350", "img": "9378498", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08deb055-7c1b-4774-8f5e-5e3ae928d96c", "note": "مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل"}, {"id": "87987764", "type": "شقة", "beds": 3, "baths": 4, "area": 111, "price": 540000, "district": "السلامة", "city": "جدة", "front": "شرقية", "lic": "1100005350", "img": "9373780", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08deb054-edcb-4b4b-8cf0-95d736f39c7f", "note": "مجلس ومدخلين، تكييف سبليت، غاز مركزي"}, {"id": "87969888", "type": "شقة", "beds": 4, "baths": 3, "area": 126, "price": 410000, "district": "البوادي", "city": "جدة", "front": "شرقية", "lic": "1100005350", "img": "9116242", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08dea4f5-ca6e-49db-8225-9dd2e4d08b6a"}, {"id": "87973233", "type": "شقة", "beds": 5, "baths": 3, "area": 256, "price": 893000, "district": "البوادي", "city": "جدة", "front": "شرقية", "lic": "1100005350", "img": "9117946", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08dea4f5-ff40-4584-877e-eb13f3d622f2"}, {"id": "88096646", "type": "شقة استوديو", "beds": 0, "baths": null, "area": null, "price": 440000, "district": "البوادي", "city": "جدة", "front": "غربية", "lic": "1100005350", "img": "10415531", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08def53d-a3a0-4afe-8dae-60067ea7c5f3"}, {"id": "88072572", "type": "أرض سكنية تجارية", "beds": null, "baths": null, "area": 1200, "price": 2500000, "district": "المقام", "city": "مكة المكرمة", "front": "جنوبية", "lic": "1100005350", "img": "10176203", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08dedce8-b4bb-4d01-8241-87cf0ec551da", "note": "عليها رخصة بناء"}, {"id": "88034857", "type": "أرض سكنية", "beds": null, "baths": null, "area": 615, "price": 1150000, "district": "الفلق الجديد", "city": "مكة المكرمة", "front": "جنوبية", "lic": "1100005350", "img": "9733532", "elan": "https://eservicesredp.rega.gov.sa/public/IndividualBroker/ElanDetails/08dedb6e-ddae-4f3f-887b-e496414f1631", "note": "مخطط ولي العهد، على شارع عرض 25 م"}];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const fallback="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><circle cx="320" cy="70" r="30" fill="#c49537" opacity=".85"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
+const bayut=id=>`https://www.bayut.sa/${encodeURI('العقار/تفاصيل-'+id+'.html')}`;
+function title(o){
+  if(o.type.startsWith('أرض'))return `${o.type} للبيع في حي ${o.district}`;
+  if(!o.beds)return `${o.type} للبيع في حي ${o.district}`;
+  return `${o.type} ${o.beds} غرف للبيع في حي ${o.district}`;
+}
+function card(o){
+  const t=title(o);
+  const stats=[];
+  if(o.beds)stats.push(['الغرف',o.beds]);
+  if(o.baths)stats.push(['دورات المياه',o.baths]);
+  if(o.area)stats.push(['المساحة',fmt(o.area)+' م²']);
+  if(o.front)stats.push(['الواجهة',o.front]);
+  const msg=encodeURIComponent(`السلام عليكم، أبغى تفاصيل: ${t}، ${o.city} – بسعر ${fmt(o.price)} ريال (رقم الإعلان ${o.id})`);
+  return `<article class="card"><div class="ph"><img loading="lazy" src="https://images.bayut.sa/thumbnails/${o.img}-800x600.jpeg" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"><span class="badge">للبيع</span></div>
+  <div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div>
+  <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
+  ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
+  <div class="price"><span>السعر</span><b>${fmt(o.price)} ريال</b></div>
+  <div class="lic"><span>رخصة فال: ${esc(o.lic)}</span><a href="${o.elan}" target="_blank" rel="noopener">التحقق من ترخيص الإعلان</a></div>
+  <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">اطلب التفاصيل</a><a class="btn b-line" href="${bayut(o.id)}" target="_blank" rel="noopener">الصور في بيوت</a></div>
+  </div></article>`;
+}
+const box=document.getElementById('cards'),cnt=document.getElementById('count');
+function show(f){
+  const list=L.filter(o=>f==='all'||o.city===f||(f==='شقة'&&o.type.startsWith('شقة'))||(f==='أرض'&&o.type.startsWith('أرض')));
+  box.innerHTML=list.map(card).join('');
+  cnt.textContent=`${list.length} عقار`;
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  show(b.dataset.f);
+}));
+show('all');
+}
+</script>
+</body>
+</html>
