@@ -62,9 +62,9 @@ nav a:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .pill{display:inline-block;background:rgba(196,149,55,.18);color:#e6c27a;border:1px solid rgba(196,149,55,.45);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700}
 .ticker{margin:0 calc(-1*max(5vw,16px)) clamp(14px,2vw,24px);overflow:hidden;direction:ltr;border-block:1px solid rgba(255,255,255,.14)}
 .ticker h1{margin:0;white-space:nowrap;font-family:"Noto Kufi Arabic","Tajawal",sans-serif;font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.9;color:#fff}
-.ticker h1 span.mv{display:inline-block;direction:rtl;padding-left:100%;animation:tk 16s linear infinite}
+.ticker h1 span.mv{display:inline-block;direction:rtl;padding-inline:24px;animation:tk 16s linear infinite}
 .ticker h1 em{font-style:normal;color:#e6c27a}
-@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes tk{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 @media (prefers-reduced-motion:reduce){.ticker{direction:rtl}.ticker h1{white-space:normal}.ticker h1 span.mv{animation:none;padding-left:0}}
 .hero p{color:#cfd8df;font-size:18px;margin:0 0 26px;max-width:46ch}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
