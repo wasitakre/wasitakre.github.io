@@ -155,7 +155,7 @@ footer p{margin:14px 0 0;font-size:15px}
 .live .hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .live .hd2 a{color:var(--goldtx);font-weight:700}
 .rail{margin-top:22px;overflow:hidden;direction:ltr}
-.track{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite;padding-inline:8px}
+.track{display:flex;align-items:stretch;gap:16px;width:max-content;animation:slide 70s linear infinite;padding-inline:8px}
 .rail:hover .track,.rail.hold .track{animation-play-state:paused}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .lc{direction:rtl;width:260px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -163,13 +163,13 @@ footer p{margin:14px 0 0;font-size:15px}
 .lc .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .lc .badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px}
 .lc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.lc h3{font-size:17px;font-weight:800;margin:0;line-height:1.4}
-.lc .loc{color:var(--mute);font-size:14px;margin-top:-4px}
-.lc .st{display:flex;gap:6px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.lc .st span{background:var(--beige);border-radius:8px;padding:2px 8px}
-.lc .pr{background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
+.lc h3{font-size:17px;font-weight:800;margin:0;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .loc{color:var(--mute);font-size:14px;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .st{display:flex;gap:6px;font-size:13px;color:var(--mute);flex-wrap:nowrap;overflow:hidden;min-height:24px}
+.lc .st span{background:var(--beige);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.lc .pr{margin-top:auto;background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
 .lc .pr b{color:#e6c27a;font-size:18px;font-weight:800;white-space:nowrap}
-.lc .btn{min-height:42px;margin-top:auto}
+.lc .btn{min-height:42px;margin-top:0}
 @media (prefers-reduced-motion:reduce){.rail{overflow-x:auto;scroll-snap-type:x mandatory}.track{animation:none}.lc{scroll-snap-align:start}}
 .fl{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 .me{background:var(--bg);padding:clamp(40px,6vw,88px) max(5vw,16px)}

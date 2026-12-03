@@ -47,18 +47,18 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:3px 12px}
 .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:19px;font-weight:800}
+.card h3{font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc{color:var(--mute);font-size:15px;margin-top:-6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat{background:var(--beige);border-radius:12px;padding:6px 8px;text-align:center}
 .stat small{display:block;color:var(--mute);font-size:12px}
 .stat b{font-size:15px;color:var(--ink)}
 .note{color:var(--mute);font-size:14px;margin:0}
-.price{background:var(--navy);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.price{margin-top:auto;background:var(--navy);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .price b{color:#e6c27a;font-size:20px;font-weight:800}
 .lic{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .lic a{color:var(--goldtx);font-weight:700}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 footer{background:var(--navy);color:#cfd8df;padding:30px max(5vw,16px);text-align:center;font-size:15px}
 footer p{margin:6px 0}
 </style>
