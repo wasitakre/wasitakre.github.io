@@ -57,16 +57,18 @@ nav a:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 
 /* hero */
 .hero{background:var(--navy);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px) 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
 .hero .txt{padding-bottom:clamp(36px,5vw,72px)}
 .pill{display:inline-block;background:rgba(196,149,55,.18);color:#e6c27a;border:1px solid rgba(196,149,55,.45);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700}
-.ticker{margin:0 calc(-1*max(5vw,16px)) clamp(14px,2vw,24px);overflow:hidden;direction:ltr;border-block:1px solid rgba(255,255,255,.14)}
+.ticker{position:relative;margin:0 calc(-1*max(5vw,16px)) clamp(14px,2vw,24px);overflow:hidden;direction:ltr;border-block:1px solid rgba(255,255,255,.14)}
 .ticker h1{margin:0;white-space:nowrap;font-family:"Noto Kufi Arabic","Tajawal",sans-serif;font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.9;color:#fff}
-.ticker h1 span.mv{display:inline-block;direction:rtl;padding-inline:24px;animation:tk 16s linear infinite}
+.ticker h1 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ticker h1 .trk{display:inline-flex;width:max-content;animation:tk 30s linear infinite}
+.ticker h1 span.mv{display:inline-block;direction:rtl;padding-inline:40px}
 .ticker h1 em{font-style:normal;color:#e6c27a}
 .ticker .hs{display:inline-block;width:1.15em;height:1.05em;vertical-align:-.12em;margin-inline-start:.25em}
-@keyframes tk{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
-@media (prefers-reduced-motion:reduce){.ticker{direction:rtl}.ticker h1{white-space:normal}.ticker h1 span.mv{animation:none;padding-left:0}}
+@keyframes tk{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.ticker h1 .trk{animation:none}}
 .hero p{color:#cfd8df;font-size:18px;margin:0 0 26px;max-width:46ch}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .b-line{color:#fff}
@@ -188,7 +190,7 @@ footer p{margin:14px 0 0;font-size:15px}
   <nav aria-label="القائمة"><a href="#services">خدماتنا</a><a href="#all">عروضنا</a><a href="listings.html">كل عقاراتنا</a><a href="#request">اطلب عقارك</a><a href="#why">لماذا نحن</a><a href="#contact">تواصل معنا</a></nav>
 </div></header>
 
-<section class="hero" id="top"><div class="ticker"><h1><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span></h1></div><div class="wrap">
+<section class="hero" id="top"><div class="ticker"><h1><span class="sr">من البحث إلى التملّك، نرافقك في كل خطوة ونختار لك الأفضل</span><span class="trk" aria-hidden="true"><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span><span class="mv">من البحث إلى التملّك … <em>نرافقك في كل خطوة ونختار لك الأفضل</em> <svg class="hs" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 22L24 5l20 17" fill="none" stroke="#e6c27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v21h30V19L24 7z" fill="#f4efe4"/><rect x="20" y="27" width="9" height="13" rx="1.5" fill="#c49537"/><rect x="12" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="31" y="23" width="6" height="6" rx="1" fill="#283b49"/><rect x="33" y="8" width="5" height="9" fill="#e6c27a"/></svg></span></span></h1></div><div class="wrap">
   <div class="txt">
     <span class="pill">وسيط عقاري مرخّص من الهيئة العامة للعقار</span>
     <p>وسيطك العقاري يرحّب بعروضكم وطلباتكم العقارية من الملاك مباشرة أو عن طريق الوكلاء. بيع وشراء الشقق والفلل والعمائر والأراضي.</p>
@@ -196,6 +198,38 @@ footer p{margin:14px 0 0;font-size:15px}
     <div class="facts"><div><b>جدة ومكة المكرمة</b>نطاق عملنا</div><div><b>بيع وشراء</b>تخصصنا</div><div><b>متاح طوال الأسبوع</b>للتواصل</div></div>
   </div>
 
+  <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="رسم لعمائر جدة على البحر">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4757"/><stop offset="1" stop-color="#3b5566"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f73"/><stop offset="1" stop-color="#173f4d"/></linearGradient>
+      <linearGradient id="bF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4efe4"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient>
+      <linearGradient id="bS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c7bba4"/><stop offset="1" stop-color="#b3a68c"/></linearGradient>
+      <pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="11" height="14" rx="1.5" fill="#283b49" opacity=".78"/></pattern>
+      <pattern id="winG" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="11" height="14" rx="1.5" fill="#c49537" opacity=".9"/></pattern>
+    </defs>
+    <rect width="600" height="440" fill="url(#sky)"/>
+    <circle class="sun" cx="470" cy="96" r="46" fill="#c49537" opacity=".9"/>
+    <circle cx="470" cy="96" r="70" fill="#c49537" opacity=".12"/>
+    <!-- far skyline -->
+    <g fill="#425e70"><rect x="20" y="210" width="50" height="150"/><rect x="80" y="180" width="38" height="180"/><rect x="540" y="200" width="44" height="160"/><rect x="128" y="226" width="30" height="134"/><path d="M372 360V150l12-30 12 30v210z"/></g>
+    <!-- building 1 (gold accent) -->
+    <path d="M110 360V250l52-30v140z" fill="url(#bS)"/><path d="M162 360V220l70 30v110z" fill="url(#bF)"/>
+    <rect x="172" y="258" width="52" height="96" fill="url(#winG)"/>
+    <!-- building 2 tall, logo slope -->
+    <path d="M240 360V110l60-34v284z" fill="url(#bS)"/><path d="M300 360V76l96 56v228z" fill="url(#bF)"/>
+    <path d="M300 76l96 56" stroke="#c49537" stroke-width="5"/>
+    <rect x="310" y="140" width="78" height="214" fill="url(#win)"/>
+    <!-- building 3 -->
+    <path d="M404 360V214l40-22v168z" fill="url(#bS)"/><path d="M444 360V192l78 36v132z" fill="url(#bF)"/>
+    <rect x="452" y="236" width="62" height="118" fill="url(#win)"/>
+    <!-- palms -->
+    <g stroke="#1d3340" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 372c4-30 2-52-6-70"/><path d="M556 372c-3-26-1-46 6-62"/></g>
+    <g fill="#1d3340"><path d="M64 302c-20-8-36-2-44 8 14-4 28-2 44-8Zm0 0c10-18 28-22 40-18-14 4-26 8-40 18Zm0 0c-8-16-24-24-38-22 14 6 24 12 38 22Zm0 0c22-2 34 8 38 18-12-8-24-12-38-18Z"/><path d="M562 310c-18-8-32-2-40 8 12-4 26-2 40-8Zm0 0c10-16 26-20 36-16-12 4-24 8-36 16Zm0 0c-6-14-20-22-32-20 12 6 22 12 32 20Z"/></g>
+    <!-- corniche + sea -->
+    <rect y="360" width="600" height="14" fill="#c49537"/>
+    <rect y="374" width="600" height="66" fill="url(#sea)"/>
+    <g stroke="#7fb1c0" stroke-width="2" opacity=".5" stroke-linecap="round"><path d="M40 398h60M180 412h90M360 400h70M480 418h80M90 428h50"/></g>
+  </svg>
 </div></section>
 
 <section class="live" id="all"><div class="wrap">
@@ -330,6 +364,7 @@ tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hi
 rl.addEventListener('touchstart',()=>rl.classList.add('hold'),{passive:true});
 rl.addEventListener('touchend',()=>setTimeout(()=>rl.classList.remove('hold'),2500),{passive:true});
 }
+
 const $=id=>document.getElementById(id);
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 function build(){
