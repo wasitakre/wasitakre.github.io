@@ -137,7 +137,8 @@ textarea{min-height:90px;resize:vertical}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:30px}
 .ci{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;display:block}
 .ci small{color:var(--mute);display:block;font-size:14px}
-.ci b{font-size:19px;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.ci b{font-size:19px;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;max-width:100%;overflow-wrap:anywhere}
+.ci b.wr{direction:rtl;display:block}
 footer{background:var(--navy);color:#cfd8df;padding:36px max(5vw,16px) 90px;text-align:center}
 footer .lg{background:#fff;border-radius:18px;display:inline-block;padding:14px 22px 10px}
 footer .lg img{height:92px;width:auto;display:block;margin:0 auto}
@@ -299,7 +300,7 @@ footer p{margin:14px 0 0;font-size:15px}
     <a class="ci" href="https://wa.me/966555320697" target="_blank" rel="noopener"><small>واتساب</small><b>0555320697</b></a>
     <a class="ci" href="tel:+966555320697"><small>اتصال</small><b>+966 55 532 0697</b></a>
     <a class="ci" href="mailto:info@wasitakre.com"><small>البريد الإلكتروني</small><b>info@wasitakre.com</b></a>
-    <div class="ci"><small>الموقع</small><b style="direction:rtl">جدة، المملكة العربية السعودية</b></div>
+    <div class="ci"><small>الموقع</small><b class="wr">جدة، السعودية</b></div>
   </div>
 </div></section>
 
