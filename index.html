@@ -103,6 +103,21 @@ nav a:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .svc .ic svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2}
 .svc h3{font-size:20px;font-weight:800;margin-bottom:6px}
 .svc p{margin:0;color:var(--mute)}
+/* alternating service card colours */
+.grid .svc:nth-child(4n+1){background:#283b49}
+.grid .svc:nth-child(4n+1) .ic{background:#c49537}
+.grid .svc:nth-child(4n+1) .ic svg{stroke:#283b49}
+.grid .svc:nth-child(4n+1) h3{color:#fff}
+.grid .svc:nth-child(4n+1) p{color:#cfd8df}
+.grid .svc:nth-child(4n+2){background:#c49537}
+.grid .svc:nth-child(4n+2) h3{color:#1d2a34}
+.grid .svc:nth-child(4n+2) p{color:#2b3a45}
+.grid .svc:nth-child(4n+3){background:#f6f1e7}
+.grid .svc:nth-child(4n+3) h3{color:#1d2a34}
+.grid .svc:nth-child(4n+3) p{color:#5d6b76}
+.grid .svc:nth-child(4n+4){background:#fff;border:2px solid #c49537}
+.grid .svc:nth-child(4n+4) h3{color:#1d2a34}
+.grid .svc:nth-child(4n+4) p{color:#5d6b76}
 
 /* offers */
 .offers{background:var(--beige)}
@@ -179,7 +194,7 @@ footer p{margin:14px 0 0;font-size:15px}
 .socf a{width:48px;height:48px;border-radius:50%;border:1.5px solid #c49537;color:#e6c27a;display:grid;place-items:center;transition:background .15s}
 .socf a:hover{background:rgba(196,149,55,.18)}
 .socf svg{width:22px;height:22px}
-.fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:#1f9d55;border:2px solid #e6c27a;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab{position:fixed;inset-inline-end:14px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:#1f9d55;border:2px solid #e6c27a;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 .fab svg{width:24px;height:24px;fill:#e6c27a}
 @media(prefers-reduced-motion:no-preference){.sun{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.65}}}
 
