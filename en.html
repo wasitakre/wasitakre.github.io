@@ -225,6 +225,10 @@ footer p{margin:14px 0 0;font-size:15px}
 .me .rl{font-size:14.5px;margin:2px 0 8px}
 .me .bio{font-size:15.5px;line-height:1.6}
 .me .kick{font-size:13px}
+
+/* compact request */
+.req .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:18px}
+.req h2{text-align:center}
 </style>
 </head>
 <body>
@@ -272,11 +276,6 @@ footer p{margin:14px 0 0;font-size:15px}
 <section class="band req" id="request"><div class="wrap">
   <div>
     <h2>Send your request in a minute</h2>
-    <ol class="steps">
-      <li><div><b>Choose your request type</b><br><span class="note">Buy a property, or list yours for sale.</span></div></li>
-      <li><div><b>Add the details</b><br><span class="note">City, district, size and price.</span></div></li>
-      <li><div><b>Send on WhatsApp</b><br><span class="note">We reply and start searching or marketing.</span></div></li>
-    </ol>
   </div>
   <form id="f" novalidate>
     <div class="seg" role="radiogroup" aria-label="Request type">
