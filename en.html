@@ -295,16 +295,17 @@ footer p{margin:14px 0 0;font-size:15px}
     </div>
     <div class="row">
       <div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name"></div>
+      <div class="f"><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></div>
+    </div>
+    <div class="row">
       <div class="f"><label for="ty">Property type</label><select id="ty"><option>Apartment</option><option>Villa</option><option>Floor</option><option>Building</option><option>Land</option></select></div>
-    </div>
-    <div class="row">
       <div class="f"><label for="ct">City</label><select id="ct"><option>Jeddah</option><option>Makkah</option></select></div>
-      <div class="f"><label for="hy">District</label><input id="hy" placeholder="e.g. Al-Naeem"></div>
     </div>
     <div class="row">
+      <div class="f"><label for="hy">District</label><input id="hy" placeholder="e.g. Al-Naeem"></div>
       <div class="f"><label for="ar">Area (m²)</label><input id="ar" inputmode="numeric" placeholder="e.g. 120"></div>
-      <div class="f"><label for="pr" id="prl">Budget (SAR)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
     </div>
+    <div class="f"><label for="pr" id="prl">Budget (SAR)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
     <div class="f" id="payw"><label for="pay">Payment method</label><select id="pay"><option>Bank financing</option><option>Subsidized bank financing</option><option>Cash</option></select></div>
     <div class="f"><label for="nt">More details</label><textarea id="nt" placeholder="Number of rooms, floor, front or back unit…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -401,14 +402,15 @@ function build(){
  $('hy').placeholder=sell?'Property district':'e.g. Al-Naeem';
  const L=[`Hello, ${sell?'I have a property for sale':'I have a purchase request'} via the Wasitak Real Estate website:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
- add('Name',$('nm').value);add('Property type',$('ty').value);add('City',$('ct').value);add('District',$('hy').value);
+ add('Name',$('nm').value);add('Mobile',$('ph').value);add('Property type',$('ty').value);add('City',$('ct').value);add('District',$('hy').value);
  add('Area',$('ar').value?$('ar').value+' m²':'');add(sell?'Asking price':'Budget',$('pr').value?'SAR '+$('pr').value:'');
  if(!sell)add('Payment method',$('pay').value);add('More details',$('nt').value);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`;
 }
 $('f').addEventListener('input',build);$('f').addEventListener('change',build);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('send').addEventListener('click',e=>{if(!$('hy').value.trim()){e.preventDefault();$('er').textContent='Please enter the district so we can serve you more accurately.';$('hy').focus()}else $('er').textContent=''});
+const SAVE='https://script.google.com/macros/s/AKfycbzlzjtLo9GfHTdQBujx9Fs2iD1VXGhSXjNoZNzuS7w59wk7uQc0ai7uwx0Et204svSW/exec';
+$('send').addEventListener('click',e=>{const er=$('er');er.style.color='';const p=$('ph').value.replace(/[^\d]/g,'');if(p.length<9){e.preventDefault();er.textContent='Please enter your mobile number so we can reach you.';$('ph').focus();return}if(!$('hy').value.trim()){e.preventDefault();er.textContent='Please enter the district so we can serve you more accurately.';$('hy').focus();return}const sell=mode()==='sell';const d={mode:mode(),name:$('nm').value.trim(),phone:$('ph').value.trim(),type:$('ty').value,city:$('ct').value,district:$('hy').value.trim(),area:$('ar').value.trim(),price:$('pr').value.trim(),pay:sell?'':$('pay').value,notes:$('nt').value.trim()};try{fetch(SAVE,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})}catch(_){}er.style.color='#1f7a4d';er.textContent='Request received ✓ Hamed will contact you shortly.'});
 document.querySelectorAll('[data-mode=sell]').forEach(a=>a.addEventListener('click',()=>{$('m-sell').checked=true;build()}));
 build();
 }

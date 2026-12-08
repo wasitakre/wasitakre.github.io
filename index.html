@@ -295,16 +295,17 @@ footer p{margin:14px 0 0;font-size:15px}
     </div>
     <div class="row">
       <div class="f"><label for="nm">الاسم</label><input id="nm" autocomplete="name"></div>
+      <div class="f"><label for="ph">رقم الجوال</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
+    </div>
+    <div class="row">
       <div class="f"><label for="ty">نوع العقار</label><select id="ty"><option>شقة</option><option>فيلا</option><option>دور</option><option>عمارة</option><option>أرض</option></select></div>
-    </div>
-    <div class="row">
       <div class="f"><label for="ct">المدينة</label><select id="ct"><option>جدة</option><option>مكة المكرمة</option></select></div>
-      <div class="f"><label for="hy">الحي</label><input id="hy" placeholder="مثال: النعيم"></div>
     </div>
     <div class="row">
+      <div class="f"><label for="hy">الحي</label><input id="hy" placeholder="مثال: النعيم"></div>
       <div class="f"><label for="ar">المساحة (م²)</label><input id="ar" inputmode="numeric" placeholder="مثال: 120"></div>
-      <div class="f"><label for="pr" id="prl">الميزانية (ريال)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
     </div>
+    <div class="f"><label for="pr" id="prl">الميزانية (ريال)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
     <div class="f" id="payw"><label for="pay">طريقة الدفع</label><select id="pay"><option>تمويل بنكي</option><option>تمويل بنكي مدعوم</option><option>كاش</option></select></div>
     <div class="f"><label for="nt">تفاصيل إضافية</label><textarea id="nt" placeholder="عدد الغرف، الدور، أمامية أو خلفية…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -393,14 +394,15 @@ function build(){
  $('hy').placeholder=sell?'حي العقار':'مثال: النعيم';
  const L=[`السلام عليكم، ${sell?'عندي عقار للبيع':'عندي طلب شراء'} عن طريق موقع وسيطك العقاري:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
- add('الاسم',$('nm').value);add('نوع العقار',$('ty').value);add('المدينة',$('ct').value);add('الحي',$('hy').value);
+ add('الاسم',$('nm').value);add('الجوال',$('ph').value);add('نوع العقار',$('ty').value);add('المدينة',$('ct').value);add('الحي',$('hy').value);
  add('المساحة',$('ar').value?$('ar').value+' م²':'');add(sell?'السعر المطلوب':'الميزانية',$('pr').value?$('pr').value+' ريال':'');
  if(!sell)add('طريقة الدفع',$('pay').value);add('تفاصيل إضافية',$('nt').value);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`;
 }
 $('f').addEventListener('input',build);$('f').addEventListener('change',build);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('send').addEventListener('click',e=>{if(!$('hy').value.trim()){e.preventDefault();$('er').textContent='اكتب الحي عشان نقدر نخدمك بشكل أدق.';$('hy').focus()}else $('er').textContent=''});
+const SAVE='https://script.google.com/macros/s/AKfycbzlzjtLo9GfHTdQBujx9Fs2iD1VXGhSXjNoZNzuS7w59wk7uQc0ai7uwx0Et204svSW/exec';
+$('send').addEventListener('click',e=>{const er=$('er');er.style.color='';const p=$('ph').value.replace(/[^\d]/g,'');if(p.length<9){e.preventDefault();er.textContent='اكتب رقم جوالك عشان نقدر نتواصل معك.';$('ph').focus();return}if(!$('hy').value.trim()){e.preventDefault();er.textContent='اكتب الحي عشان نقدر نخدمك بشكل أدق.';$('hy').focus();return}const sell=mode()==='sell';const d={mode:mode(),name:$('nm').value.trim(),phone:$('ph').value.trim(),type:$('ty').value,city:$('ct').value,district:$('hy').value.trim(),area:$('ar').value.trim(),price:$('pr').value.trim(),pay:sell?'':$('pay').value,notes:$('nt').value.trim()};try{fetch(SAVE,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})}catch(_){}er.style.color='#1f7a4d';er.textContent='تم استلام طلبك ✓ وبيتواصل معك حامد قريباً.'});
 document.querySelectorAll('[data-mode=sell]').forEach(a=>a.addEventListener('click',()=>{$('m-sell').checked=true;build()}));
 build();
 }
