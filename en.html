@@ -23,8 +23,8 @@
    COLOUR/TYPE: كحلي الشعار #283b49، ذهبي #c49537، أبيض وبيج؛ Tajawal
    LAYOUT: هيدر، بطل بنص وصورة، خدمات، عروض، نموذج طلب واتساب، لماذا نحن، تواصل، فوتر */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#141d24);--ink:light-dark(#1d2a34,#eef1f3);--mute:light-dark(#5d6b76,#a7b3bc);
---navy:#283b49;--gold:#c49537;--goldtx:light-dark(#9a7322,#d9ae55);
+--bg:light-dark(#ffffff,#141d24);--ink:light-dark(#1d2a34,#eef1f3);--mute:light-dark(#34424d,#d0d8de);
+--navy:#283b49;--gold:#c49537;--goldtx:light-dark(#7a5a14,#e6bd66);
 --beige:light-dark(#f6f1e7,#1c2731);--line:light-dark(#e6ddcc,#2c3a46);--card:light-dark(#ffffff,#1a252e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -227,6 +227,9 @@ footer p{margin:14px 0 0;font-size:15px}
 .me .kick{font-size:13px}
 .me .rl,.me .bio{text-wrap:balance}
 .me .bio{max-width:none}
+.me .bio{color:var(--ink);font-weight:500}
+.me .rl{font-weight:600}
+.me .kick{font-weight:800}
 
 /* compact request */
 .req .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:18px}
