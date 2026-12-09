@@ -116,7 +116,7 @@ function card(o){
   if(o.area)stats.push(['المساحة',fmt(o.area)+' م²']);
   if(o.front)stats.push(['الواجهة',o.front]);
   const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: حي ${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const msg=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
-  return `<article class="card"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"><span class="badge">للبيع</span></div>
+  return `<article class="card"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"></div>
   <div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div>
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
