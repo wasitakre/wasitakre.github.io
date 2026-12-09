@@ -57,7 +57,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .stat b{font-size:15px;color:var(--ink)}
 .note{color:var(--mute);font-size:14px;margin:0}
 .price{margin-top:auto;background:var(--navy);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;color:#fff}
-.ng{display:block;font-size:12.5px;font-weight:700;color:#e6c27a;line-height:1.2}.price b{color:#e6c27a;font-size:20px;font-weight:800}
+.pv{text-align:center}.ng{display:block;font-size:14px;font-weight:700;color:#e6c27a;line-height:1.3}.price b{color:#e6c27a;font-size:20px;font-weight:800}
 .lic{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .lic a{color:var(--goldtx);font-weight:700}
 .lang{flex:none;text-decoration:none;font-weight:800;border:1.5px solid var(--gold);color:var(--goldtx);border-radius:10px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center}.lang:hover{background:var(--gold);color:#fff}
@@ -126,7 +126,7 @@ function card(o){
   <div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div>
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.noteEn||NT(o))}</p>`:''}
-  <div class="price"><span>${o.from?'From':'Price'}${o.neg?'<small class="ng">Negotiable</small>':''}</span><b>SAR ${fmt(o.price)}</b></div>
+  <div class="price"><span>${o.from?'From':'Price'}</span><div class="pv"><b>SAR ${fmt(o.price)}</b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div>
   <div class="lic"><span>FAL license: ${esc(o.lic)}</span>${o.elan?`<a href="${o.elan}" target="_blank" rel="noopener">Verify the ad license</a>`:`<span>Ad license: ${esc(o.adLic)}</span>`}</div>
   <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Request details</a><a class="btn b-line" href="${o.linkEn||bayut(o.id)}" target="_blank" rel="noopener">${o.linkEn?'Photos on Deal':'Photos on Bayut'}</a></div>
   </div></article>`;

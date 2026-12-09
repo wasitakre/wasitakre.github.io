@@ -201,7 +201,7 @@ footer p{margin:14px 0 0;font-size:15px}
 .lc .st{display:flex;gap:6px;font-size:13px;color:var(--mute);flex-wrap:nowrap;overflow:hidden;min-height:24px}
 .lc .st span{background:var(--beige);border-radius:8px;padding:2px 8px;white-space:nowrap}
 .lc .pr{margin-top:auto;background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
-.ng{display:block;font-size:12.5px;font-weight:700;color:#e6c27a;line-height:1.2}.lc .pr b{color:#e6c27a;font-size:18px;font-weight:800;white-space:nowrap}
+.pv{text-align:center}.ng{display:block;font-size:14px;font-weight:700;color:#e6c27a;line-height:1.3}.lc .pr b{color:#e6c27a;font-size:18px;font-weight:800;white-space:nowrap}
 .lc .btn{min-height:42px;margin-top:0}
 @media (prefers-reduced-motion:reduce){.rail{overflow-x:auto;scroll-snap-type:x mandatory}.track{animation:none}.lc{scroll-snap-align:start}}
 .fl{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
@@ -377,7 +377,7 @@ const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org
 const ttl=o=>o.title?o.title:(o.type.startsWith('أرض')||!o.beds)?`${o.type} للبيع`:`${o.type} ${o.beds} غرف للبيع`;
 const lc=o=>{const t=ttl(o);const st=o.stx?o.stx.map(x=>x[1]+(x[0]==='الغرف'?' غرف':'')):[];if(!o.stx&&o.beds)st.push(o.beds+' غرف');if(o.baths)st.push(o.baths+' دورات مياه');if(o.area)st.push(fmt(o.area)+' م²');
 const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: حي ${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const m=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
-return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"><span class="badge">للبيع</span></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'يبدأ من':'السعر'}${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</span><b>${fmt(o.price)} ريال</b></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">اطلب التفاصيل</a></div></article>`};
+return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"><span class="badge">للبيع</span></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} ريال</b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">اطلب التفاصيل</a></div></article>`};
 const one=LS.map(lc).join('');
 const tr=document.getElementById('track'),rl=document.getElementById('rail');
 if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');

@@ -201,7 +201,7 @@ footer p{margin:14px 0 0;font-size:15px}
 .lc .st{display:flex;gap:6px;font-size:13px;color:var(--mute);flex-wrap:nowrap;overflow:hidden;min-height:24px}
 .lc .st span{background:var(--beige);border-radius:8px;padding:2px 8px;white-space:nowrap}
 .lc .pr{margin-top:auto;background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
-.ng{display:block;font-size:12.5px;font-weight:700;color:#e6c27a;line-height:1.2}.lc .pr b{color:#e6c27a;font-size:18px;font-weight:800;white-space:nowrap}
+.pv{text-align:center}.ng{display:block;font-size:14px;font-weight:700;color:#e6c27a;line-height:1.3}.lc .pr b{color:#e6c27a;font-size:18px;font-weight:800;white-space:nowrap}
 .lc .btn{min-height:42px;margin-top:0}
 @media (prefers-reduced-motion:reduce){.rail{overflow-x:auto;scroll-snap-type:x mandatory}.track{animation:none}.lc{scroll-snap-align:start}}
 .fl{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
@@ -385,7 +385,7 @@ const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org
 const ttl=o=>o.titleEn?o.titleEn:(o.type.startsWith('أرض')||!o.beds)?`${TY(o)} for sale`:`${o.beds}-bedroom ${TY(o).toLowerCase()} for sale`;
 const lc=o=>{const t=ttl(o);const st=o.stxEn?o.stxEn.map(x=>x[1]+(x[0]==='Bedrooms'?' beds':'')):[];if(!o.stxEn&&o.beds)st.push(o.beds+' beds');if(o.baths)st.push(o.baths+' baths');if(o.area)st.push(fmt(o.area)+' m²');
 const d=[`🏠 Property type: ${TY(o)}`];if(o.beds)d.push(`🛏️ Bedrooms: ${o.beds}`);if(o.area)d.push(`📐 Area: ${fmt(o.area)} m²`);d.push(`📍 Location: ${DI(o)}, ${CI(o)}`);d.push(`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`);d.push(`🔖 Ad number: ${o.id}`);const m=encodeURIComponent(`Hello,\nI would like to inquire about the following property:\n\n${d.join('\n')}\n\nI look forward to hearing from you. Thank you.`);
-return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"><span class="badge">For sale</span></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'From':'Price'}${o.neg?'<small class="ng">Negotiable</small>':''}</span><b>SAR ${fmt(o.price)}</b></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">Request details</a></div></article>`};
+return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"><span class="badge">For sale</span></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'From':'Price'}</span><div class="pv"><b>SAR ${fmt(o.price)}</b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">Request details</a></div></article>`};
 const one=LS.map(lc).join('');
 const tr=document.getElementById('track'),rl=document.getElementById('rail');
 if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');
