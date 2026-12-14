@@ -44,6 +44,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .filters button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;min-height:40px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 @media(max-width:520px){.filters button{padding:6px 14px}.hd{gap:10px}.brand b,.brand span{white-space:nowrap}.brand img{height:40px}.hd .back{padding:8px 6px;white-space:nowrap}}
+.srch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.srch label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.srch select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.srch .rs{align-self:end;font:inherit;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;min-height:44px;cursor:pointer}
+@media(max-width:520px){.srch{grid-template-columns:1fr 1fr}}
 .count{color:var(--mute);font-size:15px;margin:0 0 14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -81,12 +86,13 @@ footer p{margin:6px 0}
 </div></section>
 
 <main class="main">
-  <div class="filters" role="group" aria-label="تصفية العقارات">
-    <button type="button" data-f="all" aria-pressed="true">الكل</button>
-    <button type="button" data-f="جدة" aria-pressed="false">جدة</button>
-    <button type="button" data-f="العاصمة المقدسة" aria-pressed="false">العاصمة المقدسة</button>
-    <button type="button" data-f="شقة" aria-pressed="false">شقق</button>
-    <button type="button" data-f="أرض" aria-pressed="false">أراضٍ</button>
+  <div class="srch" role="search" aria-label="البحث في العقارات">
+    <div><label for="fc">المدينة</label><select id="fc"></select></div>
+    <div><label for="fd">الحي</label><select id="fd"></select></div>
+    <div><label for="ft">النوع</label><select id="ft"></select></div>
+    <div><label for="fp">السعر</label><select id="fp"><option value="">كل الأسعار</option><option value="0-400000">أقل من 400 ألف</option><option value="400000-600000">400 – 600 ألف</option><option value="600000-800000">600 – 800 ألف</option><option value="800000-1e12">أكثر من 800 ألف</option></select></div>
+    <div><label for="fs">الترتيب</label><select id="fs"><option value="">الأحدث</option><option value="a">الأقل سعرًا</option><option value="d">الأعلى سعرًا</option></select></div>
+    <button type="button" class="rs" id="frs">مسح البحث</button>
   </div>
   <p class="count" id="count"></p>
   <div class="cards" id="cards"></div>
@@ -129,16 +135,21 @@ function card(o){
   </div></article>`;
 }
 const box=document.getElementById('cards'),cnt=document.getElementById('count');
-function show(f){
-  const list=L.filter(o=>f==='all'||o.city===f||(f==='شقة'&&o.type.startsWith('شقة'))||(f==='أرض'&&o.type.startsWith('أرض')));
-  box.innerHTML=list.map(card).join('');
+const $=i=>document.getElementById(i),cat=o=>o.type.startsWith('شقة')?'شقة':o.type.startsWith('أرض')?'أرض':o.type,_CI=o=>o.city,_DI=o=>o.district,_TY=t=>t==="شقة"?"شقق":t==="أرض"?"أراضٍ":t;
+const uniq=a=>[...new Set(a)];const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+$('fc').innerHTML=opt('','كل المدن')+uniq(L.map(o=>o.city)).map(c=>opt(c,_CI({city:c}))).join('');
+$('ft').innerHTML=opt('','كل الأنواع')+uniq(L.map(cat)).map(c=>opt(c,_TY(c))).join('');
+function dists(){const c=$('fc').value,cur=$('fd').value;const ds=uniq(L.filter(o=>!c||o.city===c).map(o=>o.district)).sort((x,y)=>_DI({district:x}).localeCompare(_DI({district:y})));$('fd').innerHTML=opt('','كل الأحياء')+ds.map(d=>opt(d,_DI({district:d}))).join('');if(ds.includes(cur))$('fd').value=cur}
+function show(){
+  const c=$('fc').value,d=$('fd').value,ty=$('ft').value,[mn,mx]=($('fp').value||'0-1e15').split('-').map(Number),so=$('fs').value;
+  let list=L.filter(o=>(!c||o.city===c)&&(!d||o.district===d)&&(!ty||cat(o)===ty)&&o.price>=mn&&o.price<mx);
+  if(so)list=list.slice().sort((x,y)=>so==='a'?x.price-y.price:y.price-x.price);
+  box.innerHTML=list.length?list.map(card).join(''):`<p class="note" style="grid-column:1/-1">ما فيه عقار مطابق، جرّب تغيير البحث أو تواصل معنا على واتساب ونبحث لك.</p>`;
   cnt.textContent=`${list.length} عقار`;
 }
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  show(b.dataset.f);
-}));
-show('all');
+$('fc').addEventListener('change',()=>{dists();show()});['fd','ft','fp','fs'].forEach(i=>$(i).addEventListener('change',show));
+$('frs').addEventListener('click',()=>{['fc','fd','ft','fp','fs'].forEach(i=>$(i).value='');dists();show()});
+dists();show();
 }
 </script>
 </body>
