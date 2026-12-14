@@ -302,7 +302,7 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="ph">رقم الجوال</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
     </div>
     <div class="row">
-      <div class="f"><label for="ty">نوع العقار</label><select id="ty"><option>شقة</option><option>فيلا</option><option>دور</option><option>عمارة</option><option>أرض</option></select></div>
+      <div class="f"><label for="ty">نوع العقار</label><select id="ty"><optgroup label="سكني"><option>شقة</option><option>دبلكس</option><option>ملحق (روف)</option><option>دور</option><option>فيلا</option><option>تاون هاوس</option><option>بيت شعبي</option><option>عمارة سكنية</option><option>أرض سكنية</option></optgroup><optgroup label="تجاري واستثماري"><option>عمارة تجارية</option><option>أرض تجارية</option><option>محل تجاري</option><option>معرض</option><option>مكتب</option><option>مبنى إداري</option><option>مستودع</option></optgroup><optgroup label="أخرى"><option>استراحة</option><option>شاليه</option><option>مزرعة</option></optgroup></select></div>
       <div class="f"><label for="ct">المدينة</label><select id="ct"><option>جدة</option><option>العاصمة المقدسة</option><option>الطائف</option><option>القنفذة</option><option>الليث</option><option>رابغ</option><option>الجموم</option><option>خليص</option><option>الكامل</option><option>بحرة</option><option>الخرمة</option><option>رنية</option><option>تربة</option><option>الموية</option><option>ميسان</option><option>أضم</option><option>العرضيات</option></select></div>
     </div>
     <div class="row" id="strow">
@@ -400,7 +400,7 @@ function build(){
  const sell=mode()==='sell';
  $('prl').innerHTML=sell?'السعر المطلوب (<span class="sar">⃁</span>)':'السعر (<span class="sar">⃁</span>)';
  $('payw').style.display=sell?'none':'';
- const ty=$('ty').value,land=ty==='أرض';$('stw').style.display=land?'none':'';$('rmw').style.display=(land||ty==='عمارة')?'none':'';$('strow').style.display=land?'none':'';$('stany').hidden=sell;if(sell&&$('st').value==='لا فرق')$('st').value='جاهز';
+ const ty=$('ty').value,land=['أرض سكنية','أرض تجارية','مزرعة'].includes(ty),rooms=['شقة','دبلكس','ملحق (روف)','دور','فيلا','تاون هاوس','بيت شعبي','استراحة','شاليه'].includes(ty);$('stw').style.display=land?'none':'';$('rmw').style.display=rooms?'':'none';$('strow').style.display=land?'none':'';$('stany').hidden=sell;if(sell&&$('st').value==='لا فرق')$('st').value='جاهز';
  $('hy').placeholder=sell?'حي العقار':'مثال: النعيم';
  const L=[`السلام عليكم، ${sell?'عندي عقار للبيع':'عندي طلب شراء'} عن طريق موقع وسيطك العقاري:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
