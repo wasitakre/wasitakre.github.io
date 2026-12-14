@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal.woff2') format('woff2');font-weight:400;unicode-range:U+20C1;font-display:swap}@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:700 900;unicode-range:U+20C1;font-display:swap}.sar{font-family:'SaudiRiyal';font-style:normal;font-weight:inherit;display:inline-block;margin-inline-start:.15em}
+
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#141d24);--ink:light-dark(#1d2a34,#eef1f3);--mute:light-dark(#5d6b76,#a7b3bc);
 --navy:#283b49;--gold:#c49537;--goldtx:light-dark(#9a7322,#d9ae55);
@@ -127,7 +129,7 @@ function card(o){
   <div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span>
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.noteEn||NT(o))}</p>`:''}
-  <div class="price"><span>${o.from?'From':'Price'}</span><div class="pv"><b>SAR ${fmt(o.price)}</b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div>
+  <div class="price"><span>${o.from?'From':'Price'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div>
   <div class="lic"><span>FAL license: ${esc(o.lic)}</span>${o.elan?`<a href="${o.elan}" target="_blank" rel="noopener">Verify the ad license</a>`:`<span>Ad license: ${esc(o.adLic)}</span>`}</div>
   <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Request details</a><a class="btn b-line" href="${o.linkEn||bayut(o.id)}" target="_blank" rel="noopener">${o.linkEn?'Photos on Deal':'Photos on Bayut'}</a></div>
   </div></article>`;

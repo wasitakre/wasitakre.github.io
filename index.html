@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal.woff2') format('woff2');font-weight:400;unicode-range:U+20C1;font-display:swap}@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:700 900;unicode-range:U+20C1;font-display:swap}.sar{font-family:'SaudiRiyal';font-style:normal;font-weight:inherit;display:inline-block;margin-inline-start:.15em}
+
 /* VOICE: واثق وقريب، وسيط يعرف حارات جدة ومكة
    IDEA: لوحة ترخيص العقار + واجهة عمارة على الكورنيش
    PICTURE: مشهد عمائر جدة بخطوط الشعار فوق بحر أحمر هادئ
@@ -307,7 +309,7 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="hy">الحي</label><input id="hy" placeholder="مثال: النعيم"></div>
       <div class="f"><label for="ar">المساحة (م²)</label><input id="ar" inputmode="numeric" placeholder="مثال: 120"></div>
     </div>
-    <div class="f"><label for="pr" id="prl">السعر (ريال)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
+    <div class="f"><label for="pr" id="prl">السعر (<span class="sar">⃁</span>)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
     <div class="f" id="payw"><label for="pay">طريقة الدفع</label><select id="pay"><option>تمويل بنكي</option><option>تمويل بنكي مدعوم</option><option>كاش</option></select></div>
     <div class="f"><label for="nt">تفاصيل إضافية</label><textarea id="nt" placeholder="عدد الغرف، الدور، أمامية أو خلفية…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -380,7 +382,7 @@ const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org
 const ttl=o=>o.title?o.title:(o.type.startsWith('أرض')||!o.beds)?`${o.type} للبيع`:`${o.type} ${o.beds} غرف للبيع`;
 const lc=o=>{const t=ttl(o);const st=o.stx?o.stx.map(x=>x[1]+(x[0]==='الغرف'?' غرف':'')):[];if(!o.stx&&o.beds)st.push(o.beds+' غرف');if(o.baths)st.push(o.baths+' دورات مياه');if(o.area)st.push(fmt(o.area)+' م²');
 const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: حي ${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const m=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
-return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'جاهز',uc:'تحت الإنشاء'})[o.st]:''}</span><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} ريال</b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">اطلب التفاصيل</a></div></article>`};
+return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'جاهز',uc:'تحت الإنشاء'})[o.st]:''}</span><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">اطلب التفاصيل</a></div></article>`};
 const one=LS.map(lc).join('');
 const tr=document.getElementById('track'),rl=document.getElementById('rail');
 if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');
@@ -392,7 +394,7 @@ const $=id=>document.getElementById(id);
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 function build(){
  const sell=mode()==='sell';
- $('prl').textContent=sell?'السعر المطلوب (ريال)':'السعر (ريال)';
+ $('prl').innerHTML=sell?'السعر المطلوب (<span class="sar">⃁</span>)':'السعر (<span class="sar">⃁</span>)';
  $('payw').style.display=sell?'none':'';
  $('hy').placeholder=sell?'حي العقار':'مثال: النعيم';
  const L=[`السلام عليكم، ${sell?'عندي عقار للبيع':'عندي طلب شراء'} عن طريق موقع وسيطك العقاري:`];

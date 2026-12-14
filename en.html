@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal.woff2') format('woff2');font-weight:400;unicode-range:U+20C1;font-display:swap}@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:700 900;unicode-range:U+20C1;font-display:swap}.sar{font-family:'SaudiRiyal';font-style:normal;font-weight:inherit;display:inline-block;margin-inline-start:.15em}
+
 /* VOICE: واثق وقريب، وسيط يعرف حارات جدة ومكة
    IDEA: لوحة ترخيص العقار + واجهة عمارة على الكورنيش
    PICTURE: مشهد عمائر جدة بخطوط الشعار فوق بحر أحمر هادئ
@@ -307,7 +309,7 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="hy">District</label><input id="hy" placeholder="e.g. Al-Naeem"></div>
       <div class="f"><label for="ar">Area (m²)</label><input id="ar" inputmode="numeric" placeholder="e.g. 120"></div>
     </div>
-    <div class="f"><label for="pr" id="prl">Price (SAR)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
+    <div class="f"><label for="pr" id="prl">Price (<span class="sar">⃁</span>)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
     <div class="f" id="payw"><label for="pay">Payment method</label><select id="pay"><option>Bank financing</option><option>Subsidized bank financing</option><option>Cash</option></select></div>
     <div class="f"><label for="nt">More details</label><textarea id="nt" placeholder="Number of rooms, floor, front or back unit…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -388,7 +390,7 @@ const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org
 const ttl=o=>o.titleEn?o.titleEn:(o.type.startsWith('أرض')||!o.beds)?`${TY(o)} for sale`:`${o.beds}-bedroom ${TY(o).toLowerCase()} for sale`;
 const lc=o=>{const t=ttl(o);const st=o.stxEn?o.stxEn.map(x=>x[1]+(x[0]==='Bedrooms'?' beds':'')):[];if(!o.stxEn&&o.beds)st.push(o.beds+' beds');if(o.baths)st.push(o.baths+' baths');if(o.area)st.push(fmt(o.area)+' m²');
 const d=[`🏠 Property type: ${TY(o)}`];if(o.beds)d.push(`🛏️ Bedrooms: ${o.beds}`);if(o.area)d.push(`📐 Area: ${fmt(o.area)} m²`);d.push(`📍 Location: ${DI(o)}, ${CI(o)}`);d.push(`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`);d.push(`🔖 Ad number: ${o.id}`);const m=encodeURIComponent(`Hello,\nI would like to inquire about the following property:\n\n${d.join('\n')}\n\nI look forward to hearing from you. Thank you.`);
-return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'From':'Price'}</span><div class="pv"><b>SAR ${fmt(o.price)}</b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">Request details</a></div></article>`};
+return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"></div><div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'From':'Price'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">Request details</a></div></article>`};
 const one=LS.map(lc).join('');
 const tr=document.getElementById('track'),rl=document.getElementById('rail');
 if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');
@@ -400,7 +402,7 @@ const $=id=>document.getElementById(id);
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 function build(){
  const sell=mode()==='sell';
- $('prl').textContent=sell?'Asking price (SAR)':'Price (SAR)';
+ $('prl').innerHTML=sell?'Asking price (<span class="sar">⃁</span>)':'Price (<span class="sar">⃁</span>)';
  $('payw').style.display=sell?'none':'';
  $('hy').placeholder=sell?'Property district':'e.g. Al-Naeem';
  const L=[`Hello, ${sell?'I have a property for sale':'I have a purchase request'} via the Wasitak Real Estate website:`];
