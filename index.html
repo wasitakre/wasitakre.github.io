@@ -278,7 +278,7 @@ footer p{margin:14px 0 0;font-size:15px}
   <h2>كيف نخدمك</h2>
   <p class="lead">نتخصّص في البيع والشراء، ونتابع كل طلبٍ بأنفسنا من أول تواصل حتى إتمام الإفراغ.</p>
   <div class="grid">
-    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>شراء عقار</h3><p>حدِّد الحي والمساحة والميزانية، ونتولّى البحث في السوق لنقدّم لك العروض المطابقة لطلبك.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>شراء عقار</h3><p>حدِّد الحي والمساحة والسعر، ونتولّى البحث في السوق لنقدّم لك العروض المطابقة لطلبك.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></svg></div><h3>تسويق عقارك</h3><p>نصوّر عقارك باحترافية، ونصمّم إعلانه وننشره على أبرز المنصات العقارية، لنصل به إلى المشترين الجادّين.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>العمائر الاستثمارية</h3><p>عمائر سكنية مؤجّرة ومدرّة للدخل في منطقة مكة المكرمة، لمن ينشد استثمارًا آمنًا وعائدًا مستقرًا.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>الشراء بالتمويل</h3><p>نساعدك في اختيار العقار الملائم لقيمة تمويلك، سواءٌ أكنت مستحقًا للدعم السكني أم لا.</p></div>
@@ -307,7 +307,7 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="hy">الحي</label><input id="hy" placeholder="مثال: النعيم"></div>
       <div class="f"><label for="ar">المساحة (م²)</label><input id="ar" inputmode="numeric" placeholder="مثال: 120"></div>
     </div>
-    <div class="f"><label for="pr" id="prl">الميزانية (ريال)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
+    <div class="f"><label for="pr" id="prl">السعر (ريال)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
     <div class="f" id="payw"><label for="pay">طريقة الدفع</label><select id="pay"><option>تمويل بنكي</option><option>تمويل بنكي مدعوم</option><option>كاش</option></select></div>
     <div class="f"><label for="nt">تفاصيل إضافية</label><textarea id="nt" placeholder="عدد الغرف، الدور، أمامية أو خلفية…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -392,13 +392,13 @@ const $=id=>document.getElementById(id);
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 function build(){
  const sell=mode()==='sell';
- $('prl').textContent=sell?'السعر المطلوب (ريال)':'الميزانية (ريال)';
+ $('prl').textContent=sell?'السعر المطلوب (ريال)':'السعر (ريال)';
  $('payw').style.display=sell?'none':'';
  $('hy').placeholder=sell?'حي العقار':'مثال: النعيم';
  const L=[`السلام عليكم، ${sell?'عندي عقار للبيع':'عندي طلب شراء'} عن طريق موقع وسيطك العقاري:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
  add('الاسم',$('nm').value);add('الجوال',$('ph').value);add('نوع العقار',$('ty').value);add('المدينة',$('ct').value);add('الحي',$('hy').value);
- add('المساحة',$('ar').value?$('ar').value+' م²':'');add(sell?'السعر المطلوب':'الميزانية',$('pr').value?$('pr').value+' ريال':'');
+ add('المساحة',$('ar').value?$('ar').value+' م²':'');add(sell?'السعر المطلوب':'السعر',$('pr').value?$('pr').value+' ريال':'');
  if(!sell)add('طريقة الدفع',$('pay').value);add('تفاصيل إضافية',$('nt').value);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`;
 }

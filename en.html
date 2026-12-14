@@ -278,7 +278,7 @@ footer p{margin:14px 0 0;font-size:15px}
   <h2>How we can help</h2>
   <p class="lead">We handle sales and purchases only, and follow every request ourselves from the first message to the title transfer.</p>
   <div class="grid">
-    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Buying a property</h3><p>Send us the district, size and budget you want. We search the market and send you the matching offers.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Buying a property</h3><p>Send us the district, size and price you want. We search the market and send you the matching offers.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></svg></div><h3>Marketing your property</h3><p>We photograph your property, design its ad, publish it on the platforms and bring it to serious buyers.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>Investment buildings</h3><p>Leased, income-producing residential buildings in the Makkah Region for investors seeking a steady return.</p></div>
     <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Buying with financing</h3><p>We help you choose a property that fits your mortgage amount, whether or not you are eligible for housing support.</p></div>
@@ -307,7 +307,7 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="hy">District</label><input id="hy" placeholder="e.g. Al-Naeem"></div>
       <div class="f"><label for="ar">Area (m²)</label><input id="ar" inputmode="numeric" placeholder="e.g. 120"></div>
     </div>
-    <div class="f"><label for="pr" id="prl">Budget (SAR)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
+    <div class="f"><label for="pr" id="prl">Price (SAR)</label><input id="pr" inputmode="numeric" placeholder="e.g. 600,000"></div>
     <div class="f" id="payw"><label for="pay">Payment method</label><select id="pay"><option>Bank financing</option><option>Subsidized bank financing</option><option>Cash</option></select></div>
     <div class="f"><label for="nt">More details</label><textarea id="nt" placeholder="Number of rooms, floor, front or back unit…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
@@ -400,13 +400,13 @@ const $=id=>document.getElementById(id);
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 function build(){
  const sell=mode()==='sell';
- $('prl').textContent=sell?'Asking price (SAR)':'Budget (SAR)';
+ $('prl').textContent=sell?'Asking price (SAR)':'Price (SAR)';
  $('payw').style.display=sell?'none':'';
  $('hy').placeholder=sell?'Property district':'e.g. Al-Naeem';
  const L=[`Hello, ${sell?'I have a property for sale':'I have a purchase request'} via the Wasitak Real Estate website:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
  add('Name',$('nm').value);add('Mobile',$('ph').value);add('Property type',$('ty').value);add('City',$('ct').value);add('District',$('hy').value);
- add('Area',$('ar').value?$('ar').value+' m²':'');add(sell?'Asking price':'Budget',$('pr').value?'SAR '+$('pr').value:'');
+ add('Area',$('ar').value?$('ar').value+' m²':'');add(sell?'Asking price':'Price',$('pr').value?'SAR '+$('pr').value:'');
  if(!sell)add('Payment method',$('pay').value);add('More details',$('nt').value);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`;
 }
