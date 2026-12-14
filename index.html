@@ -305,13 +305,17 @@ footer p{margin:14px 0 0;font-size:15px}
       <div class="f"><label for="ty">نوع العقار</label><select id="ty"><option>شقة</option><option>فيلا</option><option>دور</option><option>عمارة</option><option>أرض</option></select></div>
       <div class="f"><label for="ct">المدينة</label><select id="ct"><option>جدة</option><option>العاصمة المقدسة</option><option>الطائف</option><option>القنفذة</option><option>الليث</option><option>رابغ</option><option>الجموم</option><option>خليص</option><option>الكامل</option><option>بحرة</option><option>الخرمة</option><option>رنية</option><option>تربة</option><option>الموية</option><option>ميسان</option><option>أضم</option><option>العرضيات</option></select></div>
     </div>
+    <div class="row" id="strow">
+      <div class="f" id="stw"><label for="st">حالة العقار</label><select id="st"><option>جاهز</option><option>تحت الإنشاء</option><option id="stany">لا فرق</option></select></div>
+      <div class="f" id="rmw"><label for="rm">عدد الغرف</label><select id="rm"><option value="">اختر عدد الغرف</option><option>استديو</option><option>غرفة واحدة</option><option>غرفتان</option><option>3 غرف</option><option>4 غرف</option><option>5 غرف</option><option>6 غرف</option><option>7 غرف فأكثر</option></select></div>
+    </div>
     <div class="row">
       <div class="f"><label for="hys">الحي</label><select id="hys"></select><input id="hy" placeholder="اكتب اسم الحي" style="margin-top:8px"></div>
       <div class="f"><label for="ar">المساحة (م²)</label><input id="ar" inputmode="numeric" placeholder="مثال: 120"></div>
     </div>
     <div class="f"><label for="pr" id="prl">السعر (<span class="sar">⃁</span>)</label><input id="pr" inputmode="numeric" placeholder="مثال: 600,000"></div>
     <div class="f" id="payw"><label for="pay">طريقة الدفع</label><select id="pay"><option>تمويل بنكي</option><option>تمويل بنكي مدعوم</option><option>كاش</option></select></div>
-    <div class="f"><label for="nt">تفاصيل إضافية</label><textarea id="nt" placeholder="عدد الغرف، الدور، أمامية أو خلفية…"></textarea></div>
+    <div class="f"><label for="nt">تفاصيل إضافية</label><textarea id="nt" placeholder="الدور، أمامية أو خلفية، عدد دورات المياه…"></textarea></div>
     <p class="err" id="er" role="alert"></p>
     <a class="btn b-wa" id="send" href="https://wa.me/966555320697" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
   </form>
@@ -396,10 +400,12 @@ function build(){
  const sell=mode()==='sell';
  $('prl').innerHTML=sell?'السعر المطلوب (<span class="sar">⃁</span>)':'السعر (<span class="sar">⃁</span>)';
  $('payw').style.display=sell?'none':'';
+ const ty=$('ty').value,land=ty==='أرض';$('stw').style.display=land?'none':'';$('rmw').style.display=(land||ty==='عمارة')?'none':'';$('strow').style.display=land?'none':'';$('stany').hidden=sell;if(sell&&$('st').value==='لا فرق')$('st').value='جاهز';
  $('hy').placeholder=sell?'حي العقار':'مثال: النعيم';
  const L=[`السلام عليكم، ${sell?'عندي عقار للبيع':'عندي طلب شراء'} عن طريق موقع وسيطك العقاري:`];
  const add=(k,v)=>{v=v.trim();if(v)L.push(`${k}: ${v}`)};
  add('الاسم',$('nm').value);add('الجوال',$('ph').value);add('نوع العقار',$('ty').value);add('المدينة',$('ct').value);add('الحي',$('hy').value);
+ if($('stw').style.display!=='none')add('حالة العقار',$('st').value);if($('rmw').style.display!=='none')add('عدد الغرف',$('rm').value);
  add('المساحة',$('ar').value?$('ar').value+' م²':'');add(sell?'السعر المطلوب':'السعر',$('pr').value?$('pr').value+' ريال':'');
  if(!sell)add('طريقة الدفع',$('pay').value);add('تفاصيل إضافية',$('nt').value);
  $('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`;
@@ -407,7 +413,7 @@ function build(){
 $('f').addEventListener('input',build);$('f').addEventListener('change',build);
 $('f').addEventListener('submit',e=>e.preventDefault());
 const SAVE='https://script.google.com/macros/s/AKfycbzlzjtLo9GfHTdQBujx9Fs2iD1VXGhSXjNoZNzuS7w59wk7uQc0ai7uwx0Et204svSW/exec';
-$('send').addEventListener('click',e=>{const er=$('er');er.style.color='';const p=$('ph').value.replace(/[^\d]/g,'');if(p.length<9){e.preventDefault();er.textContent='يُرجى كتابة رقم الجوال لنتمكّن من التواصل معك.';$('ph').focus();return}if(!$('hy').value.trim()){e.preventDefault();er.textContent='يُرجى كتابة اسم الحي لنخدمك بدقّةٍ أكبر.';$('hy').focus();return}const sell=mode()==='sell';const d={mode:mode(),name:$('nm').value.trim(),phone:$('ph').value.trim(),type:$('ty').value,city:$('ct').value,district:$('hy').value.trim(),area:$('ar').value.trim(),price:$('pr').value.trim(),pay:sell?'':$('pay').value,notes:$('nt').value.trim()};const body=JSON.stringify(d);let sent=false;try{sent=navigator.sendBeacon&&navigator.sendBeacon(SAVE,new Blob([body],{type:'text/plain;charset=utf-8'}))}catch(_){}if(!sent){try{fetch(SAVE,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(_){}}er.style.color='#1f7a4d';er.textContent='تم استلام طلبك ✓ وسيتواصل معك حامد قريبًا.'});
+$('send').addEventListener('click',e=>{const er=$('er');er.style.color='';const p=$('ph').value.replace(/[^\d]/g,'');if(p.length<9){e.preventDefault();er.textContent='يُرجى كتابة رقم الجوال لنتمكّن من التواصل معك.';$('ph').focus();return}if(!$('hy').value.trim()){e.preventDefault();er.textContent='يُرجى كتابة اسم الحي لنخدمك بدقّةٍ أكبر.';$('hy').focus();return}const sell=mode()==='sell';const d={mode:mode(),name:$('nm').value.trim(),phone:$('ph').value.trim(),type:$('ty').value,city:$('ct').value,district:$('hy').value.trim(),area:$('ar').value.trim(),price:$('pr').value.trim(),pay:sell?'':$('pay').value,status:$('stw').style.display!=='none'?$('st').value:'',rooms:$('rmw').style.display!=='none'?$('rm').value:'',notes:[($('stw').style.display!=='none'?'حالة العقار: '+$('st').value:''),($('rmw').style.display!=='none'&&$('rm').value?'عدد الغرف: '+$('rm').value:''),$('nt').value.trim()].filter(Boolean).join(' — ')};const body=JSON.stringify(d);let sent=false;try{sent=navigator.sendBeacon&&navigator.sendBeacon(SAVE,new Blob([body],{type:'text/plain;charset=utf-8'}))}catch(_){}if(!sent){try{fetch(SAVE,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(_){}}er.style.color='#1f7a4d';er.textContent='تم استلام طلبك ✓ وسيتواصل معك حامد قريبًا.'});
 document.querySelectorAll('[data-mode=sell]').forEach(a=>a.addEventListener('click',()=>{$('m-sell').checked=true;build()}));
 build();
 }
