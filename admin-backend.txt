@@ -407,7 +407,7 @@ function listingsGet_() {
 }
 
 var ORDER = ['st', 'id', 'type', 'beds', 'baths', 'area', 'price', 'from', 'neg', 'district', 'districtEn', 'city', 'front',
-  'lic', 'adLic', 'imgUrl', 'img', 'elan', 'link', 'linkEn', 'title', 'titleEn', 'stx', 'stxEn', 'note', 'noteEn', 'hide'];
+  'lic', 'adLic', 'adExp', 'imgUrl', 'img', 'elan', 'link', 'linkEn', 'title', 'titleEn', 'stx', 'stxEn', 'note', 'noteEn', 'hide'];
 function clean_(o) {
   var out = {};
   function txt(k, max) { var v = String(o[k] == null ? '' : o[k]).replace(/[\u0000-\u001f<>]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max || 120); if (v) out[k] = v; }
@@ -427,6 +427,7 @@ function clean_(o) {
   if (!out.district || !out.city) throw new Error('missing_location');
   out.lic = CFG.FAL;
   txt('adLic', 20);
+  var ex = String(o.adExp || '').trim(); if (ex) { if (!/^\d{4}-\d{2}-\d{2}$/.test(ex)) throw new Error('bad_date'); out.adExp = ex; }
   if (o.imgUrl) { if (!/^img\/[A-Za-z0-9._-]+$/.test(o.imgUrl)) throw new Error('bad_image'); out.imgUrl = o.imgUrl; }
   url('elan'); url('link'); url('linkEn');
   txt('title', 120); txt('titleEn', 120); txt('note', 400); txt('noteEn', 400);

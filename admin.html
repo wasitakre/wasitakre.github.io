@@ -166,6 +166,7 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <label>السعر * <small>(حسب ترخيص الإعلان)</small><input name="price" inputmode="numeric" required></label>
 <div><label class="chk"><input type="checkbox" name="from"> السعر «يبدأ من»</label><label class="chk"><input type="checkbox" name="neg"> قابل للتفاوض</label></div>
 <label>رقم ترخيص الإعلان<input name="adLic" inputmode="numeric" dir="ltr"></label>
+<label>تاريخ انتهاء ترخيص الإعلان <small>(من صفحة الهيئة، يصير الرقم أحمر بعده)</small><input name="adExp" type="date" dir="ltr"></label>
 <label>رابط ترخيص الإعلان <small>(صفحة الهيئة)</small><input name="elan" dir="ltr" placeholder="https://"></label>
 <label>رقم الإعلان <small>(يظهر في رسالة واتساب)</small><input name="id" dir="ltr"></label>
 <label>رابط الإعلان في ديل <small>(اختياري)</small><input name="link" dir="ltr" placeholder="https://"></label>
@@ -189,7 +190,7 @@ const RP='wasitakre.com';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmt=n=>Number(n).toLocaleString('en-US');
-const ERR={auth:'انتهت الجلسة، ادخل بالبصمة مرة ثانية.',reg_closed:'تسجيل البصمة مقفل. افتحه من المحرر (تفعيل_البصمة) أو من جهاز مسجّل.',no_devices:'ما فيه جهاز مسجّل بعد.',bad_signature:'البصمة ما تطابقت مع جهاز مسجّل.',unknown_device:'هذا الجهاز غير مسجّل.',bad_challenge:'انتهت مهلة المحاولة، جرّب مرة ثانية.',bad_origin:'لازم تفتح الصفحة من wasitakre.com',no_user_verification:'لازم تتحقق بالبصمة.',no_github:'اربط GitHub أولًا من الإعدادات.',github_token_invalid:'مفتاح GitHub منتهي أو غير صحيح، اربطه من جديد.',bad_token_format:'المفتاح غير صحيح، انسخه كامل.',no_write_access:'المفتاح ما عنده صلاحية الكتابة على wasitakre.github.io.',missing_price:'اكتب السعر.',missing_type:'اكتب نوع العقار.',missing_location:'اكتب المدينة والحي.',bad_link:'الرابط لازم يبدأ بـ https://',duplicate_id:'رقم الإعلان موجود في عرض ثاني.',last_device:'ما تقدر تحذف آخر جهاز.',bad_price:'السعر غير صحيح.',bad_photo:'الصورة كبيرة أو غير صالحة.'};
+const ERR={bad_date:'تاريخ انتهاء الترخيص غير صحيح.',auth:'انتهت الجلسة، ادخل بالبصمة مرة ثانية.',reg_closed:'تسجيل البصمة مقفل. افتحه من المحرر (تفعيل_البصمة) أو من جهاز مسجّل.',no_devices:'ما فيه جهاز مسجّل بعد.',bad_signature:'البصمة ما تطابقت مع جهاز مسجّل.',unknown_device:'هذا الجهاز غير مسجّل.',bad_challenge:'انتهت مهلة المحاولة، جرّب مرة ثانية.',bad_origin:'لازم تفتح الصفحة من wasitakre.com',no_user_verification:'لازم تتحقق بالبصمة.',no_github:'اربط GitHub أولًا من الإعدادات.',github_token_invalid:'مفتاح GitHub منتهي أو غير صحيح، اربطه من جديد.',bad_token_format:'المفتاح غير صحيح، انسخه كامل.',no_write_access:'المفتاح ما عنده صلاحية الكتابة على wasitakre.github.io.',missing_price:'اكتب السعر.',missing_type:'اكتب نوع العقار.',missing_location:'اكتب المدينة والحي.',bad_link:'الرابط لازم يبدأ بـ https://',duplicate_id:'رقم الإعلان موجود في عرض ثاني.',last_device:'ما تقدر تحذف آخر جهاز.',bad_price:'السعر غير صحيح.',bad_photo:'الصورة كبيرة أو غير صالحة.'};
 const em=e=>ERR[e]||(/^github_/.test(e)?'GitHub رفض الطلب: '+e:e);
 const flash=(t,k='ok')=>{$('flash').innerHTML=`<div class="msg ${k}">${esc(t)}</div>`;if(k==='ok')setTimeout(()=>{$('flash').innerHTML=''},4000)};
 let API=localStorage.getItem('wasitak_api')||API_DEFAULT;
@@ -297,7 +298,7 @@ async function loadL(){
 }
 function drawL(ro){
   $('lsC').textContent=`${LS.length} عرض، الظاهر ${LS.filter(o=>!o.hide).length}`;
-  $('ls').innerHTML=LS.map((o,i)=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
+  $('ls').innerHTML=LS.map((o,i)=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp?'<span class="tag" style="color:#c62828">الترخيص منتهي</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
   $('ls').querySelectorAll('button[data-op]').forEach(b=>b.onclick=async()=>{
     const k=b.dataset.k,op=b.dataset.op,o=LS.find(x=>x.id===k);
     if(op==='edit'){openForm(o);return}
@@ -312,7 +313,7 @@ function openForm(o){
   EDIT=o||null;PHOTO=null;F.reset();$('lfM').textContent='';$('phF').value='';
   $('dlgT').textContent=o?'تعديل العرض':'إضافة عرض';
   const v=o||{st:'rd',city:'جدة'};
-  ['type','city','district','beds','baths','area','front','price','adLic','elan','id','link','title','note','districtEn','titleEn','noteEn'].forEach(k=>{F.elements[k].value=v[k]==null?'':v[k]});
+  ['type','city','district','beds','baths','area','front','price','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn'].forEach(k=>{F.elements[k].value=v[k]==null?'':v[k]});
   F.elements.st.value=v.st||'';F.elements.from.checked=!!v.from;F.elements.neg.checked=!!v.neg;
   $('phV').src=v.imgUrl||'app-icon.png';
   $('dlg').showModal();
@@ -324,7 +325,7 @@ function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.o
   c.toBlob(b=>{const go=(bl,ext)=>{const r=new FileReader();r.onload=()=>res({ext,data:r.result.split(',')[1],url:URL.createObjectURL(bl)});r.readAsDataURL(bl)};if(b&&b.type==='image/webp')go(b,'webp');else c.toBlob(j=>j?go(j,'jpg'):rej(),'image/jpeg',.85)},'image/webp',.82)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 F.onsubmit=async e=>{
   e.preventDefault();
-  const it={};['type','city','district','beds','baths','area','front','price','adLic','elan','id','link','title','note','districtEn','titleEn','noteEn','st'].forEach(k=>it[k]=F.elements[k].value.trim());
+  const it={};['type','city','district','beds','baths','area','front','price','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn','st'].forEach(k=>it[k]=F.elements[k].value.trim());
   it.from=F.elements.from.checked;it.neg=F.elements.neg.checked;
   if(it.link&&/dealapp\.sa\/ar\//.test(it.link))it.linkEn=it.link.replace('/ar/','/en/');
   else if(EDIT&&EDIT.linkEn&&it.link===EDIT.link)it.linkEn=EDIT.linkEn;
