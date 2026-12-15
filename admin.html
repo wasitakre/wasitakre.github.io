@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة الإدارة | وسيطك العقاري</title>
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<meta name="theme-color" content="#283b49">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:400 900;unicode-range:U+20C1;font-display:swap}
+:root{--navy:#283b49;--gold:#c49537;--beige:#f5efe4;--line:#e4dccd;--grey:#6b7480;--ok:#1f7a4d;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:'SaudiRiyal','Tajawal',system-ui,sans-serif;background:#faf8f4;color:var(--navy);font-size:16px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{height:40px}
+header .t{font-weight:800}
+header .sp{flex:1}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:22px;margin:4px 0 12px}
+h2{font-size:18px;margin:0 0 10px}
+p{line-height:1.8;margin:6px 0}
+.muted{color:var(--grey);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.b-gold{background:var(--gold);color:#fff}
+.b-navy{background:var(--navy);color:#fff}
+.b-line{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.b-red{background:#fff;color:var(--bad);border:1px solid #f0c9c6}
+.btn.sm{padding:7px 11px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:default}
+.big{width:100%;padding:16px;font-size:18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.msg{padding:10px 14px;border-radius:12px;margin:10px 0;font-weight:500}
+.msg.ok{background:#e8f4ee;color:var(--ok)}.msg.bad{background:#fbeceb;color:var(--bad)}.msg.info{background:var(--beige)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--beige);position:sticky;top:0;font-weight:700;white-space:nowrap}
+td.nw{white-space:nowrap}
+tr.new td{background:#fffaf0}
+.wa{color:#128c4a;font-weight:700;text-decoration:none;white-space:nowrap}
+select,input,textarea{font:inherit;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;width:100%}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.ls{display:grid;gap:10px}
+.li{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;align-items:center}
+.li img{width:74px;height:74px;object-fit:cover;border-radius:10px;background:var(--beige);flex:0 0 auto}
+.li .in{flex:1;min-width:0}
+.li .in b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .pr{color:var(--gold);font-weight:800}
+.li.hid{opacity:.55}
+.li .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:210px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--beige);margin-inline-start:6px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fg label{display:block;font-size:14px;font-weight:700}
+.fg label small{font-weight:400;color:var(--grey)}
+.fg .full{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700}
+.chk input{width:auto}
+.ph{display:flex;gap:12px;align-items:center}
+.ph img{width:110px;height:110px;object-fit:cover;border-radius:12px;background:var(--beige)}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(20,30,40,.55)}
+.dh{position:sticky;top:0;background:#fff;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;z-index:2}
+.dh h2{margin:0;flex:1}
+.db{padding:18px}
+.df{position:sticky;bottom:0;background:#fff;padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px}
+ol.steps{padding-inline-start:22px;line-height:2}
+code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+.hide{display:none!important}
+.center{text-align:center}
+.fp{font-size:56px;line-height:1;margin:6px 0 4px}
+</style>
+</head>
+<body>
+<header><img src="img/logo-header.webp" alt="وسيطك العقاري"><span class="t">لوحة الإدارة</span><span class="sp"></span><button id="out" class="btn sm b-line hide">خروج</button></header>
+<main>
+<div id="flash"></div>
+
+<!-- الإعداد الأول -->
+<section id="setup" class="card hide">
+<h1>إعداد لوحة الإدارة (مرة وحدة)</h1>
+<p class="muted">هذي الخطوات على اللابتوب أسهل. كل شيء يتم في حسابك في قوقل، وما يطلع منه أي مفتاح.</p>
+<ol class="steps">
+<li>اضغط <button id="copyCode" class="btn sm b-gold">انسخ كود الخادم</button></li>
+<li>افتح <a href="https://script.new" target="_blank" rel="noopener">script.new</a> (مشروع جديد في قوقل)، امسح الموجود والصق الكود، وسمّه «لوحة وسيطك»، ثم احفظ.</li>
+<li>من القائمة فوق اختر الدالة <code>تفعيل_البصمة</code> واضغط <b>تشغيل</b>، ووافق على الصلاحيات.</li>
+<li>اضغط <b>نشر ← نشر جديد</b>، النوع <b>تطبيق ويب</b>، التنفيذ باسم <b>أنا</b>، ومن يمكنه الوصول <b>أي شخص</b>، ثم نشر، وانسخ الرابط اللي ينتهي بـ <code>/exec</code>.</li>
+<li>الصق الرابط هنا:</li>
+</ol>
+<div class="row"><input id="apiIn" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"><button id="apiSave" class="btn b-navy" style="flex:0 0 auto">حفظ</button></div>
+</section>
+
+<!-- الدخول -->
+<section id="login" class="card center hide">
+<div class="fp">☝️</div>
+<h1>ادخل ببصمتك</h1>
+<p class="muted" id="loginNote">الصفحة هذي خاصة بك، ما يفتحها إلا جهاز مسجّل.</p>
+<button id="loginBtn" class="btn b-navy big">الدخول بالبصمة</button>
+<div id="regBox" class="hide" style="margin-top:14px">
+<p id="regNote">تسجيل البصمة مفتوح الحين لمدة محدودة.</p>
+<button id="regBtn" class="btn b-gold big">سجّل بصمة هذا الجهاز</button>
+</div>
+</section>
+
+<!-- اللوحة -->
+<section id="app" class="hide">
+<div class="tabs"><button data-t="reqs" class="on">طلبات العملاء</button><button data-t="lst">العروض</button><button data-t="set">الإعدادات</button></div>
+
+<div id="t-reqs">
+<div class="row" style="margin-bottom:10px"><select id="rqF" style="max-width:220px"><option value="">كل الحالات</option></select><input id="rqQ" placeholder="بحث بالاسم أو الجوال أو الحي"><button id="rqR" class="btn b-line" style="flex:0 0 auto">تحديث</button></div>
+<div id="rqC" class="muted"></div>
+<div class="tw"><table><thead id="rqH"></thead><tbody id="rqB"></tbody></table></div>
+</div>
+
+<div id="t-lst" class="hide">
+<div id="ghWarn" class="msg info hide">عشان تضيف أو تعدّل العروض، اربط GitHub مرة وحدة من <a href="#" data-go="set">الإعدادات</a>.</div>
+<div class="row" style="margin-bottom:10px"><button id="addL" class="btn b-gold" style="flex:0 0 auto">+ إضافة عرض</button><span class="muted" id="lsC"></span><button id="lsR" class="btn b-line" style="flex:0 0 auto">تحديث</button></div>
+<div id="ls" class="ls"></div>
+<p class="muted">بعد الحفظ يظهر التعديل في الموقع خلال دقائق.</p>
+</div>
+
+<div id="t-set" class="hide">
+<div class="card">
+<h2>ربط GitHub (لحفظ العروض في الموقع)</h2>
+<p id="ghSt" class="muted">...</p>
+<div id="ghForm">
+<ol class="steps">
+<li>افتح <a id="ghLink" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=wasitak-admin&description=Admin%20page%20listings&target_name=wasitakre&expires_in=366&contents=write">صفحة إنشاء المفتاح في GitHub</a> (البيانات معبّأة).</li>
+<li>في «Repository access» اختر <b>Only select repositories</b> ثم <code>wasitakre.github.io</code>.</li>
+<li>اضغط <b>Generate token</b> وانسخ المفتاح، والصقه هنا فقط:</li>
+</ol>
+<div class="row"><input id="ghTok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."><button id="ghSave" class="btn b-navy" style="flex:0 0 auto">حفظ</button></div>
+<p class="muted">المفتاح ينحفظ في خادمك في قوقل، وما يرجع يظهر في الصفحة.</p>
+</div>
+</div>
+<div class="card">
+<h2>الأجهزة المسجّلة</h2>
+<div id="devs"></div>
+<button id="addDev" class="btn b-line" style="margin-top:10px">إضافة جهاز جديد (لابتوب أو جوال ثاني)</button>
+<p class="muted">يفتح التسجيل 10 دقائق، افتح الصفحة في الجهاز الجديد وسجّل بصمته.</p>
+</div>
+</div>
+</section>
+</main>
+
+<dialog id="dlg"><form id="lf" method="dialog">
+<div class="dh"><h2 id="dlgT">إضافة عرض</h2><button type="button" class="btn sm b-line" id="dlgX">إغلاق</button></div>
+<div class="db"><div class="fg">
+<label>نوع العقار *<input name="type" list="dTypes" required></label>
+<label>المدينة *<input name="city" list="dCities" required></label>
+<label>الحي *<input name="district" required></label>
+<label>الحالة<select name="st"><option value="rd">جاهز</option><option value="uc">تحت الإنشاء</option><option value="">بدون</option></select></label>
+<label>عدد الغرف<input name="beds" inputmode="numeric"></label>
+<label>دورات المياه<input name="baths" inputmode="numeric"></label>
+<label>المساحة (م²)<input name="area" inputmode="decimal"></label>
+<label>الواجهة<input name="front" list="dFronts"></label>
+<label>السعر * <small>(حسب ترخيص الإعلان)</small><input name="price" inputmode="numeric" required></label>
+<div><label class="chk"><input type="checkbox" name="from"> السعر «يبدأ من»</label><label class="chk"><input type="checkbox" name="neg"> قابل للتفاوض</label></div>
+<label>رقم ترخيص الإعلان<input name="adLic" inputmode="numeric" dir="ltr"></label>
+<label>رابط ترخيص الإعلان <small>(صفحة الهيئة)</small><input name="elan" dir="ltr" placeholder="https://"></label>
+<label>رقم الإعلان <small>(يظهر في رسالة واتساب)</small><input name="id" dir="ltr"></label>
+<label>رابط الإعلان في ديل <small>(اختياري)</small><input name="link" dir="ltr" placeholder="https://"></label>
+<label class="full">العنوان <small>(اختياري، يتكوّن تلقائيًا من النوع والغرف والحي)</small><input name="title"></label>
+<label class="full">وصف قصير<textarea name="note"></textarea></label>
+<label>الحي بالإنجليزي <small>(اختياري)</small><input name="districtEn" dir="ltr"></label>
+<label>العنوان بالإنجليزي <small>(اختياري)</small><input name="titleEn" dir="ltr"></label>
+<label class="full">الوصف بالإنجليزي <small>(اختياري)</small><textarea name="noteEn" dir="ltr"></textarea></label>
+<div class="full"><b>صورة العرض</b><div class="ph"><img id="phV" alt=""><div><input type="file" id="phF" accept="image/*"><p class="muted">تنضغط تلقائيًا قبل الرفع.</p></div></div></div>
+</div></div>
+<div class="df"><button type="submit" id="lfS" class="btn b-gold">حفظ</button><span id="lfM" class="muted" style="align-self:center"></span></div>
+</form></dialog>
+<datalist id="dTypes"><option>شقة</option><option>شقة استوديو</option><option>دور</option><option>فيلا</option><option>دوبلكس</option><option>ملحق</option><option>عمارة</option><option>أرض سكنية</option><option>أرض تجارية</option><option>أرض سكنية تجارية</option></datalist>
+<datalist id="dCities"><option>جدة</option><option>العاصمة المقدسة</option><option>الطائف</option><option>رابغ</option><option>الليث</option><option>القنفذة</option></datalist>
+<datalist id="dFronts"><option>شمالية</option><option>جنوبية</option><option>شرقية</option><option>غربية</option><option>شمالية شرقية</option><option>شمالية غربية</option><option>جنوبية شرقية</option><option>جنوبية غربية</option></datalist>
+
+<script>
+(()=>{
+const API_DEFAULT='';
+const RP='wasitakre.com';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const ERR={auth:'انتهت الجلسة، ادخل بالبصمة مرة ثانية.',reg_closed:'تسجيل البصمة مقفل. افتحه من المحرر (تفعيل_البصمة) أو من جهاز مسجّل.',no_devices:'ما فيه جهاز مسجّل بعد.',bad_signature:'البصمة ما تطابقت مع جهاز مسجّل.',unknown_device:'هذا الجهاز غير مسجّل.',bad_challenge:'انتهت مهلة المحاولة، جرّب مرة ثانية.',bad_origin:'لازم تفتح الصفحة من wasitakre.com',no_user_verification:'لازم تتحقق بالبصمة.',no_github:'اربط GitHub أولًا من الإعدادات.',github_token_invalid:'مفتاح GitHub منتهي أو غير صحيح، اربطه من جديد.',bad_token_format:'المفتاح غير صحيح، انسخه كامل.',no_write_access:'المفتاح ما عنده صلاحية الكتابة على wasitakre.github.io.',missing_price:'اكتب السعر.',missing_type:'اكتب نوع العقار.',missing_location:'اكتب المدينة والحي.',bad_link:'الرابط لازم يبدأ بـ https://',duplicate_id:'رقم الإعلان موجود في عرض ثاني.',last_device:'ما تقدر تحذف آخر جهاز.',bad_price:'السعر غير صحيح.',bad_photo:'الصورة كبيرة أو غير صالحة.'};
+const em=e=>ERR[e]||(/^github_/.test(e)?'GitHub رفض الطلب: '+e:e);
+const flash=(t,k='ok')=>{$('flash').innerHTML=`<div class="msg ${k}">${esc(t)}</div>`;if(k==='ok')setTimeout(()=>{$('flash').innerHTML=''},4000)};
+let API=localStorage.getItem('wasitak_api')||API_DEFAULT;
+let TOK=sessionStorage.getItem('wasitak_t')||'';
+
+async function call(a,data={}){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a,t:TOK},data))});
+  const j=await r.json();
+  if(!j.ok&&j.error==='auth'&&a!=='logout'){TOK='';sessionStorage.removeItem('wasitak_t');show('login');prepLogin()}
+  return j;
+}
+const show=id=>{['setup','login','app'].forEach(s=>$(s).classList.toggle('hide',s!==id));$('out').classList.toggle('hide',id!=='app')};
+
+/* ---------- base64url / CBOR ---------- */
+const b2u=b=>{b=new Uint8Array(b);let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const u2b=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function cbor(b){let i=0;const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  const n=ai=>ai<24?ai:ai===24?b[i++]:ai===25?(i+=2,dv.getUint16(i-2)):ai===26?(i+=4,dv.getUint32(i-4)):(()=>{throw new Error('cbor')})();
+  const v=()=>{const ib=b[i++],mt=ib>>5,ai=ib&31;if(mt===7)return ai===20?false:ai===21?true:null;const x=n(ai);
+    if(mt===0)return x;if(mt===1)return -1-x;if(mt===2){const r=b.slice(i,i+x);i+=x;return r}if(mt===3){const r=new TextDecoder().decode(b.slice(i,i+x));i+=x;return r}
+    if(mt===4){const a=[];for(let k=0;k<x;k++)a.push(v());return a}if(mt===5){const o={};for(let k=0;k<x;k++){const kk=v();o[kk]=v()}return o}if(mt===6)return v();throw new Error('cbor')};
+  return v()}
+
+/* ---------- الدخول ---------- */
+let loginCh=null,loginAt=0,regCh=null,regAt=0;
+async function prepLogin(){
+  $('loginBtn').disabled=true;
+  const st=await call('status');
+  $('regBox').classList.toggle('hide',!st.regOpen);
+  $('loginBtn').classList.toggle('hide',!st.registered);
+  $('loginNote').textContent=st.registered?'الصفحة هذي خاصة بك، ما يفتحها إلا جهاز مسجّل.':(st.regOpen?'سجّل بصمتك أول مرة.':'ما فيه جهاز مسجّل بعد. افتح التسجيل من المحرر بتشغيل «تفعيل_البصمة».');
+  if(st.registered){const b=await call('loginBegin');if(b.ok){loginCh=b;loginAt=Date.now()}}
+  if(st.regOpen){const r=await call('regBegin');if(r.ok){regCh=r;regAt=Date.now()}}
+  $('loginBtn').disabled=false;
+}
+$('loginBtn').onclick=async()=>{
+  if(!loginCh||Date.now()-loginAt>480000){await prepLogin();}
+  const c=loginCh;loginCh=null;
+  try{
+    const cr=await navigator.credentials.get({publicKey:{challenge:u2b(c.challenge),rpId:RP,allowCredentials:c.ids.map(id=>({type:'public-key',id:u2b(id)})),userVerification:'required',timeout:60000}});
+    const j=await call('loginFinish',{id:b2u(cr.rawId),clientDataJSON:b2u(cr.response.clientDataJSON),authenticatorData:b2u(cr.response.authenticatorData),signature:b2u(cr.response.signature)});
+    if(!j.ok){flash(em(j.error),'bad');prepLogin();return}
+    TOK=j.token;sessionStorage.setItem('wasitak_t',TOK);flash('أهلًا بك 👋');openApp();
+  }catch(e){flash('ما تم التحقق: '+(e.name==='NotAllowedError'?'ألغيت البصمة أو انتهت المهلة.':e.message),'bad');prepLogin()}
+};
+const devName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'آيفون':/iPad/.test(u)?'آيباد':/Android/.test(u)?'جوال أندرويد':/Windows/.test(u)?'لابتوب ويندوز':/Mac/.test(u)?'ماك':'جهاز'};
+$('regBtn').onclick=async()=>{
+  if(!regCh||Date.now()-regAt>480000){await prepLogin()}
+  const c=regCh;regCh=null;if(!c){flash(ERR.reg_closed,'bad');return}
+  try{
+    const cr=await navigator.credentials.create({publicKey:{challenge:u2b(c.challenge),rp:{id:RP,name:'وسيطك العقاري'},user:{id:u2b(c.userId),name:'hamed',displayName:'حامد رافد الحربي'},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},excludeCredentials:(c.exclude||[]).map(id=>({type:'public-key',id:u2b(id)})),attestation:'none',timeout:90000}});
+    const att=cbor(new Uint8Array(cr.response.attestationObject));
+    const j=await call('regFinish',{id:b2u(cr.rawId),name:devName(),clientDataJSON:b2u(cr.response.clientDataJSON),authData:b2u(att.authData)});
+    if(!j.ok){flash(em(j.error),'bad');prepLogin();return}
+    flash('تم تسجيل بصمة هذا الجهاز ✓ ادخل الحين بالبصمة.');prepLogin();
+  }catch(e){flash('ما تم التسجيل: '+(e.name==='InvalidStateError'?'هذا الجهاز مسجّل من قبل.':e.name==='NotAllowedError'?'ألغيت البصمة أو انتهت المهلة.':e.message),'bad');prepLogin()}
+};
+$('out').onclick=async()=>{await call('logout');TOK='';sessionStorage.removeItem('wasitak_t');show('login');prepLogin()};
+
+/* ---------- الإعداد ---------- */
+$('copyCode').onclick=async()=>{try{const t=await (await fetch('admin-backend.txt',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);flash('تم نسخ الكود ✓')}catch(e){window.open('admin-backend.txt','_blank')}};
+$('apiSave').onclick=async()=>{const v=$('apiIn').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){flash('الرابط لازم يكون رابط تطبيق الويب وينتهي بـ /exec','bad');return}
+  API=v;try{const j=await call('status');if(!j.ok)throw 0}catch(e){flash('ما قدرت أوصل للرابط. تأكد إن الوصول «أي شخص».','bad');return}
+  localStorage.setItem('wasitak_api',v);show('login');prepLogin()};
+
+/* ---------- التبويبات ---------- */
+const tab=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['reqs','lst','set'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t));if(t==='lst'&&!LS)loadL();if(t==='set')loadSet()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go)});
+function openApp(){show('app');tab('reqs');loadR()}
+
+/* ---------- الطلبات ---------- */
+let RQ=null;
+const waNum=p=>{let d=String(p||'').replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('05')&&d.length===10)d='966'+d.slice(1);else if(/^5\d{8}$/.test(d))d='966'+d;return d.length>=8?d:''};
+async function loadR(){
+  $('rqC').textContent='جاري التحميل...';
+  const j=await call('requests');if(!j.ok){$('rqC').textContent=em(j.error);return}
+  RQ=j;
+  $('rqF').innerHTML='<option value="">كل الحالات</option>'+j.statuses.map(s=>`<option>${esc(s)}</option>`).join('');
+  drawR();
+}
+function drawR(){
+  if(!RQ)return;
+  const h=RQ.headers,iSt=h.indexOf('الحالة'),iPh=h.indexOf('الجوال'),iWa=h.indexOf('واتساب العميل'),iM=h.indexOf('م');
+  const cols=h.map((x,i)=>i).filter(i=>i!==iWa&&i!==iM&&i!==iSt);
+  const f=$('rqF').value,q=$('rqQ').value.trim();
+  const rows=RQ.rows.filter(r=>(!f||r.v[iSt]===f)&&(!q||r.v.join(' ').includes(q)));
+  $('rqC').textContent=`${rows.length} طلب`+(RQ.rows.length!==rows.length?` من ${RQ.rows.length}`:'');
+  $('rqH').innerHTML='<tr><th>م</th>'+cols.map(i=>`<th>${esc(h[i])}</th>`).join('')+(iSt>=0?'<th>الحالة</th>':'')+'</tr>';
+  $('rqB').innerHTML=rows.map((r,k)=>{const st=iSt>=0?r.v[iSt]:'';return `<tr class="${st==='جديد'||!st?'new':''}"><td>${k+1}</td>`+cols.map(i=>{const v=r.v[i];if(i===iPh){const w=waNum(v);return `<td class="nw">${esc(v)}${w?`<br><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${w}">واتساب ↗</a>`:''}</td>`}return `<td${v.length<16?' class="nw"':''}>${esc(v)}</td>`}).join('')+(iSt>=0?`<td><select data-row="${r.row}">${RQ.statuses.map(s=>`<option${s===st?' selected':''}>${esc(s)}</option>`).join('')}${RQ.statuses.includes(st)||!st?'':`<option selected>${esc(st)}</option>`}</select></td>`:'')+'</tr>'}).join('')||`<tr><td colspan="${cols.length+2}" class="muted">ما فيه طلبات.</td></tr>`;
+  $('rqB').querySelectorAll('select').forEach(s=>s.onchange=async()=>{s.disabled=true;const j=await call('setReqStatus',{row:s.dataset.row,status:s.value});s.disabled=false;if(j.ok){const r=RQ.rows.find(x=>String(x.row)===s.dataset.row);if(r)r.v[iSt]=s.value;flash('تم تحديث الحالة ✓');drawR()}else flash(em(j.error),'bad')});
+}
+$('rqF').onchange=drawR;$('rqQ').oninput=drawR;$('rqR').onclick=loadR;
+
+/* ---------- العروض ---------- */
+let LS=null,EDIT=null,PHOTO=null;
+const RT=n=>n==1?'بغرفة واحدة':n==2?'بغرفتين':n<=10?n+' غرف':n+' غرفة';
+const ttl=o=>o.title||((o.type||'').startsWith('أرض')||!o.beds?`${o.type} للبيع في حي ${o.district}`:`${o.type} ${RT(o.beds)} للبيع في حي ${o.district}`);
+async function loadL(){
+  $('ls').innerHTML='<p class="muted">جاري التحميل...</p>';
+  const j=await call('listings');
+  if(!j.ok){$('ghWarn').classList.toggle('hide',j.error!=='no_github'&&j.error!=='github_token_invalid');$('ls').innerHTML=j.error==='no_github'?'':`<p class="msg bad">${esc(em(j.error))}</p>`;
+    if(j.error==='no_github'){try{const r=await fetch('listings-data.js?'+Date.now());const t=await r.text();LS=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));drawL(true)}catch(e){}}return}
+  $('ghWarn').classList.add('hide');LS=j.list;drawL();
+}
+function drawL(ro){
+  $('lsC').textContent=`${LS.length} عرض، الظاهر ${LS.filter(o=>!o.hide).length}`;
+  $('ls').innerHTML=LS.map((o,i)=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
+  $('ls').querySelectorAll('button[data-op]').forEach(b=>b.onclick=async()=>{
+    const k=b.dataset.k,op=b.dataset.op,o=LS.find(x=>x.id===k);
+    if(op==='edit'){openForm(o);return}
+    if(op==='delete'&&!confirm(`حذف «${ttl(o)}» من الموقع نهائيًا؟`))return;
+    b.disabled=true;const j=await call('listingAction',{key:k,op});
+    if(j.ok){LS=j.list;drawL();flash(op==='delete'?'تم الحذف ✓':op==='hide'?'تم إخفاء العرض ✓':op==='show'?'تم إظهار العرض ✓':'تم الترتيب ✓')}else{b.disabled=false;flash(em(j.error),'bad')}
+  });
+}
+$('lsR').onclick=loadL;
+const F=$('lf');
+function openForm(o){
+  EDIT=o||null;PHOTO=null;F.reset();$('lfM').textContent='';$('phF').value='';
+  $('dlgT').textContent=o?'تعديل العرض':'إضافة عرض';
+  const v=o||{st:'rd',city:'جدة'};
+  ['type','city','district','beds','baths','area','front','price','adLic','elan','id','link','title','note','districtEn','titleEn','noteEn'].forEach(k=>{F.elements[k].value=v[k]==null?'':v[k]});
+  F.elements.st.value=v.st||'';F.elements.from.checked=!!v.from;F.elements.neg.checked=!!v.neg;
+  $('phV').src=v.imgUrl||'app-icon.png';
+  $('dlg').showModal();
+}
+$('addL').onclick=()=>openForm(null);
+$('dlgX').onclick=()=>$('dlg').close();
+$('phF').onchange=async()=>{const f=$('phF').files[0];if(!f)return;$('lfM').textContent='جاري تجهيز الصورة...';try{PHOTO=await shrink(f);$('phV').src=PHOTO.url;$('lfM').textContent=''}catch(e){PHOTO=null;$('lfM').textContent='ما قدرت أقرأ الصورة.'}};
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const M=1400,s=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  c.toBlob(b=>{const go=(bl,ext)=>{const r=new FileReader();r.onload=()=>res({ext,data:r.result.split(',')[1],url:URL.createObjectURL(bl)});r.readAsDataURL(bl)};if(b&&b.type==='image/webp')go(b,'webp');else c.toBlob(j=>j?go(j,'jpg'):rej(),'image/jpeg',.85)},'image/webp',.82)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+F.onsubmit=async e=>{
+  e.preventDefault();
+  const it={};['type','city','district','beds','baths','area','front','price','adLic','elan','id','link','title','note','districtEn','titleEn','noteEn','st'].forEach(k=>it[k]=F.elements[k].value.trim());
+  it.from=F.elements.from.checked;it.neg=F.elements.neg.checked;
+  if(it.link&&/dealapp\.sa\/ar\//.test(it.link))it.linkEn=it.link.replace('/ar/','/en/');
+  else if(EDIT&&EDIT.linkEn&&it.link===EDIT.link)it.linkEn=EDIT.linkEn;
+  $('lfS').disabled=true;
+  try{
+    if(PHOTO){$('lfM').textContent='جاري رفع الصورة...';const u=await call('uploadPhoto',{ext:PHOTO.ext,data:PHOTO.data});if(!u.ok)throw new Error(em(u.error));it.imgUrl=u.imgUrl}
+    else if(EDIT&&EDIT.imgUrl)it.imgUrl=EDIT.imgUrl;
+    $('lfM').textContent='جاري الحفظ...';
+    const j=await call('saveListing',{key:EDIT?EDIT.id:'',item:it});
+    if(!j.ok)throw new Error(em(j.error));
+    LS=j.list;drawL();$('dlg').close();flash('تم الحفظ ✓ يظهر في الموقع خلال دقائق.');
+  }catch(err){$('lfM').textContent=err.message}
+  $('lfS').disabled=false;
+};
+
+/* ---------- الإعدادات ---------- */
+async function loadSet(){
+  $('ghSt').textContent='جاري الفحص...';
+  const g=await call('ghStatus');
+  $('ghSt').innerHTML=g.connected?'<span style="color:var(--ok);font-weight:700">مربوط ✓</span> تقدر تضيف وتعدّل العروض.':'غير مربوط بعد.';
+  $('ghForm').classList.toggle('hide',!!g.connected);
+  if(g.connected)$('ghSt').innerHTML+=' <a href="#" id="ghRe">تغيير المفتاح</a>';
+  const r=$('ghRe');if(r)r.onclick=e=>{e.preventDefault();$('ghForm').classList.remove('hide')};
+  const d=await call('devices');
+  if(d.ok)$('devs').innerHTML=d.devices.map(x=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>📱 ${esc(x.name)} <span class="muted">— ${esc(x.added)}</span></span><button class="btn sm b-red" style="flex:0 0 auto" data-dev="${esc(x.id)}">حذف</button></div>`).join('')+(d.regOpen?'<p class="msg info">التسجيل مفتوح الحين لجهاز جديد.</p>':'');
+  $('devs').querySelectorAll('[data-dev]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف هذا الجهاز؟ ما راح يقدر يدخل بعدها.'))return;const j=await call('removeDevice',{id:b.dataset.dev});if(j.ok){flash('تم الحذف ✓');loadSet()}else flash(em(j.error),'bad')});
+}
+$('ghSave').onclick=async()=>{const v=$('ghTok').value.trim();if(!v)return;$('ghSave').disabled=true;const j=await call('setGhToken',{token:v});$('ghSave').disabled=false;$('ghTok').value='';if(j.ok){flash('تم ربط GitHub ✓');loadSet();LS=null}else flash(em(j.error),'bad')};
+$('addDev').onclick=async()=>{const j=await call('openDeviceReg');if(j.ok){flash('التسجيل مفتوح 10 دقائق. افتح wasitakre.com/admin.html في الجهاز الجديد واضغط «سجّل بصمة هذا الجهاز».');loadSet()}else flash(em(j.error),'bad')};
+
+/* ---------- البداية ---------- */
+if(!window.PublicKeyCredential){show('login');$('loginBtn').disabled=true;$('loginNote').textContent='المتصفح هذا ما يدعم البصمة. افتح الصفحة من Chrome أو Safari.';}
+else if(!API){show('setup')}
+else if(TOK){call('requests').then(j=>{if(j.ok){show('app');tab('reqs');RQ=j;$('rqF').innerHTML='<option value="">كل الحالات</option>'+j.statuses.map(s=>`<option>${esc(s)}</option>`).join('');drawR()}})}
+else{show('login');prepLogin()}
+})();
+</script>
+</body>
+</html>

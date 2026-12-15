@@ -1,0 +1,487 @@
+/**
+ * وسيطك العقاري — خادم صفحة الإدارة الخاصة (Google Apps Script)
+ * ---------------------------------------------------------------
+ * - الدخول بالبصمة (WebAuthn / Passkey): الخادم هنا يتحقق من توقيع الجوال بنفسه،
+ *   فما يقدر أحد يدخل بدون بصمة جهاز مسجّل.
+ * - تسجيل جهاز جديد لا يُفتح إلا من هنا (الدالة تفعيل_البصمة) أو من داخل الصفحة بعد الدخول.
+ * - الطلبات تُقرأ من جدول «طلبات موقع وسيطك العقاري».
+ * - العروض تُحفظ في ملف listings-data.js في GitHub بمفتاح محفوظ هنا في خصائص السكربت فقط.
+ * لا تضع أي كلمة مرور أو مفتاح داخل هذا الكود.
+ */
+
+var CFG = {
+  ORIGIN: 'https://wasitakre.com',
+  RP_ID: 'wasitakre.com',
+  SHEET_ID: '1LGKlWghx_2jww2n7YvZdAEg1GPXnGCj78n_mhq2DfIw',
+  SHEET_NAME: 'الطلبات',
+  REPO: 'wasitakre/wasitakre.github.io',
+  BRANCH: 'main',
+  DATA_PATH: 'listings-data.js',
+  FAL: '1100005350',
+  SESSION_SECONDS: 6 * 3600,
+  STATUSES: ['جديد', 'قيد المتابعة', 'تم التواصل', 'مغلق']
+};
+
+/* ============ تُشغَّل مرة من المحرر: تمنح الصلاحيات وتفتح تسجيل البصمة لمدة ساعة ============ */
+function تفعيل_البصمة() {
+  SpreadsheetApp.openById(CFG.SHEET_ID).getName();
+  UrlFetchApp.getRequest('https://api.github.com/');
+  openRegistration_(60);
+  Logger.log('تم. افتح صفحة الإدارة على جوالك خلال ساعة وسجّل بصمتك.');
+}
+
+/* ============ مدخل الطلبات ============ */
+function doGet() {
+  return out_({ ok: true, service: 'wasitak-admin' });
+}
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
+  catch (err) { return out_({ ok: false, error: 'bad_json' }); }
+  try {
+    return out_(route_(req));
+  } catch (err) {
+    return out_({ ok: false, error: String(err && err.message || err) });
+  }
+}
+
+function route_(r) {
+  switch (r.a) {
+    case 'status': return { ok: true, registered: creds_().length > 0, regOpen: regOpen_() };
+    case 'regBegin': return regBegin_();
+    case 'regFinish': return regFinish_(r);
+    case 'loginBegin': return loginBegin_();
+    case 'loginFinish': return loginFinish_(r);
+  }
+  if (!session_(r.t)) return { ok: false, error: 'auth' };
+  switch (r.a) {
+    case 'logout': CacheService.getScriptCache().remove('s:' + r.t); return { ok: true };
+    case 'requests': return requests_();
+    case 'setReqStatus': return setReqStatus_(r);
+    case 'listings': return listingsGet_();
+    case 'saveListing': return withLock_(function () { return saveListing_(r); });
+    case 'listingAction': return withLock_(function () { return listingAction_(r); });
+    case 'uploadPhoto': return uploadPhoto_(r);
+    case 'ghStatus': return ghStatus_();
+    case 'setGhToken': return setGhToken_(r);
+    case 'devices': return { ok: true, devices: creds_().map(function (c) { return { id: c.id, name: c.name, added: c.added }; }), regOpen: regOpen_() };
+    case 'openDeviceReg': openRegistration_(10); return { ok: true };
+    case 'removeDevice': return removeDevice_(r);
+  }
+  return { ok: false, error: 'unknown_action' };
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function withLock_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+/* ============ البصمة (WebAuthn) ============ */
+function props_() { return PropertiesService.getScriptProperties(); }
+function creds_() { return JSON.parse(props_().getProperty('CREDS') || '[]'); }
+function saveCreds_(c) { props_().setProperty('CREDS', JSON.stringify(c)); }
+function openRegistration_(minutes) { props_().setProperty('REG_UNTIL', String(Date.now() + minutes * 60000)); }
+function regOpen_() { return Number(props_().getProperty('REG_UNTIL') || 0) > Date.now(); }
+
+function randB64u_(nBytes) {
+  var b = [];
+  while (b.length < nBytes) {
+    var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid() + Date.now() + Math.random());
+    b = b.concat(d);
+  }
+  return b64uEnc_(b.slice(0, nBytes));
+}
+function b64uEnc_(bytes) { return Utilities.base64EncodeWebSafe(bytes.map(function (x) { return x > 127 ? x - 256 : x; })).replace(/=+$/, ''); }
+function b64uDec_(s) {
+  s = String(s || '').replace(/=+$/, '');
+  while (s.length % 4) s += '=';
+  return Utilities.base64DecodeWebSafe(s).map(function (x) { return x & 255; });
+}
+function sha256_(bytes) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes.map(function (x) { return x > 127 ? x - 256 : x; })).map(function (x) { return x & 255; });
+}
+function utf8Bytes_(s) { return Utilities.newBlob(s).getBytes().map(function (x) { return x & 255; }); }
+function utf8Str_(bytes) { return Utilities.newBlob(bytes.map(function (x) { return x > 127 ? x - 256 : x; })).getDataAsString('UTF-8'); }
+function eqBytes_(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+
+function takeChallenge_(kind, ch) {
+  var c = CacheService.getScriptCache(), k = kind + ':' + ch;
+  if (!ch || c.get(k) !== '1') return false;
+  c.remove(k);
+  return true;
+}
+
+function checkClientData_(cdBytes, type, kind) {
+  var cd = JSON.parse(utf8Str_(cdBytes));
+  if (cd.type !== type) throw new Error('bad_type');
+  if (cd.origin !== CFG.ORIGIN) throw new Error('bad_origin');
+  if (!takeChallenge_(kind, String(cd.challenge || '').replace(/=+$/, ''))) throw new Error('bad_challenge');
+  return cd;
+}
+
+function checkAuthData_(ad) {
+  if (ad.length < 37) throw new Error('bad_authdata');
+  if (!eqBytes_(ad.slice(0, 32), sha256_(utf8Bytes_(CFG.RP_ID)))) throw new Error('bad_rp');
+  var flags = ad[32];
+  if (!(flags & 1) || !(flags & 4)) throw new Error('no_user_verification');
+  return { flags: flags, count: ((ad[33] << 24) >>> 0) + (ad[34] << 16) + (ad[35] << 8) + ad[36] };
+}
+
+function regBegin_() {
+  if (!regOpen_()) return { ok: false, error: 'reg_closed' };
+  var ch = randB64u_(32);
+  CacheService.getScriptCache().put('reg:' + ch, '1', 600);
+  var uid = props_().getProperty('USER_ID');
+  if (!uid) { uid = randB64u_(16); props_().setProperty('USER_ID', uid); }
+  return { ok: true, challenge: ch, userId: uid, exclude: creds_().map(function (c) { return c.id; }) };
+}
+
+function regFinish_(r) {
+  if (!regOpen_()) return { ok: false, error: 'reg_closed' };
+  checkClientData_(b64uDec_(r.clientDataJSON), 'webauthn.create', 'reg');
+  var ad = b64uDec_(r.authData);
+  var info = checkAuthData_(ad);
+  if (!(info.flags & 64)) throw new Error('no_credential');
+  var p = 37 + 16;
+  var idLen = (ad[p] << 8) + ad[p + 1]; p += 2;
+  var credId = ad.slice(p, p + idLen); p += idLen;
+  if (b64uEnc_(credId) !== String(r.id).replace(/=+$/, '')) throw new Error('id_mismatch');
+  var key = parseCoseEc2_(ad.slice(p));
+  if (!onCurve_(bytesToBig_(key.x), bytesToBig_(key.y))) throw new Error('bad_key');
+  var list = creds_();
+  list.push({ id: b64uEnc_(credId), x: b64uEnc_(key.x), y: b64uEnc_(key.y), count: info.count,
+    name: String(r.name || 'جهاز').slice(0, 40), added: Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy/MM/dd HH:mm') });
+  saveCreds_(list);
+  props_().deleteProperty('REG_UNTIL');
+  return { ok: true };
+}
+
+/* يقرأ مفتاح EC2 (P-256 / ES256) من صيغة COSE */
+function parseCoseEc2_(b) {
+  var i = 0;
+  function head() {
+    var ib = b[i++], mt = ib >> 5, ai = ib & 31, v;
+    if (ai < 24) v = ai;
+    else if (ai === 24) v = b[i++];
+    else if (ai === 25) { v = (b[i] << 8) + b[i + 1]; i += 2; }
+    else throw new Error('bad_cbor');
+    return { mt: mt, v: v };
+  }
+  function val() {
+    var h = head();
+    if (h.mt === 0) return h.v;
+    if (h.mt === 1) return -1 - h.v;
+    if (h.mt === 2) { var s = b.slice(i, i + h.v); i += h.v; return s; }
+    throw new Error('bad_cbor');
+  }
+  var m = head();
+  if (m.mt !== 5) throw new Error('bad_cose');
+  var k = {};
+  for (var n = 0; n < m.v; n++) { var key = val(); k[key] = val(); }
+  if (k[1] !== 2 || k[3] !== -7 || k[-1] !== 1) throw new Error('unsupported_key');
+  if (!k[-2] || k[-2].length !== 32 || !k[-3] || k[-3].length !== 32) throw new Error('bad_cose');
+  return { x: k[-2], y: k[-3] };
+}
+
+function loginBegin_() {
+  var list = creds_();
+  if (!list.length) return { ok: false, error: 'no_devices', regOpen: regOpen_() };
+  var ch = randB64u_(32);
+  CacheService.getScriptCache().put('auth:' + ch, '1', 600);
+  return { ok: true, challenge: ch, ids: list.map(function (c) { return c.id; }) };
+}
+
+function loginFinish_(r) {
+  var list = creds_(), id = String(r.id || '').replace(/=+$/, ''), cred = null, idx = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) { cred = list[i]; idx = i; }
+  if (!cred) return { ok: false, error: 'unknown_device' };
+  var cdBytes = b64uDec_(r.clientDataJSON);
+  checkClientData_(cdBytes, 'webauthn.get', 'auth');
+  var ad = b64uDec_(r.authenticatorData);
+  var info = checkAuthData_(ad);
+  var msg = ad.concat(sha256_(cdBytes));
+  if (!ecdsaVerify_(msg, b64uDec_(r.signature), b64uDec_(cred.x), b64uDec_(cred.y))) return { ok: false, error: 'bad_signature' };
+  if (info.count > 0 || cred.count > 0) {
+    if (info.count <= cred.count) return { ok: false, error: 'counter' };
+    list[idx].count = info.count; saveCreds_(list);
+  }
+  var tok = randB64u_(32);
+  CacheService.getScriptCache().put('s:' + tok, '1', CFG.SESSION_SECONDS);
+  return { ok: true, token: tok, hours: CFG.SESSION_SECONDS / 3600 };
+}
+
+function session_(t) {
+  return !!t && /^[A-Za-z0-9_-]{40,}$/.test(t) && CacheService.getScriptCache().get('s:' + t) === '1';
+}
+
+function removeDevice_(r) {
+  var list = creds_().filter(function (c) { return c.id !== r.id; });
+  if (!list.length) return { ok: false, error: 'last_device' };
+  saveCreds_(list);
+  return { ok: true };
+}
+
+/* ============ ECDSA P-256 ============ */
+var EC = (function () {
+  var p = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff');
+  return {
+    p: p,
+    a: p - BigInt(3),
+    b: BigInt('0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b'),
+    n: BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'),
+    gx: BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
+    gy: BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')
+  };
+})();
+var B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B3 = BigInt(3), B4 = BigInt(4), B8 = BigInt(8);
+
+function mod_(a, m) { var r = a % m; return r < B0 ? r + m : r; }
+function inv_(a, m) {
+  var t = B0, nt = B1, r = m, nr = mod_(a, m);
+  while (nr !== B0) { var q = r / nr, tmp = t - q * nt; t = nt; nt = tmp; tmp = r - q * nr; r = nr; nr = tmp; }
+  if (r !== B1) throw new Error('not_invertible');
+  return mod_(t, m);
+}
+function bytesToBig_(b) { var h = '0x0'; for (var i = 0; i < b.length; i++) h += (b[i] < 16 ? '0' : '') + b[i].toString(16); return BigInt(h); }
+function onCurve_(x, y) {
+  var p = EC.p;
+  if (x <= B0 || x >= p || y <= B0 || y >= p) return false;
+  return mod_(y * y - (x * x * x + EC.a * x + EC.b), p) === B0;
+}
+/* إحداثيات جاكوبي: [X, Y, Z] ، Z=0 نقطة اللانهاية */
+function jDouble_(P) {
+  var p = EC.p, X = P[0], Y = P[1], Z = P[2];
+  if (Z === B0 || Y === B0) return [B0, B1, B0];
+  var YY = mod_(Y * Y, p), S = mod_(B4 * X * YY, p), ZZ = mod_(Z * Z, p);
+  var M = mod_(B3 * (X - ZZ) * (X + ZZ), p);
+  var X3 = mod_(M * M - B2 * S, p);
+  var Y3 = mod_(M * (S - X3) - B8 * YY * YY, p);
+  var Z3 = mod_(B2 * Y * Z, p);
+  return [X3, Y3, Z3];
+}
+function jAdd_(P, Q) {
+  var p = EC.p;
+  if (P[2] === B0) return Q;
+  if (Q[2] === B0) return P;
+  var Z1Z1 = mod_(P[2] * P[2], p), Z2Z2 = mod_(Q[2] * Q[2], p);
+  var U1 = mod_(P[0] * Z2Z2, p), U2 = mod_(Q[0] * Z1Z1, p);
+  var S1 = mod_(P[1] * Q[2] * Z2Z2, p), S2 = mod_(Q[1] * P[2] * Z1Z1, p);
+  if (U1 === U2) return S1 === S2 ? jDouble_(P) : [B0, B1, B0];
+  var H = mod_(U2 - U1, p), R = mod_(S2 - S1, p);
+  var HH = mod_(H * H, p), HHH = mod_(H * HH, p), V = mod_(U1 * HH, p);
+  var X3 = mod_(R * R - HHH - B2 * V, p);
+  var Y3 = mod_(R * (V - X3) - S1 * HHH, p);
+  var Z3 = mod_(P[2] * Q[2] * H, p);
+  return [X3, Y3, Z3];
+}
+function ecdsaVerify_(msgBytes, derSig, xb, yb) {
+  var n = EC.n, p = EC.p;
+  var qx = bytesToBig_(xb), qy = bytesToBig_(yb);
+  if (!onCurve_(qx, qy)) return false;
+  var rs = parseDer_(derSig);
+  if (!rs) return false;
+  var r = rs[0], s = rs[1];
+  if (r <= B0 || r >= n || s <= B0 || s >= n) return false;
+  var e = bytesToBig_(sha256_(msgBytes));
+  var w = inv_(s, n), u1 = mod_(e * w, n), u2 = mod_(r * w, n);
+  var G = [EC.gx, EC.gy, B1], Q = [qx, qy, B1], GQ = jAdd_(G, Q);
+  var R = [B0, B1, B0];
+  for (var i = 255; i >= 0; i--) {
+    R = jDouble_(R);
+    var bi = BigInt(i);
+    var b1 = (u1 >> bi) & B1, b2 = (u2 >> bi) & B1;
+    if (b1 === B1 && b2 === B1) R = jAdd_(R, GQ);
+    else if (b1 === B1) R = jAdd_(R, G);
+    else if (b2 === B1) R = jAdd_(R, Q);
+  }
+  if (R[2] === B0) return false;
+  var zi = inv_(R[2], p), x = mod_(R[0] * zi * zi, p);
+  return mod_(x, n) === r;
+}
+function parseDer_(b) {
+  try {
+    var i = 0;
+    if (b[i++] !== 0x30) return null;
+    var len = b[i++]; if (len & 0x80) { if (len !== 0x81) return null; len = b[i++]; }
+    if (len !== b.length - i) return null;
+    var out = [];
+    for (var k = 0; k < 2; k++) {
+      if (b[i++] !== 0x02) return null;
+      var l = b[i++]; if (l < 1 || l > 33) return null;
+      out.push(bytesToBig_(b.slice(i, i + l))); i += l;
+    }
+    return i === b.length ? out : null;
+  } catch (e) { return null; }
+}
+
+/* ============ الطلبات (جدول قوقل شيت) ============ */
+function reqSheet_() {
+  var ss = SpreadsheetApp.openById(CFG.SHEET_ID);
+  return ss.getSheetByName(CFG.SHEET_NAME) || ss.getSheets()[0];
+}
+function requests_() {
+  var sh = reqSheet_(), last = sh.getLastRow(), cols = sh.getLastColumn();
+  if (last < 1) return { ok: true, headers: [], rows: [] };
+  var head = sh.getRange(1, 1, 1, cols).getDisplayValues()[0];
+  var start = Math.max(2, last - 299);
+  var rows = last >= 2 ? sh.getRange(start, 1, last - start + 1, cols).getDisplayValues() : [];
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].join('').trim() === '') continue;
+    out.push({ row: start + i, v: rows[i] });
+  }
+  return { ok: true, headers: head, rows: out.reverse(), statuses: CFG.STATUSES };
+}
+function setReqStatus_(r) {
+  if (CFG.STATUSES.indexOf(r.status) < 0) return { ok: false, error: 'bad_status' };
+  var sh = reqSheet_(), row = Number(r.row);
+  if (!(row >= 2 && row <= sh.getLastRow())) return { ok: false, error: 'bad_row' };
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  var c = head.indexOf('الحالة');
+  if (c < 0) return { ok: false, error: 'no_status_column' };
+  sh.getRange(row, c + 1).setValue(r.status);
+  return { ok: true };
+}
+
+/* ============ GitHub ============ */
+function ghToken_() { return props_().getProperty('GH_TOKEN'); }
+function gh_(method, path, body) {
+  var tok = ghToken_();
+  if (!tok) throw new Error('no_github');
+  var opt = { method: method, muteHttpExceptions: true, headers: {
+    Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } };
+  if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
+  var res = UrlFetchApp.fetch('https://api.github.com' + path, opt);
+  var code = res.getResponseCode(), txt = res.getContentText();
+  if (code === 401) throw new Error('github_token_invalid');
+  if (code >= 300) throw new Error('github_' + code + ': ' + txt.slice(0, 200));
+  return txt ? JSON.parse(txt) : {};
+}
+function ghStatus_() {
+  if (!ghToken_()) return { ok: true, connected: false };
+  try {
+    var repo = gh_('get', '/repos/' + CFG.REPO);
+    return { ok: true, connected: !!(repo.permissions && repo.permissions.push) };
+  } catch (e) { return { ok: true, connected: false, error: String(e.message) }; }
+}
+function setGhToken_(r) {
+  var tok = String(r.token || '').trim();
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tok)) return { ok: false, error: 'bad_token_format' };
+  var old = ghToken_();
+  props_().setProperty('GH_TOKEN', tok);
+  try {
+    var repo = gh_('get', '/repos/' + CFG.REPO);
+    var f = gh_('get', '/repos/' + CFG.REPO + '/contents/' + CFG.DATA_PATH + '?ref=' + CFG.BRANCH);
+    if (!(repo.permissions && repo.permissions.push) || !f.sha) throw new Error('no_write_access');
+    return { ok: true };
+  } catch (e) {
+    if (old) props_().setProperty('GH_TOKEN', old); else props_().deleteProperty('GH_TOKEN');
+    return { ok: false, error: String(e.message) };
+  }
+}
+
+/* ============ العروض ============ */
+function readData_() {
+  var f = gh_('get', '/repos/' + CFG.REPO + '/contents/' + CFG.DATA_PATH + '?ref=' + CFG.BRANCH);
+  var txt = Utilities.newBlob(Utilities.base64Decode(String(f.content).replace(/\s/g, ''))).getDataAsString('UTF-8');
+  var a = txt.indexOf('window.WL='), s = txt.indexOf('[', a), e = txt.lastIndexOf(']');
+  if (a < 0 || s < 0 || e < s) throw new Error('data_file_format');
+  return { sha: f.sha, list: JSON.parse(txt.slice(s, e + 1)) };
+}
+function writeData_(list, sha, message) {
+  var body = '/* بيانات عروض الموقع — تُحدَّث من صفحة الإدارة. */\nwindow.WL=[\n' +
+    list.map(function (o) { return JSON.stringify(o); }).join(',\n') + '\n];\n';
+  gh_('put', '/repos/' + CFG.REPO + '/contents/' + CFG.DATA_PATH, {
+    message: message, branch: CFG.BRANCH, sha: sha,
+    content: Utilities.base64Encode(body, Utilities.Charset.UTF_8) });
+}
+function listingsGet_() {
+  var d = readData_();
+  return { ok: true, list: d.list };
+}
+
+var ORDER = ['st', 'id', 'type', 'beds', 'baths', 'area', 'price', 'from', 'neg', 'district', 'districtEn', 'city', 'front',
+  'lic', 'adLic', 'imgUrl', 'img', 'elan', 'link', 'linkEn', 'title', 'titleEn', 'stx', 'stxEn', 'note', 'noteEn', 'hide'];
+function clean_(o) {
+  var out = {};
+  function txt(k, max) { var v = String(o[k] == null ? '' : o[k]).replace(/[\u0000-\u001f<>]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max || 120); if (v) out[k] = v; }
+  function num(k, req) {
+    var v = String(o[k] == null ? '' : o[k]).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[,\s،]/g, '');
+    if (v === '') { if (req) throw new Error('missing_' + k); return; }
+    var n = Number(v); if (!isFinite(n) || n < 0) throw new Error('bad_' + k); out[k] = n;
+  }
+  function url(k) { var v = String(o[k] || '').trim(); if (!v) return; if (!/^https:\/\/[^\s"'<>]+$/.test(v)) throw new Error('bad_link'); out[k] = v.slice(0, 400); }
+  if (o.st === 'rd' || o.st === 'uc') out.st = o.st;
+  txt('id', 30); txt('type', 40);
+  if (!out.type) throw new Error('missing_type');
+  num('beds'); num('baths'); num('area'); num('price', true);
+  if (o.from) out.from = true;
+  if (o.neg) out.neg = true;
+  txt('district', 60); txt('districtEn', 60); txt('city', 40); txt('front', 40);
+  if (!out.district || !out.city) throw new Error('missing_location');
+  out.lic = CFG.FAL;
+  txt('adLic', 20);
+  if (o.imgUrl) { if (!/^img\/[A-Za-z0-9._-]+$/.test(o.imgUrl)) throw new Error('bad_image'); out.imgUrl = o.imgUrl; }
+  url('elan'); url('link'); url('linkEn');
+  txt('title', 120); txt('titleEn', 120); txt('note', 400); txt('noteEn', 400);
+  if (o.hide) out.hide = true;
+  return out;
+}
+function ordered_(o) {
+  var out = {};
+  ORDER.forEach(function (k) { if (o[k] !== undefined && o[k] !== null && o[k] !== '') out[k] = o[k]; });
+  Object.keys(o).forEach(function (k) { if (!(k in out) && o[k] !== undefined && o[k] !== null && o[k] !== '') out[k] = o[k]; });
+  return out;
+}
+function saveListing_(r) {
+  var d = readData_(), list = d.list, c = clean_(r.item || {});
+  var idx = -1;
+  if (r.key) for (var i = 0; i < list.length; i++) if (list[i].id === r.key) idx = i;
+  if (r.key && idx < 0) return { ok: false, error: 'not_found' };
+  if (!c.id) c.id = idx >= 0 ? list[idx].id : (c.adLic || ('w' + Date.now()));
+  for (var j = 0; j < list.length; j++) if (j !== idx && list[j].id === c.id) return { ok: false, error: 'duplicate_id' };
+  var msg;
+  if (idx >= 0) {
+    var old = list[idx], merged = {};
+    // يحتفظ بالحقول التي لا تظهر في النموذج (مثل stx و img)
+    ['img', 'stx', 'stxEn'].forEach(function (k) { if (old[k] !== undefined) merged[k] = old[k]; });
+    if (old.hide) merged.hide = true;
+    Object.keys(c).forEach(function (k) { merged[k] = c[k]; });
+    if (!c.imgUrl && old.imgUrl && !r.removePhoto) merged.imgUrl = old.imgUrl;
+    list[idx] = ordered_(merged);
+    msg = 'Admin: edit listing ' + c.id;
+  } else {
+    list.unshift(ordered_(c));
+    msg = 'Admin: add listing ' + c.id;
+  }
+  writeData_(list, d.sha, msg);
+  return { ok: true, list: list };
+}
+function listingAction_(r) {
+  var d = readData_(), list = d.list, idx = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].id === r.key) idx = i;
+  if (idx < 0) return { ok: false, error: 'not_found' };
+  var msg;
+  if (r.op === 'hide') { list[idx].hide = true; msg = 'hide'; }
+  else if (r.op === 'show') { delete list[idx].hide; msg = 'show'; }
+  else if (r.op === 'delete') { list.splice(idx, 1); msg = 'delete'; }
+  else if (r.op === 'up' && idx > 0) { var a = list[idx]; list[idx] = list[idx - 1]; list[idx - 1] = a; msg = 'move up'; }
+  else if (r.op === 'down' && idx < list.length - 1) { var b = list[idx]; list[idx] = list[idx + 1]; list[idx + 1] = b; msg = 'move down'; }
+  else return { ok: true, list: list };
+  writeData_(list, d.sha, 'Admin: ' + msg + ' listing ' + r.key);
+  return { ok: true, list: list };
+}
+function uploadPhoto_(r) {
+  var ext = r.ext === 'jpg' ? 'jpg' : 'webp';
+  var data = String(r.data || '');
+  if (!/^[A-Za-z0-9+/=]+$/.test(data) || data.length > 4 * 1024 * 1024) return { ok: false, error: 'bad_photo' };
+  var path = 'img/listing-u' + Date.now() + '.' + ext;
+  gh_('put', '/repos/' + CFG.REPO + '/contents/' + path, { message: 'Admin: add listing photo', branch: CFG.BRANCH, content: data });
+  return { ok: true, imgUrl: path };
+}
