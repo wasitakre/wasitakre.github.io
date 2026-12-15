@@ -83,7 +83,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .acts{display:flex;gap:8px}.acts .btn{flex:1 1 0;min-width:0}
 footer{background:var(--navy);color:#cfd8df;padding:30px max(5vw,16px);text-align:center;font-size:15px}
 footer p{margin:6px 0}
-.sts{align-self:flex-start;display:inline-flex;align-items:center;height:26px;font-size:13px;font-weight:700;border-radius:99px;padding:0 12px}.sts.rd{background:light-dark(#e3f4ea,#173826);color:light-dark(#17703d,#7fd6a2)}.sts.uc{background:light-dark(#fbf1dc,#3a2f17);color:light-dark(#8a6317,#e6c27a)}.sts.none{visibility:hidden}
+.sts{align-self:flex-start;display:inline-flex;align-items:center;height:26px;font-size:13px;font-weight:700;border-radius:99px;padding:0 12px}.sts.rd{background:light-dark(#e3f4ea,#173826);color:light-dark(#17703d,#7fd6a2)}.sts.uc{background:light-dark(#fbf1dc,#3a2f17);color:light-dark(#8a6317,#e6c27a)}.sts.none{display:none}.tr{display:flex;align-items:center;gap:8px;min-width:0}.tr h3{min-width:0;flex:0 1 auto}.tr .sts{flex-shrink:0;align-self:center}
 </style>
 </head>
 <body>
@@ -145,7 +145,7 @@ function card(o){
   if(o.front)stats.push(['Facing',FR(o)]);
   const d=[`🏠 Property type: ${TY(o)}`];if(o.beds)d.push(`🛏️ Bedrooms: ${o.beds}`);if(o.area)d.push(`📐 Area: ${fmt(o.area)} m²`);d.push(`📍 Location: ${DI(o)}, ${CI(o)}`);d.push(`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`);d.push(`🔖 Ad number: ${o.id}`);const msg=encodeURIComponent(`Hello,\nI would like to inquire about the following property:\n\n${d.join('\n')}\n\nI look forward to hearing from you. Thank you.`);
   return `<article class="card"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"></div>
-  <div class="bd"><h3>${esc(t)}</h3><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span>
+  <div class="bd"><div class="tr"><h3>${esc(t)}</h3><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span></div><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div>
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.noteEn||NT(o))}</p>`:''}
   <div class="price"><span>${o.from?'From':'Price'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div>
