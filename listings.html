@@ -4,13 +4,13 @@
 <meta name="format-detection" content="email=no">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عقاراتنا | وسيطك العقاري</title>
+<title>العروض العقارية | وسيطك العقاري</title>
 <meta name="description" content="العقارات المعروضة للبيع عند وسيطك العقاري – حامد رافد الحربي، شقق وأراضٍ في منطقة مكة المكرمة بإعلانات مرخّصة.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="وسيطك العقاري">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="https://wasitakre.com/listings.html">
-<meta property="og:title" content="عقاراتنا | وسيطك العقاري">
+<meta property="og:title" content="العروض العقارية | وسيطك العقاري">
 <meta property="og:description" content="العقارات المعروضة للبيع عند وسيطك العقاري – حامد رافد الحربي، شقق وأراضٍ في منطقة مكة المكرمة بإعلانات مرخّصة.">
 <meta property="og:image" content="https://wasitakre.com/img/og-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -93,7 +93,7 @@ footer p{margin:6px 0}
 </div></header>
 
 <section class="top"><div class="wrap">
-  <h1>عقاراتنا المعروضة للبيع</h1>
+  <h1>العروض العقارية للبيع</h1>
   <p>شقق وأراضٍ في منطقة مكة المكرمة، كل إعلان مرخّص من الهيئة العامة للعقار. للتفاصيل والمعاينة تواصل معنا على واتساب.</p>
 </div></section>
 
@@ -123,11 +123,12 @@ const L=[{"st": "uc", "id": "581874", "type": "شقة", "beds": null, "baths": n
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmt=n=>Number(n).toLocaleString('en-US');
 const fallback="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><circle cx="320" cy="70" r="30" fill="#c49537" opacity=".85"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
+const RT=n=>n==1?'بغرفة واحدة':n==2?'بغرفتين':n<=10?n+' غرف':n+' غرفة';
 function title(o){
   if(o.title)return o.title;
   if(o.type.startsWith('أرض'))return `${o.type} للبيع في حي ${o.district}`;
   if(!o.beds)return `${o.type} للبيع في حي ${o.district}`;
-  return `${o.type} ${o.beds} غرف للبيع في حي ${o.district}`;
+  return `${o.type} ${RT(o.beds)} للبيع في حي ${o.district}`;
 }
 function card(o){
   const t=title(o);
