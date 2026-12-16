@@ -148,7 +148,7 @@ function card(o){
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
   <div class="price"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div>
-  <div class="lic"><span>رخصة فال: ${esc(o.lic)}</span><span>ترخيص الإعلان: ${adL(o)}</span></div>
+  <div class="lic"><span>ترخيص الإعلان: ${adL(o)}</span></div>
   <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">اطلب التفاصيل</a>${o.link?`<a class="btn b-line" href="${o.link}" target="_blank" rel="noopener">الصور في ديل</a>`:''}</div>
   </div></article>`;
 }

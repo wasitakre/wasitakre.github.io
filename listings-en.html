@@ -153,7 +153,7 @@ function card(o){
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.noteEn||NT(o))}</p>`:''}
   <div class="price"><span>${o.from?'From':'Price'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div>
-  <div class="lic"><span>FAL license: ${esc(o.lic)}</span><span>Ad license: ${adL(o)}</span></div>
+  <div class="lic"><span>Ad license: ${adL(o)}</span></div>
   <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Request details</a>${o.linkEn?`<a class="btn b-line" href="${o.linkEn}" target="_blank" rel="noopener">Photos on Deal</a>`:''}</div>
   </div></article>`;
 }
