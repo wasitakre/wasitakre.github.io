@@ -121,7 +121,8 @@ footer p{margin:6px 0}
 <script>
 {
 const WA='966555320697';
-const L=(window.WL||[]).filter(o=>!o.hide);
+/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
+const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 /* رقم ترخيص الإعلان: يصير أحمر تلقائياً إذا تجاوز اليوم (بتوقيت الرياض) تاريخ انتهائه adExp */
 const adX=o=>!!o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp;

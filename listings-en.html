@@ -121,7 +121,8 @@ footer p{margin:6px 0}
 <script>
 {
 const WA='966555320697';
-const L=(window.WL||[]).filter(o=>!o.hide);
+/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
+const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
 
 const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land'};
 const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan'};

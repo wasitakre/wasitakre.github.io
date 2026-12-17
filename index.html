@@ -407,7 +407,8 @@ if(document.getElementById('cards'))document.getElementById('cards').innerHTML=o
  return `<article class="card">${(o.img?`<img class="pic" src="${o.img}" alt="${esc(o.t)}" loading="lazy">`:pic(o.h,o.c))}<div class="bd"><div class="tags">${o.tags.map((t,i)=>`<span class="tag${i?' n':''}">${esc(t)}</span>`).join('')}</div><h3>${esc(o.t)}</h3><div class="loc">${esc(o.l)}</div><ul>${o.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">اطلب التفاصيل</a></div></article>`}).join('');
 
 
-const LS=(window.WL||[]).filter(o=>!o.hide);
+/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
+const LS=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
 {const fmt=n=>Number(n).toLocaleString('en-US');
 const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><circle cx="320" cy="70" r="30" fill="#c49537" opacity=".85"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
 const RM=n=>n==1?'غرفة واحدة':n==2?'غرفتان':n<=10?n+' غرف':n+' غرفة';const RT=n=>n==1?'بغرفة واحدة':n==2?'بغرفتين':n<=10?n+' غرف':n+' غرفة';const BT=n=>n==1?'دورة مياه واحدة':n==2?'دورتا مياه':n<=10?n+' دورات مياه':n+' دورة مياه';

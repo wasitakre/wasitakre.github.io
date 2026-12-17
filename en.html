@@ -408,7 +408,8 @@ if(document.getElementById('cards'))document.getElementById('cards').innerHTML=o
  return `<article class="card">${(o.img?`<img class="pic" src="${o.img}" alt="${esc(o.t)}" loading="lazy">`:pic(o.h,o.c))}<div class="bd"><div class="tags">${o.tags.map((t,i)=>`<span class="tag${i?' n':''}">${esc(t)}</span>`).join('')}</div><h3>${esc(o.t)}</h3><div class="loc">${esc(o.l)}</div><ul>${o.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Request details</a></div></article>`}).join('');
 
 
-const LS=(window.WL||[]).filter(o=>!o.hide);
+/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
+const LS=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
 
 const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land'};
 const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan'};

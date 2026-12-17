@@ -59,6 +59,15 @@ textarea{min-height:70px;resize:vertical}
 .li.hid{opacity:.55}
 .li .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:210px}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--beige);margin-inline-start:6px}
+.tag.bad{background:#fdecea;color:var(--bad);font-weight:700}
+.tag.warn{background:#fff4dc;color:#8a5a00;font-weight:700}
+.li.exp{border-color:#f0c9c6}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fl button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fl button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fl button.rd{color:var(--bad)}
+.fl button.rd.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.li .nt{display:block;font-size:12px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .fg label{display:block;font-size:14px;font-weight:700}
 .fg label small{font-weight:400;color:var(--grey)}
@@ -125,6 +134,7 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <div id="ghWarn" class="msg info hide">عشان تضيف أو تعدّل العروض، اربط GitHub مرة وحدة من <a href="#" data-go="set">الإعدادات</a>.</div>
 <div class="row" style="margin-bottom:10px"><button id="addL" class="btn b-gold" style="flex:0 0 auto">+ إضافة عرض</button><span class="muted" id="lsC"></span><button id="lsR" class="btn b-line" style="flex:0 0 auto">تحديث</button></div>
 <input id="lsQ" type="search" inputmode="search" placeholder="🔍 بحث برقم العقد أو رقم الترخيص أو رقم الإعلان أو الحي" style="margin-bottom:10px">
+<div id="lsF" class="fl"></div>
 <div id="ls" class="ls"></div>
 <p class="muted">بعد الحفظ يظهر التعديل في الموقع خلال دقائق.</p>
 </div>
@@ -167,8 +177,8 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <label>السعر * <small>(حسب ترخيص الإعلان)</small><input name="price" inputmode="numeric" required></label>
 <div><label class="chk"><input type="checkbox" name="from"> السعر «يبدأ من»</label><label class="chk"><input type="checkbox" name="neg"> قابل للتفاوض</label></div>
 <label>رقم عقد الوساطة <small>(خاص بك، ما يظهر في الموقع)</small><input name="brk" dir="ltr"></label>
-<label>رقم ترخيص الإعلان<input name="adLic" inputmode="numeric" dir="ltr"></label>
-<label>تاريخ انتهاء ترخيص الإعلان <small>(من صفحة الهيئة، يصير الرقم أحمر بعده)</small><input name="adExp" type="date" dir="ltr"></label>
+<label>رقم ترخيص الإعلان <small>(بدونه ما يظهر العرض للعملاء)</small><input name="adLic" inputmode="numeric" dir="ltr"></label>
+<label>تاريخ انتهاء ترخيص الإعلان <small>(من صفحة الهيئة، بعده يختفي العرض من الموقع ويبقى هنا بعلامة «يحتاج تجديد»)</small><input name="adExp" type="date" dir="ltr"></label>
 <label>رابط ترخيص الإعلان <small>(صفحة الهيئة)</small><input name="elan" dir="ltr" placeholder="https://"></label>
 <label>رقم الإعلان <small>(يظهر في رسالة واتساب)</small><input name="id" dir="ltr"></label>
 <label>رابط الإعلان في ديل <small>(اختياري)</small><input name="link" dir="ltr" placeholder="https://"></label>
@@ -299,12 +309,22 @@ async function loadL(){
   $('ghWarn').classList.add('hide');LS=j.list;drawL();
 }
 const nd=t=>String(t==null?'':t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).toLowerCase();
+/* حالة ترخيص الإعلان: ok ساري، soon ينتهي خلال 30 يوم، exp منتهي، none بدون ترخيص. المنتهي وبدون ترخيص ما يظهر للعملاء */
+const today=()=>new Date(Date.now()+108e5).toISOString().slice(0,10);
+const lst=o=>{if(!o.adLic)return 'none';if(!o.adExp)return 'ok';const t=today();if(t>o.adExp)return 'exp';return (new Date(o.adExp)-new Date(t))/864e5<=30?'soon':'ok'};
+const dAr=d=>{try{return new Date(d+'T00:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){return d}};
+const pub=o=>!o.hide&&['ok','soon'].includes(lst(o));
+let LF='';
 function drawL(ro){
   const q=nd($('lsQ').value).trim(),qd=q.replace(/[\s,،-]/g,'');
   const hit=o=>!q||[o.brk,o.adLic,o.id].some(v=>v&&qd&&nd(v).replace(/[\s,،-]/g,'').includes(qd))||[ttl(o),o.district,o.city,o.type].some(v=>v&&nd(v).includes(q));
-  const sh=LS.map((o,i)=>[o,i]).filter(([o])=>hit(o));
-  $('lsC').textContent=`${LS.length} عرض، الظاهر ${LS.filter(o=>!o.hide).length}`+(q?` · نتائج البحث ${sh.length}`:'');
-  $('ls').innerHTML=(q&&!sh.length?'<p class="muted">ما لقيت عرض بهذا الرقم. رقم العقد يطلع في البحث بعد ما تكتبه في العرض من «تعديل».</p>':'')+sh.map(([o,i])=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.adLic||o.brk?`<span class="muted" dir="rtl" style="display:block;font-size:12px">${o.adLic?'ترخيص '+esc(o.adLic):''}${o.adLic&&o.brk?' · ':''}${o.brk?'عقد '+esc(o.brk):''}</span>`:''}${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp?'<span class="tag" style="color:#c62828">الترخيص منتهي</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
+  const nR=LS.filter(o=>['exp','none'].includes(lst(o))).length,nS=LS.filter(o=>lst(o)==='soon').length;
+  if(LF==='rn'&&!nR||LF==='sn'&&!nS)LF='';
+  $('lsF').innerHTML=`<button data-f="" class="${LF?'':'on'}">الكل</button>`+(nR?`<button data-f="rn" class="rd${LF==='rn'?' on':''}">يحتاج تجديد (${nR})</button>`:'')+(nS?`<button data-f="sn" class="${LF==='sn'?'on':''}">ينتهي قريباً (${nS})</button>`:'');
+  $('lsF').querySelectorAll('button').forEach(b=>b.onclick=()=>{LF=b.dataset.f;drawL(ro)});
+  const sh=LS.map((o,i)=>[o,i]).filter(([o])=>hit(o)&&(!LF||(LF==='rn'?['exp','none'].includes(lst(o)):lst(o)==='soon')));
+  $('lsC').textContent=`${LS.length} عرض، الظاهر للعملاء ${LS.filter(pub).length}`+(q?` · نتائج البحث ${sh.length}`:'');
+  $('ls').innerHTML=(q&&!sh.length?'<p class="muted">ما لقيت عرض بهذا الرقم. رقم العقد يطلع في البحث بعد ما تكتبه في العرض من «تعديل».</p>':'')+sh.map(([o,i])=>`<div class="li${o.hide?' hid':''}${['exp','none'].includes(lst(o))?' exp':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.adLic||o.brk?`<span class="muted" dir="rtl" style="display:block;font-size:12px">${o.adLic?'ترخيص '+esc(o.adLic)+(o.adExp&&lst(o)!=='exp'?' · ينتهي '+esc(dAr(o.adExp)):''):''}${o.adLic&&o.brk?' · ':''}${o.brk?'عقد '+esc(o.brk):''}</span>`:''}${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${lst(o)==='exp'?`<span class="tag bad">يحتاج تجديد · انتهى ${esc(dAr(o.adExp))}</span>`:lst(o)==='none'?'<span class="tag bad">يحتاج ترخيص</span>':lst(o)==='soon'?`<span class="tag warn">ينتهي ${esc(dAr(o.adExp))}</span>`:''}${['exp','none'].includes(lst(o))&&o.note?`<span class="nt">${esc(o.note)}</span>`:''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
   $('ls').querySelectorAll('button[data-op]').forEach(b=>b.onclick=async()=>{
     const k=b.dataset.k,op=b.dataset.op,o=LS.find(x=>x.id===k);
     if(op==='edit'){openForm(o);return}
