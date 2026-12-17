@@ -124,6 +124,7 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <div id="t-lst" class="hide">
 <div id="ghWarn" class="msg info hide">عشان تضيف أو تعدّل العروض، اربط GitHub مرة وحدة من <a href="#" data-go="set">الإعدادات</a>.</div>
 <div class="row" style="margin-bottom:10px"><button id="addL" class="btn b-gold" style="flex:0 0 auto">+ إضافة عرض</button><span class="muted" id="lsC"></span><button id="lsR" class="btn b-line" style="flex:0 0 auto">تحديث</button></div>
+<input id="lsQ" type="search" inputmode="search" placeholder="🔍 بحث برقم العقد أو رقم الترخيص أو رقم الإعلان أو الحي" style="margin-bottom:10px">
 <div id="ls" class="ls"></div>
 <p class="muted">بعد الحفظ يظهر التعديل في الموقع خلال دقائق.</p>
 </div>
@@ -165,6 +166,7 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <label>الواجهة<input name="front" list="dFronts"></label>
 <label>السعر * <small>(حسب ترخيص الإعلان)</small><input name="price" inputmode="numeric" required></label>
 <div><label class="chk"><input type="checkbox" name="from"> السعر «يبدأ من»</label><label class="chk"><input type="checkbox" name="neg"> قابل للتفاوض</label></div>
+<label>رقم عقد الوساطة <small>(خاص بك، ما يظهر في الموقع)</small><input name="brk" dir="ltr"></label>
 <label>رقم ترخيص الإعلان<input name="adLic" inputmode="numeric" dir="ltr"></label>
 <label>تاريخ انتهاء ترخيص الإعلان <small>(من صفحة الهيئة، يصير الرقم أحمر بعده)</small><input name="adExp" type="date" dir="ltr"></label>
 <label>رابط ترخيص الإعلان <small>(صفحة الهيئة)</small><input name="elan" dir="ltr" placeholder="https://"></label>
@@ -296,9 +298,13 @@ async function loadL(){
     if(j.error==='no_github'){try{const r=await fetch('listings-data.js?'+Date.now());const t=await r.text();LS=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));drawL(true)}catch(e){}}return}
   $('ghWarn').classList.add('hide');LS=j.list;drawL();
 }
+const nd=t=>String(t==null?'':t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).toLowerCase();
 function drawL(ro){
-  $('lsC').textContent=`${LS.length} عرض، الظاهر ${LS.filter(o=>!o.hide).length}`;
-  $('ls').innerHTML=LS.map((o,i)=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp?'<span class="tag" style="color:#c62828">الترخيص منتهي</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
+  const q=nd($('lsQ').value).trim(),qd=q.replace(/[\s,،-]/g,'');
+  const hit=o=>!q||[o.brk,o.adLic,o.id].some(v=>v&&qd&&nd(v).replace(/[\s,،-]/g,'').includes(qd))||[ttl(o),o.district,o.city,o.type].some(v=>v&&nd(v).includes(q));
+  const sh=LS.map((o,i)=>[o,i]).filter(([o])=>hit(o));
+  $('lsC').textContent=`${LS.length} عرض، الظاهر ${LS.filter(o=>!o.hide).length}`+(q?` · نتائج البحث ${sh.length}`:'');
+  $('ls').innerHTML=(q&&!sh.length?'<p class="muted">ما لقيت عرض بهذا الرقم. رقم العقد يطلع في البحث بعد ما تكتبه في العرض من «تعديل».</p>':'')+sh.map(([o,i])=>`<div class="li${o.hide?' hid':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.adLic||o.brk?`<span class="muted" dir="rtl" style="display:block;font-size:12px">${o.adLic?'ترخيص '+esc(o.adLic):''}${o.adLic&&o.brk?' · ':''}${o.brk?'عقد '+esc(o.brk):''}</span>`:''}${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp?'<span class="tag" style="color:#c62828">الترخيص منتهي</span>':''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
   $('ls').querySelectorAll('button[data-op]').forEach(b=>b.onclick=async()=>{
     const k=b.dataset.k,op=b.dataset.op,o=LS.find(x=>x.id===k);
     if(op==='edit'){openForm(o);return}
@@ -307,13 +313,13 @@ function drawL(ro){
     if(j.ok){LS=j.list;drawL();flash(op==='delete'?'تم الحذف ✓':op==='hide'?'تم إخفاء العرض ✓':op==='show'?'تم إظهار العرض ✓':'تم الترتيب ✓')}else{b.disabled=false;flash(em(j.error),'bad')}
   });
 }
-$('lsR').onclick=loadL;
+$('lsR').onclick=loadL;$('lsQ').oninput=()=>{if(LS)drawL(!$('ghWarn').classList.contains('hide'))};
 const F=$('lf');
 function openForm(o){
   EDIT=o||null;PHOTO=null;F.reset();$('lfM').textContent='';$('phF').value='';
   $('dlgT').textContent=o?'تعديل العرض':'إضافة عرض';
   const v=o||{st:'rd',city:'جدة'};
-  ['type','city','district','beds','baths','area','front','price','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn'].forEach(k=>{F.elements[k].value=v[k]==null?'':v[k]});
+  ['type','city','district','beds','baths','area','front','price','brk','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn'].forEach(k=>{F.elements[k].value=v[k]==null?'':v[k]});
   F.elements.st.value=v.st||'';F.elements.from.checked=!!v.from;F.elements.neg.checked=!!v.neg;
   $('phV').src=v.imgUrl||'app-icon.png';
   $('dlg').showModal();
@@ -325,7 +331,7 @@ function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.o
   c.toBlob(b=>{const go=(bl,ext)=>{const r=new FileReader();r.onload=()=>res({ext,data:r.result.split(',')[1],url:URL.createObjectURL(bl)});r.readAsDataURL(bl)};if(b&&b.type==='image/webp')go(b,'webp');else c.toBlob(j=>j?go(j,'jpg'):rej(),'image/jpeg',.85)},'image/webp',.82)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 F.onsubmit=async e=>{
   e.preventDefault();
-  const it={};['type','city','district','beds','baths','area','front','price','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn','st'].forEach(k=>it[k]=F.elements[k].value.trim());
+  const it={};['type','city','district','beds','baths','area','front','price','brk','adLic','adExp','elan','id','link','title','note','districtEn','titleEn','noteEn','st'].forEach(k=>it[k]=F.elements[k].value.trim());
   it.from=F.elements.from.checked;it.neg=F.elements.neg.checked;
   if(it.link&&/dealapp\.sa\/ar\//.test(it.link))it.linkEn=it.link.replace('/ar/','/en/');
   else if(EDIT&&EDIT.linkEn&&it.link===EDIT.link)it.linkEn=EDIT.linkEn;
@@ -336,7 +342,8 @@ F.onsubmit=async e=>{
     $('lfM').textContent='جاري الحفظ...';
     const j=await call('saveListing',{key:EDIT?EDIT.id:'',item:it});
     if(!j.ok)throw new Error(em(j.error));
-    LS=j.list;drawL();$('dlg').close();flash('تم الحفظ ✓ يظهر في الموقع خلال دقائق.');
+    LS=j.list;drawL();$('dlg').close();
+    if(it.brk&&!LS.some(o=>o.brk===it.brk))flash('انحفظ العرض، لكن رقم العقد ما انحفظ: السيرفر يحتاج تحديث.','bad');else flash('تم الحفظ ✓ يظهر في الموقع خلال دقائق.');
   }catch(err){$('lfM').textContent=err.message}
   $('lfS').disabled=false;
 };

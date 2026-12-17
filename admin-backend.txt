@@ -403,7 +403,14 @@ function writeData_(list, sha, message) {
 }
 function listingsGet_() {
   var d = readData_();
-  return { ok: true, list: d.list };
+  return { ok: true, list: withBrk_(d.list) };
+}
+/* أرقام عقود الوساطة: خاصة، تُحفظ هنا في الخادم فقط ولا تُكتب في ملف الموقع العام */
+function brkMap_() { return JSON.parse(props_().getProperty('BRK') || '{}'); }
+function saveBrkMap_(m) { props_().setProperty('BRK', JSON.stringify(m)); }
+function withBrk_(list) {
+  var m = brkMap_();
+  return list.map(function (o) { if (!m[o.id]) return o; var c = {}; Object.keys(o).forEach(function (k) { c[k] = o[k]; }); c.brk = m[o.id]; return c; });
 }
 
 var ORDER = ['st', 'id', 'type', 'beds', 'baths', 'area', 'price', 'from', 'neg', 'district', 'districtEn', 'city', 'front',
@@ -447,7 +454,7 @@ function saveListing_(r) {
   if (r.key && idx < 0) return { ok: false, error: 'not_found' };
   if (!c.id) c.id = idx >= 0 ? list[idx].id : (c.adLic || ('w' + Date.now()));
   for (var j = 0; j < list.length; j++) if (j !== idx && list[j].id === c.id) return { ok: false, error: 'duplicate_id' };
-  var msg;
+  var msg, oldId = idx >= 0 ? list[idx].id : null;
   if (idx >= 0) {
     var old = list[idx], merged = {};
     // يحتفظ بالحقول التي لا تظهر في النموذج (مثل stx و img)
@@ -462,7 +469,16 @@ function saveListing_(r) {
     msg = 'Admin: add listing ' + c.id;
   }
   writeData_(list, d.sha, msg);
-  return { ok: true, list: list };
+  var item = r.item || {};
+  if (item.brk !== undefined || (oldId && oldId !== c.id)) {
+    var m = brkMap_();
+    var brk = String(item.brk == null ? (oldId ? m[oldId] || '' : '') : item.brk)
+      .replace(/[٠-٩]/g, function (x) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(x); }).replace(/[^\w\-\/]/g, '').slice(0, 40);
+    if (oldId && oldId !== c.id) delete m[oldId];
+    if (brk) m[c.id] = brk; else delete m[c.id];
+    saveBrkMap_(m);
+  }
+  return { ok: true, list: withBrk_(list) };
 }
 function listingAction_(r) {
   var d = readData_(), list = d.list, idx = -1;
@@ -471,12 +487,12 @@ function listingAction_(r) {
   var msg;
   if (r.op === 'hide') { list[idx].hide = true; msg = 'hide'; }
   else if (r.op === 'show') { delete list[idx].hide; msg = 'show'; }
-  else if (r.op === 'delete') { list.splice(idx, 1); msg = 'delete'; }
+  else if (r.op === 'delete') { list.splice(idx, 1); msg = 'delete'; var bm = brkMap_(); if (bm[r.key]) { delete bm[r.key]; saveBrkMap_(bm); } }
   else if (r.op === 'up' && idx > 0) { var a = list[idx]; list[idx] = list[idx - 1]; list[idx - 1] = a; msg = 'move up'; }
   else if (r.op === 'down' && idx < list.length - 1) { var b = list[idx]; list[idx] = list[idx + 1]; list[idx + 1] = b; msg = 'move down'; }
-  else return { ok: true, list: list };
+  else return { ok: true, list: withBrk_(list) };
   writeData_(list, d.sha, 'Admin: ' + msg + ' listing ' + r.key);
-  return { ok: true, list: list };
+  return { ok: true, list: withBrk_(list) };
 }
 function uploadPhoto_(r) {
   var ext = r.ext === 'jpg' ? 'jpg' : 'webp';
