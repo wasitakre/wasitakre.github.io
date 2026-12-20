@@ -143,9 +143,9 @@ function card(o){
   if(o.baths)stats.push(['دورات المياه',o.baths]);
   if(o.area)stats.push(['المساحة',fmt(o.area)+' م²']);
   if(o.front)stats.push(['الواجهة',o.front]);
-  const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: حي ${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const msg=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
+  const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: ${/مزرعة|زراعية/.test(o.type)?'':'حي '}${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const msg=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
   return `<article class="card"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"></div>
-  <div class="bd"><div class="tr"><h3>${esc(t)}</h3><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'جاهز',uc:'تحت الإنشاء'})[o.st]:''}</span></div><div class="loc">حي ${esc(o.district)}، ${esc(o.city)}</div>
+  <div class="bd"><div class="tr"><h3>${esc(t)}</h3><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'جاهز',uc:'تحت الإنشاء'})[o.st]:''}</span></div><div class="loc">${/مزرعة|زراعية/.test(o.type)?'':'حي '}${esc(o.district)}، ${esc(o.city)}</div>
   <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
   ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
   <div class="price"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div>
@@ -154,7 +154,7 @@ function card(o){
   </div></article>`;
 }
 const box=document.getElementById('cards'),cnt=document.getElementById('count');
-const $=i=>document.getElementById(i),cat=o=>o.type.startsWith('شقة')?'شقة':o.type.startsWith('أرض')?'أرض':o.type,_CI=o=>o.city,_DI=o=>o.district,_TY=t=>t==="شقة"?"شقق":t==="أرض"?"أراضٍ":t;
+const $=i=>document.getElementById(i),cat=o=>o.type.startsWith('شقة')?'شقة':o.type.startsWith('أرض')?'أرض':o.type,_CI=o=>o.city,_DI=o=>o.district,_TY=t=>t==="شقة"?"شقق":t==="أرض"?"أراضٍ":t==="مزرعة"?"مزارع":t;
 const uniq=a=>[...new Set(a)];const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
 $('fc').innerHTML=opt('','كل المدن')+uniq(L.map(o=>o.city)).map(c=>opt(c,_CI({city:c}))).join('');
 $('ft').innerHTML=opt('','كل الأنواع')+uniq(L.map(cat)).map(c=>opt(c,_TY(c))).join('');
