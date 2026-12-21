@@ -209,9 +209,9 @@ footer p{margin:14px 0 0;font-size:15px}
 .live{background:var(--beige);padding-block:clamp(28px,4vw,52px);overflow:hidden}
 .live .hd2{display:flex;justify-content:flex-start;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .live .hd2 a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:2px solid #c49537;font-weight:800;font-size:17px;text-decoration:none;background:linear-gradient(110deg,#8a6420 0%,#c49537 35%,#fff4cf 50%,#c49537 65%,#8a6420 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vaShine 2.6s linear infinite,vaGlow 2s ease-in-out infinite alternate}.live .hd2 a::before{content:'';width:9px;height:9px;border-radius:50%;background:#c49537;box-shadow:0 0 8px 2px rgba(196,149,55,.8);animation:vaDot 1.2s ease-in-out infinite}@keyframes vaShine{from{background-position:150% 0}to{background-position:-100% 0}}@keyframes vaGlow{from{box-shadow:0 0 0 rgba(196,149,55,0)}to{box-shadow:0 0 18px 3px rgba(196,149,55,.55)}}@keyframes vaDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){.live .hd2 a,.live .hd2 a::before{animation:none}.live .hd2 a{color:var(--goldtx);background:none}}
-.rail{margin-top:22px;overflow:hidden;direction:ltr}
-.track{display:flex;align-items:stretch;gap:16px;width:max-content;animation:slide 70s linear infinite;will-change:transform;backface-visibility:hidden;padding-inline:8px}
-.rail:hover .track,.rail.hold .track{animation-play-state:paused}
+.rail{margin-top:22px;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.rail::-webkit-scrollbar{display:none}
+.track{display:flex;align-items:stretch;gap:16px;width:max-content;padding-inline:8px}
+
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .lc{direction:ltr;width:260px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .lc .ph{position:relative;aspect-ratio:4/5;background:var(--navy);overflow:hidden}
@@ -426,8 +426,12 @@ return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl|
 const one=LS.map(lc).join('');
 const tr=document.getElementById('track'),rl=document.getElementById('rail');
 if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');
-rl.addEventListener('touchstart',()=>rl.classList.add('hold'),{passive:true});
-rl.addEventListener('touchend',()=>setTimeout(()=>rl.classList.remove('hold'),2500),{passive:true});}
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let hold=false,tm=0,last=0,pos=41;const half=()=>tr.scrollWidth/2;
+const stop=()=>{hold=true;clearTimeout(tm)},go=d=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false;pos=rl.scrollLeft},d)};
+rl.addEventListener('touchstart',stop,{passive:true});rl.addEventListener('touchend',()=>go(2500),{passive:true});rl.addEventListener('touchcancel',()=>go(2500),{passive:true});
+rl.addEventListener('mouseenter',stop);rl.addEventListener('mouseleave',()=>go(400));rl.addEventListener('wheel',()=>{stop();go(1500)},{passive:true});
+rl.addEventListener('scroll',()=>{const h=half();if(rl.scrollLeft>=h+40){rl.scrollLeft-=h}else if(rl.scrollLeft<=40){rl.scrollLeft+=h}if(hold)pos=rl.scrollLeft},{passive:true});
+rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos+=dt*h/70000;if(pos>=h+40)pos-=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
 }
 
 const $=id=>document.getElementById(id);
