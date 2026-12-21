@@ -424,7 +424,7 @@ const stop=()=>{hold=true;clearTimeout(tm)},go=d=>{clearTimeout(tm);tm=setTimeou
 rl.addEventListener('touchstart',stop,{passive:true});rl.addEventListener('touchend',()=>go(2500),{passive:true});rl.addEventListener('touchcancel',()=>go(2500),{passive:true});
 rl.addEventListener('mouseenter',stop);rl.addEventListener('mouseleave',()=>go(400));rl.addEventListener('wheel',()=>{stop();go(1500)},{passive:true});
 rl.addEventListener('scroll',()=>{const h=half();if(rl.scrollLeft>=h+40){rl.scrollLeft-=h}else if(rl.scrollLeft<=40){rl.scrollLeft+=h}if(hold)pos=rl.scrollLeft},{passive:true});
-rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos+=dt*h/70000;if(pos>=h+40)pos-=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
+rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos-=dt*h/70000;if(pos<=40)pos+=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
 }
 
 const $=id=>document.getElementById(id);
