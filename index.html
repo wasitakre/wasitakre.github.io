@@ -89,7 +89,7 @@ nav a:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .ticker h1 span.mv{display:inline-block;direction:rtl;padding-inline:40px}
 .ticker h1 em{font-style:normal;color:#e6c27a}
 .ticker .hs{display:inline-block;width:1.15em;height:1.05em;vertical-align:-.12em;margin-inline-start:.25em}
-@keyframes tk{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes tk{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.ticker h1 .trk{animation:none}}
 .hero p{color:#cfd8df;font-size:18px;margin:0 0 26px;max-width:46ch}
 .hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}.hero .cta .btn{width:100%;padding:0 12px;text-align:center}
@@ -424,7 +424,7 @@ const stop=()=>{hold=true;clearTimeout(tm)},go=d=>{clearTimeout(tm);tm=setTimeou
 rl.addEventListener('touchstart',stop,{passive:true});rl.addEventListener('touchend',()=>go(2500),{passive:true});rl.addEventListener('touchcancel',()=>go(2500),{passive:true});
 rl.addEventListener('mouseenter',stop);rl.addEventListener('mouseleave',()=>go(400));rl.addEventListener('wheel',()=>{stop();go(1500)},{passive:true});
 rl.addEventListener('scroll',()=>{const h=half();if(rl.scrollLeft>=h+40){rl.scrollLeft-=h}else if(rl.scrollLeft<=40){rl.scrollLeft+=h}if(hold)pos=rl.scrollLeft},{passive:true});
-rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos-=dt*h/70000;if(pos<=40)pos+=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
+rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos+=dt*h/70000;if(pos>=h+40)pos-=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
 }
 
 const $=id=>document.getElementById(id);
