@@ -116,12 +116,20 @@ html[lang=en] .me .ph2 img{transform:scaleX(-1)}
 footer .lg img{box-shadow:none;border-radius:0;width:auto}
 footer .lg span{font-size:16px;line-height:1.6;margin-top:2px}
 html[lang=en] footer .lg span{font-size:12.5px;line-height:1.8}
-footer{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);padding-bottom:min(36.5vw,525px)}
-footer::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;margin:0 auto;width:100%;max-width:1440px;aspect-ratio:1527/687;background:linear-gradient(180deg,#283b49 0,rgba(40,59,73,.93) 14%,rgba(40,59,73,.72) 28%,rgba(40,59,73,.38) 43%,rgba(40,59,73,.12) 58%,rgba(40,59,73,0) 70%,rgba(40,59,73,0) 84%,rgba(40,59,73,.55) 100%),url(img/footer-jeddah-27.webp) center/cover}
-@media(min-width:1441px){footer::before{-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}}
-@media(max-width:900px){footer{padding-bottom:max(330px,46vw)}footer::before{aspect-ratio:auto;height:max(400px,58vw);background-position:center,92% center}}
+/* الصورة أسفل الصفحة انتقلت إلى الواجهة، والبديل يضاف لاحقًا */
+footer{background:var(--navy);padding-bottom:56px}
+@media(max-width:900px){footer{padding-bottom:130px}}
 /* الكحلي على خط واحد مع بطاقات العروض، والصورة بمقاسها السابق */
 @media(min-width:700px){.xh{max-width:1200px;padding:12px 20px 0}.xh-p>img{max-width:643px}.xs{width:calc(100% - 120px)}}
 /* عنوان الخدمات في الوسط، وبطاقاته والشريط العلوي على نفس خط العروض */
 #services h2,#services .lead{text-align:center;margin-inline:auto}
 @media(min-width:700px){#services{padding-inline:20px}#services .wrap{max-width:1160px}.h3 .hd{max-width:1200px;padding-inline:20px}}
+
+/* الواجهة: صورة الكورنيش تذوب في الكحلي، والنافورة في بلوك مستقل */
+.xh-b{padding-top:0}
+.xh-k>img{width:100%;max-width:none!important;aspect-ratio:4/3.5;border-radius:0;object-position:100% center;-webkit-mask:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,transparent 100%)}
+.xh-k h1{position:relative;margin-top:-46px;text-shadow:0 2px 14px rgba(20,32,42,.75)}
+.ftn{max-width:984px;margin:0 auto;padding:8px 12px 0}
+.ftn-b{overflow:hidden;border-radius:28px;background:#22384a url(img/hero-waves.svg) center/100% 100% no-repeat;padding:20px}
+.ftn-b img{display:block;width:100%;max-width:643px;height:auto;margin:0 auto;border-radius:20px}
+@media(min-width:700px){.xh-k>img{aspect-ratio:1320/594;object-position:center}.xh-k h1{margin-top:-84px}.ftn{max-width:1200px;padding:8px 20px 0}.ftn-b{padding:32px}}
