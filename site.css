@@ -22,8 +22,8 @@ footer .lg{border-radius:20px}
 /* الصورة أصغر بالثلث طولًا وعرضًا، والعنوان تحتها مباشرة قرب الجملة، والشعار أعلى يمينها */
 .xh-p{position:relative;width:100%}
 .xh-p>img{display:block;width:67%;height:auto;aspect-ratio:804/571;margin:0 auto;object-fit:cover;border-radius:20px}
-.xh-p h1{margin:18px 0 2px;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/10.8),52px);line-height:1.4;font-weight:700;white-space:nowrap}
-html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/14.2),46px)}
+.xh-p h1{margin:18px 0 2px;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/13.4),42px);line-height:1.4;font-weight:700;white-space:nowrap}
+html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/16),38px)}
 .xh-t{max-width:640px;margin:0 auto;padding:4px 24px 76px;color:#fff;text-align:center}
 .xh-t p{margin:0;font-size:16.5px;line-height:1.8;text-wrap:balance}
 .xh-c{display:flex;gap:10px;margin-top:22px}.xh-c .btn{flex:1 1 0;padding:0 8px;font-size:15px;font-weight:700;white-space:nowrap}
