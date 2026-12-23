@@ -122,3 +122,6 @@ footer::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;margin:0 a
 @media(max-width:900px){footer{padding-bottom:max(330px,46vw)}footer::before{aspect-ratio:auto;height:max(400px,58vw);background-position:center,92% center}}
 /* الكحلي على خط واحد مع بطاقات العروض، والصورة بمقاسها السابق */
 @media(min-width:700px){.xh{max-width:1200px;padding:12px 20px 0}.xh-p>img{max-width:643px}.xs{width:calc(100% - 120px)}}
+/* عنوان الخدمات في الوسط، وبطاقاته والشريط العلوي على نفس خط العروض */
+#services h2,#services .lead{text-align:center;margin-inline:auto}
+@media(min-width:700px){#services{padding-inline:20px}#services .wrap{max-width:1160px}.h3 .hd{max-width:1200px;padding-inline:20px}}
