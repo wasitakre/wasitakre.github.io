@@ -2,18 +2,19 @@
 @font-face{font-family:Alexandria;src:url('fonts/alexandria-arabic-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Alexandria;src:url('fonts/alexandria-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#1d2c37;--mute:#52626e;--goldtx:#8a6518;--beige:#f4f6f7;--line:#e3e8eb;--card:#fff}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:92px}
 body{background:#fff;font-family:Alexandria,SaudiRiyal,"Tajawal",system-ui,sans-serif;font-size:15.5px;line-height:1.75}
 h2{font-size:clamp(25px,3vw,36px);font-weight:700;line-height:1.4;color:#283b49}
 .btn{border-radius:16px;font-weight:600;min-height:52px}
 .b-gold{color:#16222b}.b-wa{color:#fff}
 
-header{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+/* الشريط العلوي: خلفية عاجية تحتها حزام ذهبي مزخرف نحيف */
+header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cg fill='none' stroke='%23fff6dc' stroke-width='.8'%3E%3Cpath d='M5.9 1.9h4.2v4.2H5.9z'/%3E%3Cpath d='M8 1 11 4 8 7 5 4z'/%3E%3Cpath d='M0 4h5M11 4h5'/%3E%3C/g%3E%3C/svg%3E") center bottom/16px 8px repeat-x,linear-gradient(90deg,#a87a22,#e0bd68 50%,#a87a22) center bottom/100% 8px no-repeat,#fffdf8;backdrop-filter:none;border-bottom:0;padding-bottom:8px}
 .brand b{font-size:15px;font-weight:700;color:#283b49;line-height:1.5}.brand span{font-size:13px;font-weight:600;line-height:1.5}
 .brand img{padding:0;border-radius:0;background:none}
 nav a{font-size:14.5px;border-radius:14px}nav a:hover{background:#f1f3f5}
 .lg summary,.mt{border:0;background:#f1f3f5;border-radius:14px}
-@media(max-width:900px){.hd nav.open{background:#fff;border-bottom:0;border-radius:0 0 24px 24px;box-shadow:0 24px 40px -18px rgba(29,44,55,.3)}}
+@media(max-width:900px){.hd nav.open{top:calc(100% + 8px);background:#fff;border-bottom:0;border-radius:0 0 24px 24px;box-shadow:0 24px 40px -18px rgba(29,44,55,.3)}}
 footer .lg{border-radius:20px}
 
 /* الواجهة */
