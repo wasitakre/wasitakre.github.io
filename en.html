@@ -26,8 +26,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wasitak">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 .phw{display:flex;gap:8px;direction:ltr}.phw select{flex:0 0 118px;width:118px;text-overflow:clip;text-align:left;font-variant-numeric:tabular-nums}.phw option{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}.phw input{flex:1;min-width:0}
 @font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal.woff2') format('woff2');font-weight:400;unicode-range:U+20C1;font-display:swap}@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:700 900;unicode-range:U+20C1;font-display:swap}.sar{font-family:'SaudiRiyal';font-style:normal;font-weight:inherit;display:inline-block;margin-inline-start:.15em}
@@ -272,6 +271,7 @@ footer p{margin:14px 0 0;font-size:15px}
 .sts{align-self:flex-start;display:inline-flex;align-items:center;height:26px;font-size:13px;font-weight:700;border-radius:99px;padding:0 12px}.sts.rd{background:light-dark(#e3f4ea,#173826);color:light-dark(#17703d,#7fd6a2)}.sts.uc{background:light-dark(#fbf1dc,#3a2f17);color:light-dark(#8a6317,#e6c27a)}.sts.none{display:none}.tr{display:flex;align-items:center;gap:8px;min-width:0}.tr h3{min-width:0;flex:0 1 auto;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tr .sts{flex-shrink:0;align-self:center}.lc .tr .sts{height:24px;font-size:12px;padding:0 10px}
 .adx,a.adx{color:#c62828!important}
 </style>
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 <header><div class="hd">
@@ -281,20 +281,23 @@ footer p{margin:14px 0 0;font-size:15px}
   <button class="mt" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
-<section class="hero" id="top"><div class="ticker"><h1><span class="sr">From search to ownership, we are with you every step and choose the best for you</span><span class="trk" aria-hidden="true"><span class="mv">From search to ownership … <em>with you every step, choosing the best for you</em></span><span class="mv">From search to ownership … <em>with you every step, choosing the best for you</em></span><span class="mv">From search to ownership … <em>with you every step, choosing the best for you</em></span><span class="mv">From search to ownership … <em>with you every step, choosing the best for you</em></span></span></h1></div><div class="wrap">
-  <div class="txt">
-    <p>We market properties for owners and their agents, and find the right match for buyers: apartments, villas, buildings and land.</p>
-    <div class="cta"><a class="btn b-gold" href="#request">Send a request</a><a class="btn b-gold" href="#request" data-mode="sell">Sell your property</a></div>
-    <div class="facts"><div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Makkah Region</b></div></div><div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Sales &amp; purchase brokerage</b></div></div><div class="fact"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Available all week</b></div></div></div>
-  </div>
+<section class="xh" id="top">
+  <div class="xh-b"><img src="img/hero-jeddah-fountain.webp" alt="King Fahd Fountain on the Jeddah Corniche" width="804" height="571" fetchpriority="high">
+    <div class="xh-t"><h1>From search<br>to ownership</h1>
+      <p>With you every step, choosing the best for you in the Makkah Region.</p>
+      <div class="xh-c"><a class="btn b-gold" href="#request" data-mode="buy">Send a request</a><a class="btn b-gold" href="#request" data-mode="sell">List property</a></div></div></div>
+  <div class="xs" role="search" aria-label="Search properties">
+    <label>City<select id="xc"><option value="">All</option></select></label>
+    <label>Price<select id="xp"><option value="">All</option><option value="0-400000">Under 400k</option><option value="400000-600000">400k – 600k</option><option value="600000-800000">600k – 800k</option><option value="800000-1e12">Over 800k</option></select></label>
+    <a class="btn" id="xgo" href="#offers">Show results</a></div>
+  <div class="xf"><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Makkah Region</div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Sales &amp; purchase brokerage</div><div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Available all week</div></div>
+</section>
 
-  <img class="scene photo" src="img/hero-jeddah-fountain.webp" alt="King Fahd Fountain on the Jeddah Corniche" width="804" height="571" fetchpriority="high">
-</div></section>
-
-<section class="live" id="all"><div class="wrap">
-  <div class="hd2"><a href="listings-en.html"><span class="tx">View all on one page</span></a></div>
-</div>
-<div class="rail" id="rail"><div class="track" id="track"></div></div>
+<section class="xo" id="offers">
+  <div class="xo-h"><h2>Properties</h2><div class="xt" id="xt" role="group" aria-label="Property type"></div></div>
+  <a class="xv" id="fav" target="_blank" rel="noopener" hidden></a>
+  <div class="xg" id="xg"></div>
+  <div class="xm"><a class="btn" href="listings-en.html">View all on one page</a></div>
 </section>
 
 <section class="band" id="services"><div class="wrap">
@@ -391,49 +394,14 @@ footer p{margin:14px 0 0;font-size:15px}
   <p>© 2026 Wasitak Real Estate. All rights reserved.</p>
   <p class="fmail" dir="ltr">info@wasitakre.com</p>
 </footer>
+<div class="xb" role="navigation" aria-label="Quick navigation"><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>Offers</a><a href="#request" data-mode="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg>Request</a><a href="https://wa.me/966555320697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M8.500 12h7M8.500 9h7"/></svg>WhatsApp</a></div>
 <a class="fab" href="https://wa.me/966555320697" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
 
 <script src="listings-data.js"></script>
+<script src="site.js?v=1"></script>
 <script>
 {
 const WA='966555320697';
-const offers=[];
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-/* رقم ترخيص الإعلان: يصير أحمر تلقائياً إذا تجاوز اليوم (بتوقيت الرياض) تاريخ انتهائه adExp */
-const adX=o=>!!o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp;
-const adL=o=>{const c=adX(o)?' class="adx" title="License expired"':'';return o.elan?`<a href="${o.elan}" target="_blank" rel="noopener"${c}>${esc(o.adLic)}</a>`:`<span${c}>${esc(o.adLic)}</span>`};
-const pic=(h,c)=>`<svg class="pic" viewBox="0 0 360 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="360" height="170" fill="#283b49"/><circle cx="290" cy="44" r="22" fill="#c49537" opacity=".85"/>${h.map((v,i)=>{const x=40+i*96,y=160-v;return `<path d="M${x} 160V${y+14}l34-14v${v}z" fill="#bfb39b"/><path d="M${x+34} 160V${y}l46 18v${v-18}z" fill="#f1ebdf"/><path d="M${x+34} ${y}l46 18" stroke="${i==1?c:'#c49537'}" stroke-width="4"/>${Array.from({length:Math.floor((v-34)/22)},(_,r)=>`<rect x="${x+42}" y="${y+30+r*22}" width="10" height="12" fill="#283b49" opacity=".75"/><rect x="${x+60}" y="${y+30+r*22}" width="10" height="12" fill="#283b49" opacity=".75"/>`).join('')}`}).join('')}<rect y="160" width="360" height="10" fill="#c49537"/></svg>`;
-if(document.getElementById('cards'))document.getElementById('cards').innerHTML=offers.map(o=>{
- const msg=encodeURIComponent(`Hello,\nI would like to inquire about the following offer:\n\n🏠 ${o.t}\n📍 ${o.l}\n\nI look forward to hearing from you. Thank you.`);
- return `<article class="card">${(o.img?`<img class="pic" src="${o.img}" alt="${esc(o.t)}" loading="lazy">`:pic(o.h,o.c))}<div class="bd"><div class="tags">${o.tags.map((t,i)=>`<span class="tag${i?' n':''}">${esc(t)}</span>`).join('')}</div><h3>${esc(o.t)}</h3><div class="loc">${esc(o.l)}</div><ul>${o.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Request details</a></div></article>`}).join('');
-
-
-/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
-const LS=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
-
-const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land','مزرعة':'Farm','أرض زراعية':'Agricultural land'};
-const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan','الشامية':'Al-Shamiyah','المريرة بالشامية':'Al-Mureira, Al-Shamiyah'};
-const CIM={'جدة':'Jeddah','العاصمة المقدسة':'Makkah','عسفان':'Asfan'};
-const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غربية':'West','شمالية غربية':'North-west','جنوبية غربية':'South-west'};
-const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح':'Project with three layouts: front 4 rooms, back 3 rooms, and a 5-room annex with roof','مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل':'Majlis and two entrances, fronts two streets, 20-year structural warranty','مجلس ومدخلين، تكييف سبليت، غاز مركزي':'Majlis and two entrances, split AC, central gas','عليها رخصة بناء':'Building permit issued','مخطط ولي العهد، على شارع عرض 25 م':'Wali Al-Ahd plan, on a 25 m wide street'};
-const TY=o=>TYM[o.type]||o.type,DI=o=>o.districtEn||DIM[o.district]||o.district,CI=o=>CIM[o.city]||o.city,FR=o=>FRM[o.front]||o.front,NT=o=>o.note?(NTM[o.note]||o.note):'';
-{const fmt=n=>Number(n).toLocaleString('en-US');
-const fb="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><circle cx="320" cy="70" r="30" fill="#c49537" opacity=".85"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
-const ttl=o=>o.titleEn?o.titleEn:(o.type.startsWith('أرض')||!o.beds)?`${TY(o)} for sale`:`${o.beds}-bedroom ${TY(o).toLowerCase()} for sale`;
-const lc=o=>{const t=ttl(o);const st=o.stxEn?o.stxEn.map(x=>x[1]+(x[0]==='Bedrooms'?' beds':'')):[];if(!o.stxEn&&o.beds)st.push(o.beds+' beds');if(o.baths)st.push(o.baths+' baths');if(o.area)st.push(fmt(o.area)+' m²');
-const d=[`🏠 Property type: ${TY(o)}`];if(o.beds)d.push(`🛏️ Bedrooms: ${o.beds}`);if(o.area)d.push(`📐 Area: ${fmt(o.area)} m²`);d.push(`📍 Location: ${DI(o)}, ${CI(o)}`);d.push(`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`);d.push(`🔖 Ad number: ${o.id}`);const m=encodeURIComponent(`Hello,\nI would like to inquire about the following property:\n\n${d.join('\n')}\n\nI look forward to hearing from you. Thank you.`);
-return `<article class="lc"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fb}'"></div><div class="bd"><div class="tr"><h3>${esc(t)}</h3><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'Ready',uc:'Under construction'})[o.st]:''}</span></div><div class="loc">${esc(DI(o))}, ${esc(CI(o))}</div><div class="st">${st.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr"><span>${o.from?'From':'Price'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">Negotiable</small>':''}</div></div><a class="btn b-wa" href="https://wa.me/${WA}?text=${m}" target="_blank" rel="noopener">Request details</a><div class="al">Ad license: ${adL(o)}</div></div></article>`};
-const one=LS.map(lc).join('');
-const tr=document.getElementById('track'),rl=document.getElementById('rail');
-if(tr&&rl){tr.innerHTML=one+one.replace(/<article class="lc"/g,'<article class="lc" aria-hidden="true"').replace(/<a class=/g,'<a tabindex="-1" class=');
-(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let hold=false,tm=0,last=0,pos=41;const half=()=>tr.scrollWidth/2;
-const stop=()=>{hold=true;clearTimeout(tm)},go=d=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false;pos=rl.scrollLeft},d)};
-rl.addEventListener('touchstart',stop,{passive:true});rl.addEventListener('touchend',()=>go(2500),{passive:true});rl.addEventListener('touchcancel',()=>go(2500),{passive:true});
-rl.addEventListener('mouseenter',stop);rl.addEventListener('mouseleave',()=>go(400));rl.addEventListener('wheel',()=>{stop();go(1500)},{passive:true});
-rl.addEventListener('scroll',()=>{const h=half();if(rl.scrollLeft>=h+40){rl.scrollLeft-=h}else if(rl.scrollLeft<=40){rl.scrollLeft+=h}if(hold)pos=rl.scrollLeft},{passive:true});
-rl.scrollLeft=41;if(!rm){const step=ts=>{const dt=last?Math.min(ts-last,50):0;last=ts;if(!hold&&!document.hidden){const h=half();pos-=dt*h/70000;if(pos<=40)pos+=h;rl.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}})();}
-}
-
 const $=id=>document.getElementById(id);
 const phn=()=>{let n=$('ph').value.replace(/[^\d]/g,'');const c=$('cc').value;if(n.startsWith('00'+c))n=n.slice(2+c.length);else if(n.startsWith(c)&&n.length>c.length+8)n=n.slice(c.length);n=n.replace(/^0+/,'');return n};const phf=()=>phn()?'+'+$('cc').value+phn():'';
 const mode=()=>document.querySelector('input[name=mode]:checked').value;

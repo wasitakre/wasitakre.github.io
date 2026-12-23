@@ -21,9 +21,8 @@
 <link rel="alternate" hreflang="ar" href="https://wasitakre.com/listings.html"><link rel="alternate" hreflang="en" href="https://wasitakre.com/listings-en.html">
 <link rel="apple-touch-icon" href="app-icon.png">
 <link rel="icon" type="image/png" href="app-icon.png">
-<meta name="theme-color" content="#283b49">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal.woff2') format('woff2');font-weight:400;unicode-range:U+20C1;font-display:swap}@font-face{font-family:'SaudiRiyal';src:url('fonts/saudi_riyal-bold.woff2') format('woff2');font-weight:700 900;unicode-range:U+20C1;font-display:swap}.sar{font-family:'SaudiRiyal';font-style:normal;font-weight:inherit;display:inline-block;margin-inline-start:.15em}
 
@@ -86,6 +85,7 @@ footer p{margin:6px 0}
 .sts{align-self:flex-start;display:inline-flex;align-items:center;height:26px;font-size:13px;font-weight:700;border-radius:99px;padding:0 12px}.sts.rd{background:light-dark(#e3f4ea,#173826);color:light-dark(#17703d,#7fd6a2)}.sts.uc{background:light-dark(#fbf1dc,#3a2f17);color:light-dark(#8a6317,#e6c27a)}.sts.none{display:none}.tr{display:flex;align-items:center;gap:8px;min-width:0}.tr h3{min-width:0;flex:0 1 auto;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tr .sts{flex-shrink:0;align-self:center}
 .adx,a.adx{color:#c62828!important}
 </style>
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 <header><div class="hd">
@@ -93,7 +93,7 @@ footer p{margin:6px 0}
   <a class="back" href="index.html">← الرئيسية</a><details class="lg" id="lg"><summary aria-label="اختيار اللغة"><img src="img/flag-sa.svg" alt="" width="32" height="24"><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="lgp"><a href="listings.html" hreflang="ar" lang="ar" class="on" aria-current="true"><img src="img/flag-sa.svg" alt="" width="32" height="24"><span>العربية</span><i aria-hidden="true"></i></a><a href="listings-en.html" hreflang="en" lang="en"><img src="img/flag-us.svg" alt="" width="32" height="24"><span>English</span><i aria-hidden="true"></i></a></div></details>
 </div></header>
 
-<section class="top"><div class="wrap">
+<section class="top" id="top"><div class="wrap">
   <h1>العروض العقارية للبيع</h1>
   <p>شقق وأراضٍ في منطقة مكة المكرمة، كل إعلان مرخّص من الهيئة العامة للعقار. للتفاصيل والمعاينة تواصل معنا على واتساب.</p>
 </div></section>
@@ -108,7 +108,8 @@ footer p{margin:6px 0}
     <button type="button" class="rs" id="frs">مسح البحث</button>
   </div>
   <p class="count" id="count"></p>
-  <div class="cards" id="cards"></div>
+  <a class="xv" id="fav" target="_blank" rel="noopener" hidden></a>
+  <div class="xg" id="cards"></div>
 </main>
 
 <footer>
@@ -116,45 +117,15 @@ footer p{margin:6px 0}
   <p>رخصة فــ FAL ــال 1100005350</p>
   <p class="fmail" dir="ltr">info@wasitakre.com</p>
 </footer>
+<div class="xb" role="navigation" aria-label="التنقل السريع"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>العروض</a><a href="index.html#request" data-mode="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg>اطلب عقارك</a><a href="https://wa.me/966555320697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M8.500 12h7M8.500 9h7"/></svg>واتساب</a></div>
 
 <script src="listings-data.js"></script>
+<script src="site.js?v=1"></script>
 <script>
 {
-const WA='966555320697';
-/* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري. المنتهي أو بدون ترخيص يبقى في صفحة الإدارة فقط */
-const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp));
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-/* رقم ترخيص الإعلان: يصير أحمر تلقائياً إذا تجاوز اليوم (بتوقيت الرياض) تاريخ انتهائه adExp */
-const adX=o=>!!o.adExp&&new Date(Date.now()+108e5).toISOString().slice(0,10)>o.adExp;
-const adL=o=>{const c=adX(o)?' class="adx" title="الترخيص منتهي"':'';return o.elan?`<a href="${o.elan}" target="_blank" rel="noopener"${c}>${esc(o.adLic)}</a>`:`<span${c}>${esc(o.adLic)}</span>`};
-const fmt=n=>Number(n).toLocaleString('en-US');
-const fallback="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><circle cx="320" cy="70" r="30" fill="#c49537" opacity=".85"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
-const RT=n=>n==1?'بغرفة واحدة':n==2?'بغرفتين':n<=10?n+' غرف':n+' غرفة';
-function title(o){
-  if(o.title)return o.title;
-  if(o.type.startsWith('أرض'))return `${o.type} للبيع في حي ${o.district}`;
-  if(!o.beds)return `${o.type} للبيع في حي ${o.district}`;
-  return `${o.type} ${RT(o.beds)} للبيع في حي ${o.district}`;
-}
-function card(o){
-  const t=title(o);
-  const stats=o.stx?o.stx.slice():[];
-  if(!o.stx&&o.beds)stats.push(['الغرف',o.beds]);
-  if(o.baths)stats.push(['دورات المياه',o.baths]);
-  if(o.area)stats.push(['المساحة',fmt(o.area)+' م²']);
-  if(o.front)stats.push(['الواجهة',o.front]);
-  const d=[`🏠 نوع العقار: ${o.type}`];if(o.beds)d.push(`🛏️ عدد الغرف: ${o.beds}`);if(o.area)d.push(`📐 المساحة: ${fmt(o.area)} م²`);d.push(`📍 الموقع: ${/مزرعة|زراعية/.test(o.type)?'':'حي '}${o.district}، ${o.city}`);d.push(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`);d.push(`🔖 رقم الإعلان: ${o.id}`);const msg=encodeURIComponent(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`);
-  return `<article class="card"><div class="ph"><img loading="lazy" src="${o.imgUrl||'https://images.bayut.sa/thumbnails/'+o.img+'-800x600.jpeg'}" alt="${esc(t)}" onerror="this.onerror=null;this.src='${fallback}'"></div>
-  <div class="bd"><div class="tr"><h3>${esc(t)}</h3><span class="sts ${o.st||'none'}">${o.st&&o.st!=='none'?({rd:'جاهز',uc:'تحت الإنشاء'})[o.st]:''}</span></div><div class="loc">${/مزرعة|زراعية/.test(o.type)?'':'حي '}${esc(o.district)}، ${esc(o.city)}</div>
-  <div class="stats">${stats.slice(0,3).map(s=>`<div class="stat"><small>${s[0]}</small><b>${esc(s[1])}</b></div>`).join('')}</div>
-  ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
-  <div class="price"><span>${o.from?'يبدأ من':'السعر'}</span><div class="pv"><b>${fmt(o.price)} <span class="sar">⃁</span></b>${o.neg?'<small class="ng">قابل للتفاوض</small>':''}</div></div>
-  <div class="lic"><span>ترخيص الإعلان: ${adL(o)}</span></div>
-  <div class="acts"><a class="btn b-wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">اطلب التفاصيل</a>${o.link?`<a class="btn b-line" href="${o.link}" target="_blank" rel="noopener">الصور في ديل</a>`:''}</div>
-  </div></article>`;
-}
+const {L,card,none,cat,catName:_TY,CI:_CI,DI:_DI,esc}=WX;
 const box=document.getElementById('cards'),cnt=document.getElementById('count');
-const $=i=>document.getElementById(i),cat=o=>o.type.startsWith('شقة')?'شقة':o.type.startsWith('أرض')?'أرض':o.type,_CI=o=>o.city,_DI=o=>o.district,_TY=t=>t==="شقة"?"شقق":t==="أرض"?"أراضٍ":t==="مزرعة"?"مزارع":t;
+const $=i=>document.getElementById(i);
 const uniq=a=>[...new Set(a)];const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
 $('fc').innerHTML=opt('','كل المدن')+uniq(L.map(o=>o.city)).map(c=>opt(c,_CI({city:c}))).join('');
 $('ft').innerHTML=opt('','كل الأنواع')+uniq(L.map(cat)).map(c=>opt(c,_TY(c))).join('');
@@ -163,7 +134,7 @@ function show(){
   const c=$('fc').value,d=$('fd').value,ty=$('ft').value,[mn,mx]=($('fp').value||'0-1e15').split('-').map(Number),so=$('fs').value;
   let list=L.filter(o=>(!c||o.city===c)&&(!d||o.district===d)&&(!ty||cat(o)===ty)&&o.price>=mn&&o.price<mx);
   if(so)list=list.slice().sort((x,y)=>so==='a'?x.price-y.price:y.price-x.price);
-  box.innerHTML=list.length?list.map(card).join(''):`<p class="note" style="grid-column:1/-1">ما فيه عقار مطابق، جرّب تغيير البحث أو تواصل معنا على واتساب ونبحث لك.</p>`;
+  box.innerHTML=list.length?list.map(o=>card(o,true)).join(''):none;
   cnt.textContent=`${list.length} عقار`;
 }
 $('fc').addEventListener('change',()=>{dists();show()});['fd','ft','fp','fs'].forEach(i=>$(i).addEventListener('change',show));
