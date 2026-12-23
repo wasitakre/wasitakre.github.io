@@ -18,17 +18,16 @@ footer .lg{border-radius:20px}
 
 /* الواجهة */
 .xh{max-width:984px;margin:0 auto;padding:12px 12px 0}
-.xh-b{overflow:hidden;border-radius:28px;background:#1b2933}
-/* الصورة كاملة بأبعادها الأصلية حتى تظهر النافورة بعيدة، والعنوان أسفلها قرب الجملة، والشعار أعلى اليمين */
-.xh-p{position:relative;aspect-ratio:804/571;max-height:560px;width:100%}
-.xh-p>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.xh-p::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#1b2933 0%,rgba(27,41,51,.72) 20%,rgba(27,41,51,.12) 44%,rgba(27,41,51,0) 60%)}
-.xh-p h1{position:absolute;z-index:1;inset:auto 0 0;margin:0;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/10.8),58px);line-height:1.4;font-weight:700;white-space:nowrap;text-shadow:0 2px 14px rgba(16,26,34,.75),0 0 3px rgba(16,26,34,.5)}
-html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/14.2),50px)}
-.xh-l{position:absolute;z-index:1;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,26px);width:clamp(84px,15vw,132px);text-align:center;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.55))}
+.xh-b{overflow:hidden;border-radius:28px;background:#1b2933;padding-top:18px}
+/* الصورة أصغر بالثلث طولًا وعرضًا، والعنوان تحتها مباشرة قرب الجملة، والشعار أعلى يمينها */
+.xh-p{position:relative;width:100%}
+.xh-p>img{display:block;width:67%;height:auto;aspect-ratio:804/571;margin:0 auto;object-fit:cover;border-radius:20px}
+.xh-p h1{margin:18px 0 2px;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/10.8),52px);line-height:1.4;font-weight:700;white-space:nowrap}
+html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/14.2),46px)}
+.xh-l{position:absolute;z-index:1;top:clamp(8px,1.4vw,16px);right:calc(16.5% + clamp(7px,1.4vw,18px));width:clamp(60px,11vw,104px);text-align:center;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.55))}
 .xh-l img{display:block;width:100%;height:auto}
-.xh-l span{display:block;margin-top:2px;color:#8a5f10;font-size:clamp(10px,1.75vw,15.5px);font-weight:700;line-height:1.5;white-space:nowrap}
-html[lang=en] .xh-l span{font-size:clamp(8px,1.4vw,12.4px)}
+.xh-l span{display:block;margin-top:1px;color:#8a5f10;font-size:clamp(7.1px,1.28vw,12.2px);font-weight:700;line-height:1.5;white-space:nowrap}
+html[lang=en] .xh-l span{font-size:clamp(5.7px,1.02vw,9.8px)}
 .xh-t{max-width:640px;margin:0 auto;padding:4px 24px 76px;color:#fff;text-align:center}
 .xh-t p{margin:0;font-size:16.5px;line-height:1.8;text-wrap:balance}
 .xh-c{display:flex;gap:10px;margin-top:22px}.xh-c .btn{flex:1 1 0;padding:0 8px;font-size:15px;font-weight:700;white-space:nowrap}
