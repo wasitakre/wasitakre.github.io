@@ -24,10 +24,6 @@ footer .lg{border-radius:20px}
 .xh-p>img{display:block;width:67%;height:auto;aspect-ratio:804/571;margin:0 auto;object-fit:cover;border-radius:20px}
 .xh-p h1{margin:18px 0 2px;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/10.8),52px);line-height:1.4;font-weight:700;white-space:nowrap}
 html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/14.2),46px)}
-.xh-l{position:absolute;z-index:1;top:clamp(8px,1.4vw,16px);right:calc(16.5% + clamp(7px,1.4vw,18px));width:clamp(60px,11vw,104px);text-align:center;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.55))}
-.xh-l img{display:block;width:100%;height:auto}
-.xh-l span{display:block;margin-top:1px;color:#8a5f10;font-size:clamp(7.1px,1.28vw,12.2px);font-weight:700;line-height:1.5;white-space:nowrap}
-html[lang=en] .xh-l span{font-size:clamp(5.7px,1.02vw,9.8px)}
 .xh-t{max-width:640px;margin:0 auto;padding:4px 24px 76px;color:#fff;text-align:center}
 .xh-t p{margin:0;font-size:16.5px;line-height:1.8;text-wrap:balance}
 .xh-c{display:flex;gap:10px;margin-top:22px}.xh-c .btn{flex:1 1 0;padding:0 8px;font-size:15px;font-weight:700;white-space:nowrap}
