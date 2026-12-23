@@ -13,8 +13,8 @@ const CIM={'جدة':'Jeddah','العاصمة المقدسة':'Makkah','عسفا�
 const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غربية':'West','شمالية غربية':'North-west','جنوبية غربية':'South-west'};
 const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح':'Project with three layouts: front 4 rooms, back 3 rooms, and a 5-room annex with roof','مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل':'Majlis and two entrances, fronts two streets, 20-year structural warranty','مجلس ومدخلين، تكييف سبليت، غاز مركزي':'Majlis and two entrances, split AC, central gas','عليها رخصة بناء':'Building permit issued','مخطط ولي العهد، على شارع عرض 25 م':'Wali Al-Ahd plan, on a 25 m wide street'};
 const TY=o=>T(o.type,TYM[o.type]||o.type),CI=o=>T(o.city,CIM[o.city]||o.city),DI=o=>T(o.district,o.districtEn||DIM[o.district]||o.district);
-const cat=o=>o.type.startsWith('شقة')?'شقة':o.type.startsWith('أرض')?'أرض':o.type;
-const catName=t=>({'شقة':T('شقق','Apartments'),'أرض':T('أراضٍ','Land'),'مزرعة':T('مزارع','Farms')})[t]||T(t,TYM[t]||t);
+const cat=o=>o.type.startsWith('شقة')?'شقة':/مزرعة|زراعي/.test(o.type)?'زراعي':o.type.startsWith('أرض')?'أرض':o.type;
+const catName=t=>({'شقة':T('شقق','Apartments'),'أرض':T('أراضٍ','Land'),'زراعي':T('زراعية','Agricultural')})[t]||T(t,TYM[t]||t);
 const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+o.district+'، '+o.city,DI(o)+', '+CI(o));
 const name=o=>{const t=T(o.title,o.titleEn);return cat(o)==='شقة'&&t?t.replace(/ للبيع| for sale/,'')+T('، ',', ')+place(o):TY(o)+T(' في ',' in ')+place(o)};
 const rooms=n=>T(n==1?'غرفة واحدة':n==2?'غرفتان':n<=10?n+' غرف':n+' غرفة',n+(n==1?' bedroom':' bedrooms'));
