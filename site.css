@@ -25,10 +25,10 @@ footer .lg{border-radius:20px}
 .xh-p::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#1b2933 0%,rgba(27,41,51,.72) 20%,rgba(27,41,51,.12) 44%,rgba(27,41,51,0) 60%)}
 .xh-p h1{position:absolute;z-index:1;inset:auto 0 0;margin:0;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/10.8),58px);line-height:1.4;font-weight:700;white-space:nowrap;text-shadow:0 2px 14px rgba(16,26,34,.75),0 0 3px rgba(16,26,34,.5)}
 html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/14.2),50px)}
-.xh-l{position:absolute;z-index:1;top:clamp(10px,2vw,20px);right:clamp(10px,2vw,20px);width:clamp(84px,15vw,132px);padding:clamp(6px,1vw,11px) clamp(7px,1.1vw,12px);background:rgba(255,255,255,.93);border-radius:clamp(12px,2vw,18px);text-align:center;box-shadow:0 6px 18px rgba(16,26,34,.22)}
+.xh-l{position:absolute;z-index:1;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,26px);width:clamp(84px,15vw,132px);text-align:center;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.55))}
 .xh-l img{display:block;width:100%;height:auto}
-.xh-l span{display:block;margin-top:2px;color:#a87c22;font-size:clamp(8.5px,1.4vw,13px);font-weight:700;line-height:1.5;white-space:nowrap}
-html[lang=en] .xh-l span{font-size:clamp(6.7px,1.08vw,10.3px)}
+.xh-l span{display:block;margin-top:2px;color:#8a5f10;font-size:clamp(10px,1.75vw,15.5px);font-weight:700;line-height:1.5;white-space:nowrap}
+html[lang=en] .xh-l span{font-size:clamp(8px,1.4vw,12.4px)}
 .xh-t{max-width:640px;margin:0 auto;padding:4px 24px 76px;color:#fff;text-align:center}
 .xh-t p{margin:0;font-size:16.5px;line-height:1.8;text-wrap:balance}
 .xh-c{display:flex;gap:10px;margin-top:22px}.xh-c .btn{flex:1 1 0;padding:0 8px;font-size:15px;font-weight:700;white-space:nowrap}
