@@ -125,3 +125,8 @@ footer::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;margin:0 a
 /* عنوان الخدمات في الوسط، وبطاقاته والشريط العلوي على نفس خط العروض */
 #services h2,#services .lead{text-align:center;margin-inline:auto}
 @media(min-width:700px){#services{padding-inline:20px}#services .wrap{max-width:1160px}.h3 .hd{max-width:1200px;padding-inline:20px}}
+/* صورتان في الواجهة: الحرم المكي يمينًا ونافورة جدة يسارًا في اللغتين */
+.xh-2{display:grid;direction:ltr;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;max-width:940px;margin:0 auto}
+.xh-2 img{display:block;width:100%;height:auto;aspect-ratio:6/7;object-fit:cover;border-radius:20px}
+.xh-2 img:first-child{order:2}.xh-2 img:last-child{object-position:72% 50%}
+@media(min-width:700px){.xh-2{gap:16px}}
