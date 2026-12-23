@@ -112,3 +112,7 @@ html[lang=en] .me .ph2 img{transform:scaleX(-1)}
 .why .pts{max-width:460px;margin-inline:auto}
 @media(min-width:821px){.why .pts{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}}
 .me .lic::after{display:none}
+/* شعار أسفل الصفحة: بلا إطار الأعلام، والسطر الذهبي بعرض الاسم */
+footer .lg img{box-shadow:none;border-radius:0;width:auto}
+footer .lg span{font-size:16px;line-height:1.6;margin-top:2px}
+html[lang=en] footer .lg span{font-size:12.5px;line-height:1.8}
