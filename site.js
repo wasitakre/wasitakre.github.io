@@ -15,8 +15,13 @@ const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفي
 const TY=o=>T(o.type,TYM[o.type]||o.type),CI=o=>T(o.city,CIM[o.city]||o.city),DI=o=>T(o.district,o.districtEn||DIM[o.district]||o.district);
 const cat=o=>o.type.startsWith('شقة')?'شقة':/مزرعة|زراعي/.test(o.type)?'زراعي':o.type.startsWith('أرض')?'أرض':o.type;
 const catName=t=>({'شقة':T('شقق','Apartments'),'أرض':T('أراضٍ','Land'),'زراعي':T('زراعية','Agricultural')})[t]||T(t,TYM[t]||t);
-const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+o.district+'، '+o.city,DI(o)+', '+CI(o));
-const name=o=>{const t=T(o.title,o.titleEn);return cat(o)==='شقة'&&t?t.replace(/ للبيع| for sale/,'')+T('، ',', ')+place(o):TY(o)+T(' في ',' in ')+place(o)};
+/* الاسم المختصر على البطاقة: النوع والحي والمدينة فقط؛ اسم المشروع ورقم المخطط والنوع الكامل في التفاصيل */
+const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.city==='العاصمة المقدسة'?'مكة المكرمة':o.city,CI(o));
+const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
+const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+sd(o)+'، '+sc(o),sd(o)+', '+sc(o));
+const name=o=>sty(o)+T(' في ',' in ')+place(o);
+const more=o=>{const t=T(o.title,o.titleEn),p=(DI(o).match(PL)||[''])[0].replace(/^[،,]?\s*/,'');
+ return [t&&cat(o)==='شقة'&&t.replace(/^شقق /,'').replace(/ للبيع$/,'').replace(/ for sale$/,'').replace(/ apartments$/,''),TS[o.type]&&TY(o),p]};
 const rooms=n=>T(n==1?'غرفة واحدة':n==2?'غرفتان':n<=10?n+' غرف':n+' غرفة',n+(n==1?' bedroom':' bedrooms'));
 const baths=n=>T(n==1?'دورة مياه واحدة':n==2?'دورتا مياه':n<=10?n+' دورات مياه':n+' دورة مياه',n+(n==1?' bathroom':' bathrooms'));
 const ST={rd:T('جاهز','Ready'),uc:T('تحت الإنشاء','Under construction')};
@@ -37,7 +42,7 @@ const noImg="data:image/svg+xml,"+enc('<svg xmlns="http://www.w3.org/2000/svg" v
 let favs=[];try{favs=JSON.parse(localStorage.getItem('wsFav')||'[]')}catch(_){}
 if(!Array.isArray(favs))favs=[];
 const card=o=>{const n=name(o),on=favs.includes(o.id),lic=o.elan?`<a href="${esc(o.elan)}" target="_blank" rel="noopener">${esc(o.adLic)}</a>`:esc(o.adLic),link=T(o.link,o.linkEn);
- const nt=o.note?T(o.note,o.noteEn||NTM[o.note]||o.note):'',li=[...meta(o),o.baths&&baths(o.baths),o.front&&T('واجهة '+o.front,(FRM[o.front]||o.front)+'-facing'),...nt.split('\n')].filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');
+ const nt=o.note?T(o.note,o.noteEn||NTM[o.note]||o.note):'',li=[...more(o),...meta(o),o.baths&&baths(o.baths),o.front&&T('واجهة '+o.front,(FRM[o.front]||o.front)+'-facing'),...nt.split('\n')].filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');
  return `<article class="xc"><div class="im"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}><button type="button" class="hb" data-id="${esc(o.id)}" aria-pressed="${on}" aria-label="${esc(T('المفضلة: ','Favourite: ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.3c0 6.1-8.5 11.200-8.5 11.200z"/></svg></button></div>
  <div class="rw"><div class="tx"><div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div><div class="ic">${icons(o)}</div><h3>${esc(n)}</h3><details class="dt"><summary>${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${li}<li>${T('ترخيص الإعلان: ','Ad license: ')}${lic}</li>${link?`<li><a href="${esc(link)}" target="_blank" rel="noopener">${T('الصور في ديل','Photos on Deal')}</a></li>`:''}</ul></details></div>
  <a class="w" href="${ask(o)}" target="_blank" rel="noopener" aria-label="${esc(T('استفسار عبر واتساب عن ','Ask on WhatsApp about ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M9 8.300c-.6 3 3.400 7 6.600 6.700l.7-1.700-2-1.100-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2z"/></svg></a></div></article>`};
