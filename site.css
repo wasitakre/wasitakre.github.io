@@ -236,3 +236,5 @@ section.why#why{padding-top:6px;padding-bottom:18px}
 section.contact#contact{padding-top:34px;padding-bottom:30px}
 section.contact#contact h2{font-size:clamp(25px,3vw,38px)}
 @media(max-width:900px){section.why#why{padding-top:4px;padding-bottom:14px}section.contact#contact{padding-top:26px;padding-bottom:24px}}
+/* الحسابات غير الجاهزة مخفية؛ تظهر عند تحويل data-href إلى href */
+.socf a:not([href]){display:none}
