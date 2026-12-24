@@ -244,3 +244,11 @@ footer.fh{grid-template-areas:"f" "s" "u" "c" "m";padding-top:14px}
 .h3 nav a.nm{display:none}
 @media(max-width:900px){.h3 nav a.nd{display:none}.h3 nav a.nm{display:flex}}
 @media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.h3 nav a.nd{display:none}.h3 nav a.nm{display:inline-block}}
+/* شعار الرئيسية المختصر */
+.brand b{max-height:34px;overflow:hidden;padding-bottom:6px;margin-bottom:-6px;transition:max-height .25s,opacity .2s}
+.brand span{transition:font-size .25s}
+.brand.sh b{max-height:0;opacity:0;padding:0;margin:0}
+.brand.sh span{font-size:18px}
+html[lang=en] .brand.sh span{font-size:16px}
+@media(prefers-reduced-motion:reduce){.brand b,.brand span{transition:none}}
+@media(max-width:374px){html[lang=en] .hn span{font-size:11px}}

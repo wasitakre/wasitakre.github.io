@@ -117,5 +117,8 @@ document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('clic
  sel.addEventListener('change',set);go.addEventListener('click',()=>setTimeout(()=>d.close(),0));
  d.querySelector('.wx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
  document.querySelectorAll('.fab,.xb a[href*="wa.me"],.ci[href*="wa.me"]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',e=>{e.preventDefault();fill();d.showModal()})})})();
+/* الشعار مختصر ما دام الاسم الكبير ظاهرًا فوق الصورة */
+(()=>{const h=document.querySelector('.hn'),b=document.querySelector('.brand.sh');if(!b)return;if(!h||!('IntersectionObserver' in window)){b.classList.remove('sh');return}
+ new IntersectionObserver(e=>b.classList.toggle('sh',e[e.length-1].isIntersecting),{rootMargin:'-74px 0px 0px 0px'}).observe(h)})();
 return {L,card,none,cat,catName,CI,DI,esc};
 })();
