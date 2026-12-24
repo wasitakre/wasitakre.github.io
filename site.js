@@ -46,12 +46,12 @@ fav();
 /* الصفحة الرئيسية */
 const box=document.getElementById('xg');
 if(box){const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo'),tabs=document.getElementById('xt'),uniq=a=>[...new Set(a)];let k='';
- /* أول العروض في الرئيسية؛ إذا انتهى ترخيص أحدها حلّ محله التالي */
+ /* الرئيسية تعرض كل العروض السارية؛ هذه تظهر أولًا */
  const first=['88137718','87987764','87969888','88096113','87988119','88072572'],rk=o=>{const i=first.indexOf(o.id);return i<0?99:i};
  c.innerHTML+=uniq(L.map(o=>o.city)).map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
  tabs.innerHTML=['',...uniq(L.map(cat))].map(v=>`<button type="button" data-k="${esc(v)}">${v?esc(catName(v)):T('الكل','All')}</button>`).join('');
  const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),l=L.filter(o=>(!c.value||o.city===c.value)&&(!k||cat(o)===k)&&o.price>=a&&o.price<b),any=c.value||p.value||k;
-  box.innerHTML=l.length?(any?l:[...l].sort((x,y)=>rk(x)-rk(y)).slice(0,6)).map(o=>card(o)).join(''):none;go.textContent=l.length?T('عرض النتائج','Show results')+` (${l.length})`:T('لا توجد نتائج مطابقة','No matching results');
+  box.innerHTML=l.length?(any?l:[...l].sort((x,y)=>rk(x)-rk(y))).map(o=>card(o,true)).join(''):none;go.textContent=l.length?T('عرض النتائج','Show results')+` (${l.length})`:T('لا توجد نتائج مطابقة','No matching results');
   tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===k))};
  c.addEventListener('change',show);p.addEventListener('change',show);tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(t){k=t.dataset.k;show()}});show()}
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));
