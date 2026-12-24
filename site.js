@@ -20,8 +20,11 @@ const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.
 const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
 const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+sd(o)+'، '+sc(o),sd(o)+', '+sc(o));
 const name=o=>sty(o)+T(' في ',' in ')+place(o);
-const more=o=>{const t=T(o.title,o.titleEn),p=(DI(o).match(PL)||[''])[0].replace(/^[،,]?\s*/,'');
- return [t&&cat(o)==='شقة'&&t.replace(/^شقق /,'').replace(/ للبيع$/,'').replace(/ for sale$/,'').replace(/ apartments$/,''),TS[o.type]&&TY(o),p]};
+/* صفوف صفحة العقار: [العنوان، القيمة] */
+const rows=o=>{const t=cat(o)==='شقة'&&T(o.title,o.titleEn),b=o.beds||pick(o,RK),a=pick(o,AK)||(o.area&&fmt(o.area)+T(' م²',' m²')),hasSt=stx(o).some(([k])=>/^(الحالة|Status)$/.test(k));
+ return [[T('نوع العقار','Property type'),TY(o)],[T('المشروع','Project'),t&&t.replace(/^شقق /,'').replace(/ للبيع$/,'').replace(/ for sale$/,'').replace(/ apartments$/,'').replace(/^مشروع /,'')],
+ [T('المدينة','City'),sc(o)],[T('الحي','District'),sd(o)],[T('المخطط','Plan'),(DI(o).match(/(?:مخطط|Plan)\s*(\d+)$/)||[])[1]],[T('الغرف','Bedrooms'),b],[T('دورات المياه','Bathrooms'),o.baths],[T('المساحة','Area'),a],
+ [T('حالة العقار','Status'),!hasSt&&ST[o.st]],...stx(o).filter(([k])=>!RK.test(k)&&!AK.test(k)),[T('الواجهة','Facing'),o.front&&T(o.front,FRM[o.front]||o.front)]].filter(x=>x[1])};
 const rooms=n=>T(n==1?'غرفة واحدة':n==2?'غرفتان':n<=10?n+' غرف':n+' غرفة',n+(n==1?' bedroom':' bedrooms'));
 const baths=n=>T(n==1?'دورة مياه واحدة':n==2?'دورتا مياه':n<=10?n+' دورات مياه':n+' دورة مياه',n+(n==1?' bathroom':' bathrooms'));
 const ST={rd:T('جاهز','Ready'),uc:T('تحت الإنشاء','Under construction')};
@@ -31,7 +34,6 @@ const stx=o=>T(o.stx,o.stxEn)||[],pick=(o,k)=>(stx(o).find(x=>k.test(x[0]))||[])
 const IB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M3 13h8"/><circle cx="7" cy="9.500" r="1.800"/></svg>',IA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg>';
 const icons=o=>{const b=o.beds||pick(o,RK),a=pick(o,AK)||(o.area&&fmt(o.area)+T(' م²',' m²'));
  return (b?`<span role="img" aria-label="${esc(typeof b==='number'?rooms(b):b+T(' غرف',' bedrooms'))}">${IB}<bdi>${esc(b)}</bdi></span>`:'')+(a?`<span>${IA}<bdi>${esc(a)}</bdi></span>`:'')};
-const meta=o=>stx(o).length?stx(o).filter(([k])=>!RK.test(k)&&!AK.test(k)).map(([k,v])=>k==='الصك'?'صك '+v:k==='Deed'?v+' deed':v):[ST[o.st]];
 const enc=encodeURIComponent,wa=m=>`https://wa.me/${WA}?text=${enc(m)}`;
 const ask=o=>{const d=EN?[`🏠 Property type: ${TY(o)}`]:[`🏠 نوع العقار: ${o.type}`];
  if(o.beds)d.push(T('🛏️ عدد الغرف: ','🛏️ Bedrooms: ')+o.beds);if(o.area)d.push(T('📐 المساحة: ','📐 Area: ')+fmt(o.area)+T(' م²',' m²'));
@@ -41,10 +43,12 @@ const noImg="data:image/svg+xml,"+enc('<svg xmlns="http://www.w3.org/2000/svg" v
 /* المفضلة: تُحفظ في جهاز العميل فقط */
 let favs=[];try{favs=JSON.parse(localStorage.getItem('wsFav')||'[]')}catch(_){}
 if(!Array.isArray(favs))favs=[];
-const card=o=>{const n=name(o),on=favs.includes(o.id),lic=o.elan?`<a href="${esc(o.elan)}" target="_blank" rel="noopener">${esc(o.adLic)}</a>`:esc(o.adLic),link=T(o.link,o.linkEn);
- const nt=o.note?T(o.note,o.noteEn||NTM[o.note]||o.note):'',li=[...more(o),...meta(o),o.baths&&baths(o.baths),o.front&&T('واجهة '+o.front,(FRM[o.front]||o.front)+'-facing'),...nt.split('\n')].filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');
- return `<article class="xc"><div class="im"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}><button type="button" class="hb" data-id="${esc(o.id)}" aria-pressed="${on}" aria-label="${esc(T('المفضلة: ','Favourite: ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.3c0 6.1-8.5 11.200-8.5 11.200z"/></svg></button></div>
- <div class="rw"><div class="tx"><div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div><div class="ic">${icons(o)}</div><h3>${esc(n)}</h3><details class="dt"><summary>${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${li}<li>${T('ترخيص الإعلان: ','Ad license: ')}${lic}</li>${link?`<li><a href="${esc(link)}" target="_blank" rel="noopener">${T('الصور في ديل','Photos on Deal')}</a></li>`:''}</ul></details></div>
+const page=o=>T('property.html','property-en.html')+'?id='+enc(o.id);
+const heart=(o,n)=>`<button type="button" class="hb" data-id="${esc(o.id)}" aria-pressed="${favs.includes(o.id)}" aria-label="${esc(T('المفضلة: ','Favourite: ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.3c0 6.1-8.5 11.200-8.5 11.200z"/></svg></button>`;
+const price=o=>`<div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div>`;
+const card=o=>{const n=name(o);
+ return `<article class="xc"><div class="im"><a class="ima" href="${page(o)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}></a>${heart(o,n)}</div>
+ <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(n)}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
  <a class="w" href="${ask(o)}" target="_blank" rel="noopener" aria-label="${esc(T('استفسار عبر واتساب عن ','Ask on WhatsApp about ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M9 8.300c-.6 3 3.400 7 6.600 6.700l.7-1.700-2-1.100-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2z"/></svg></a></div></article>`};
 const none=`<p class="xn">${T('لا يوجد عرض مطابق حاليًا. أرسل طلبك وسنبحث لك عن الأنسب.','No matching property right now. Send us your request and we will search for you.')}</p>`;
 const fv=document.getElementById('fav');
@@ -53,6 +57,19 @@ function fav(){if(!fv)return;const s=L.filter(o=>favs.includes(o.id));fv.hidden=
 document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);b.setAttribute('aria-pressed',on);try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}fav()});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 fav();
+/* صفحة العقار المستقلة */
+const pg=document.getElementById('prop');
+if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id===id);
+ document.querySelectorAll('.lgp a').forEach(a=>{if(id)a.href=a.getAttribute('href')+'?id='+enc(id)});
+ if(!o)pg.innerHTML=`<p class="xn">${T('هذا العرض غير متاح حاليًا.','This property is not available right now.')}</p>`;
+ else{const n=name(o),lic=o.elan?`<a href="${esc(o.elan)}" target="_blank" rel="noopener">${esc(o.adLic)}</a>`:esc(o.adLic),nt=o.note?T(o.note,o.noteEn||NTM[o.note]||o.note).split('\n'):[];
+  document.title=n+T(' | وسيطك العقاري',' | Wasitak Real Estate');
+  const row=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
+  pg.innerHTML=`<div class="im"><img src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}">${heart(o,n)}</div>
+ <div class="pi"><h1>${esc(n)}</h1>${price(o)}<div class="ic">${icons(o)}</div>
+ <a class="btn pw" href="${ask(o)}" target="_blank" rel="noopener">${T('استفسر عبر واتساب','Ask on WhatsApp')}</a>
+ <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
+ ${nt.length?`<h2>${T('معلومات إضافية','More information')}</h2><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}}
 /* الصفحة الرئيسية */
 const box=document.getElementById('xg');
 if(box){const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo'),tabs=document.getElementById('xt'),uniq=a=>[...new Set(a)];let k='';
