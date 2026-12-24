@@ -139,3 +139,6 @@ footer{background:var(--navy);padding-bottom:56px}
 
 /* الشريط السفلي بامتداد الشاشة على الآيباد بالطول والعرض */
 @media(min-width:600px){.xb{inset:auto 0 0;max-width:none;margin:0;border-radius:26px 26px 0 0;padding:8px max(20px,calc((100% - 1160px)/2)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(29,44,55,.22)}.xb a{min-height:66px;font-size:15px;gap:4px}.xb svg{width:27px;height:27px}}
+
+/* الواجهة على الآيباد والشاشات الكبيرة: عنوان أصغر وزران أنحف بامتداد مربع البحث */
+@media(min-width:700px){.xh-k h1{font-size:32px;margin-top:-58px;margin-bottom:0}html[lang=en] .xh-k h1{font-size:30px}.xh-t{max-width:920px;width:calc(100% - 80px);padding:0 0 66px}.xh-t p{font-size:15px}.xh-c{gap:14px;margin-top:14px}.xh-c .btn{min-height:44px;padding-block:0}}
