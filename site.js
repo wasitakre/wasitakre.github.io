@@ -57,9 +57,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)retu
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 /* عروض لها أكثر من صورة: الصورة الرئيسية ثم بقية الصور */
 const GAL={'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp']};
+/* المخططات: صورة عريضة للبطاقة، ونسخة أكبر طولية لصفحة العقار */
+const BIG=['10415131','10415273','10415531'].reduce((m,k)=>(m[`img/plan-${k}.webp`]=`img/plan-${k}-l.webp`,m),{});
+const PLN={'img/photo-10414983.webp':'img/plan-10414983-l.webp'};
 const VID={'img/listing-almureira-1.webp':'img/video-almureira'};
-const shots=(o,n)=>{const g=[o.imgUrl||noImg,...(GAL[o.imgUrl]||[])],one=(u,i)=>`<img src="${esc(u)}" alt="${esc(n+(i?T('، صورة ',', photo ')+(i+1):''))}">`;
- return g.length<2?`<div class="im">${one(g[0],0)}${heart(o,n)}</div>`:`<div class="gl"><div class="im"><div class="gt" tabindex="0" role="group" aria-label="${T('صور العقار','Property photos')}">${g.map(one).join('')}</div>${heart(o,n)}</div><div class="gn">${g.map((u,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${T('صورة ','Photo ')+(i+1)}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>${VID[o.imgUrl]?`<video class="gv" controls playsinline preload="none" width="960" height="816" poster="${VID[o.imgUrl]}.webp" src="${VID[o.imgUrl]}.mp4?v=2" aria-label="${esc(T('فيديو العقار: ','Property video: ')+n)}"></video>`:''}</div>`};
+const shots=(o,n)=>{const g=[BIG[o.imgUrl]||o.imgUrl||noImg,...(GAL[o.imgUrl]||[])],one=(u,i)=>`<img src="${esc(u)}" alt="${esc(n+(i?T('، صورة ',', photo ')+(i+1):''))}">`;
+ return g.length<2?`<div class="gl"><div class="im">${one(g[0],0)}${heart(o,n)}</div>${PLN[o.imgUrl]?`<img class="gv" loading="lazy" src="${PLN[o.imgUrl]}" alt="${esc(T('مخطط ','Floor plan: ')+n)}">`:''}</div>`:`<div class="gl"><div class="im"><div class="gt" tabindex="0" role="group" aria-label="${T('صور العقار','Property photos')}">${g.map(one).join('')}</div>${heart(o,n)}</div><div class="gn">${g.map((u,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${T('صورة ','Photo ')+(i+1)}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>${VID[o.imgUrl]?`<video class="gv" controls playsinline preload="none" width="960" height="816" poster="${VID[o.imgUrl]}.webp" src="${VID[o.imgUrl]}.mp4?v=2" aria-label="${esc(T('فيديو العقار: ','Property video: ')+n)}"></video>`:''}</div>`};
 /* صفحة العقار المستقلة */
 const pg=document.getElementById('prop');
 if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id===id);
