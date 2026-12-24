@@ -17,7 +17,7 @@ const cat=o=>o.type.startsWith('شقة')?'شقة':/مزرعة|زراعي/.test(o
 const catName=t=>({'شقة':T('شقق سكنية','Apartments'),'أرض':T('أراضٍ سكنية','Residential land'),'تجاري':T('أراضٍ تجارية','Commercial land'),'زراعي':T('أراضٍ زراعية','Agricultural land')})[t]||T(t,TYM[t]||t);
 /* الاسم المختصر على البطاقة: النوع والحي والمدينة فقط؛ اسم المشروع ورقم المخطط والنوع الكامل في التفاصيل */
 const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.city==='العاصمة المقدسة'?'مكة المكرمة':o.city,CI(o));
-const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
+const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land'],'مزرعة':['أرض زراعية','Agricultural land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
 const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+sd(o)+'، '+sc(o),sd(o)+', '+sc(o));
 const name=o=>sty(o)+T(' في ',' in ')+place(o);
 /* اسم البطاقة في سطر واحد: الشقق بالحي والمدينة، والأراضي بالمدينة فقط */
