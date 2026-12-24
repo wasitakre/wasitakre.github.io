@@ -136,3 +136,6 @@ footer{background:var(--navy);padding-bottom:56px}
 
 /* الشريط السفلي يظهر على الآيباد بالعرض أيضًا (أجهزة اللمس) */
 @media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.xb{display:grid}.fab{display:none}footer{padding-bottom:130px}}
+
+/* الشريط السفلي بامتداد الشاشة على الآيباد بالطول والعرض */
+@media(min-width:600px){.xb{inset:auto 0 0;max-width:none;margin:0;border-radius:26px 26px 0 0;padding:8px max(20px,calc((100% - 1160px)/2)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(29,44,55,.22)}.xb a{min-height:66px;font-size:15px;gap:4px}.xb svg{width:27px;height:27px}}
