@@ -236,3 +236,7 @@ section.why#why{padding-top:6px;padding-bottom:18px}
 section.contact#contact{padding-top:34px;padding-bottom:30px}
 section.contact#contact h2{font-size:clamp(25px,3vw,38px)}
 @media(max-width:900px){section.why#why{padding-top:4px;padding-bottom:14px}section.contact#contact{padding-top:26px;padding-bottom:24px}}
+/* عنوان «تابعنا» */
+footer.fh{grid-template-areas:"f" "s" "u" "c" "m";padding-top:14px}
+.fh .fol{grid-area:f;margin:0 0 -3px;color:#fff;font-size:16px;font-weight:800;line-height:1.5}
+@media(min-width:760px){footer.fh{grid-template-areas:"f f" "s s" "u u" "c m"}.fh .fol{margin-bottom:-5px;font-size:17px}}
