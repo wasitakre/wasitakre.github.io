@@ -240,3 +240,7 @@ section.contact#contact h2{font-size:clamp(25px,3vw,38px)}
 footer.fh{grid-template-areas:"f" "s" "u" "c" "m";padding-top:14px}
 .fh .fol{grid-area:f;margin:0 0 -3px;color:#fff;font-size:16px;font-weight:800;line-height:1.5}
 @media(min-width:760px){footer.fh{grid-template-areas:"f f" "s s" "u u" "c m"}.fh .fol{margin-bottom:-5px;font-size:17px}}
+/* القائمة العلوية: لا تكرر الشريط السفلي حين يكون ظاهرًا */
+.h3 nav a.nm{display:none}
+@media(max-width:900px){.h3 nav a.nd{display:none}.h3 nav a.nm{display:flex}}
+@media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.h3 nav a.nd{display:none}.h3 nav a.nm{display:inline-block}}
