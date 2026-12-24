@@ -185,3 +185,10 @@ html[lang=en] .req select,.req .phw select{background-position:right 12px center
 .ctk figure{position:relative;margin:0;flex:none;width:min(74vw,400px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#1b2933}.ctk img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .ctk figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(16,26,34,.78));color:#fff;font-size:19px;font-weight:700;line-height:1.5}html[lang=ar] .ctk figcaption{direction:rtl;text-align:right}
 @media(max-width:600px){.cty{padding:20px 0}.ctk{gap:12px}}
+/* الاسم فوق سماء الصورة */
+.hn{position:absolute;inset:0 0 auto;margin:0;padding:clamp(20px,5.2vw,58px) 16px 0;text-align:center;line-height:1.5;color:#1f323f;text-shadow:0 0 18px rgba(255,255,255,.75),0 0 3px rgba(255,255,255,.5)}
+.hn b{display:block;font-size:clamp(25px,4.6vw,50px);font-weight:700;line-height:1.35}
+.hn i{display:block;width:clamp(130px,20vw,230px);height:9px;margin:clamp(5px,1vw,10px) auto;background:linear-gradient(90deg,transparent,#b98a2e 18%,#b98a2e 44%,transparent 44%,transparent 56%,#b98a2e 56%,#b98a2e 82%,transparent) center/100% 1.6px no-repeat;position:relative}
+.hn i::before{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;background:#b98a2e;transform:translate(-50%,-50%) rotate(45deg)}
+.hn span{display:block;font-size:clamp(15px,2.2vw,24px);font-weight:600;color:#70500f}
+@media(max-width:600px){html[lang=en] .hn b{font-size:23px}html[lang=en] .hn span{font-size:12.5px}}
