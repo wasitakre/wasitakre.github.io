@@ -252,3 +252,6 @@ footer.fh{grid-template-areas:"f" "s" "u" "c" "m";padding-top:14px}
 html[lang=en] .brand.sh span{font-size:16px}
 @media(prefers-reduced-motion:reduce){.brand b,.brand span{transition:none}}
 @media(max-width:374px){html[lang=en] .hn span{font-size:11px}}
+.gl .gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gl .gt::-webkit-scrollbar{display:none}.gl .gt img{flex:0 0 100%;scroll-snap-align:start}
+.gn{display:flex;gap:10px;margin-top:10px}.gn button{flex:0 1 96px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer;opacity:.7}.gn button[aria-pressed=true]{border-color:#c49537;opacity:1}.gn img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.gv{display:block;width:100%;height:auto;margin-top:14px;border-radius:20px;background:#1d2a34}
