@@ -50,15 +50,11 @@ const heart=(o,n)=>`<button type="button" class="hb" data-id="${esc(o.id)}" aria
 const price=(o,full)=>`<div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${full&&o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div>`;
 const card=o=>{const n=name(o);
  return `<article class="xc"><div class="im"><a class="ima" href="${page(o)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}></a>${heart(o,n)}</div>
- <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(short(o))}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
- <a class="w" href="${ask(o)}" target="_blank" rel="noopener" aria-label="${esc(T('استفسار عبر واتساب عن ','Ask on WhatsApp about ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M9 8.300c-.6 3 3.400 7 6.600 6.700l.7-1.700-2-1.100-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2z"/></svg></a></div></article>`};
+ <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(short(o))}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div></div></article>`};
 const none=`<p class="xn">${T('لا يوجد عرض مطابق حاليًا. أرسل طلبك وسنبحث لك عن الأنسب.','No matching property right now. Send us your request and we will search for you.')}</p>`;
-const fv=document.getElementById('fav');
-function fav(){if(!fv)return;const s=L.filter(o=>favs.includes(o.id));fv.hidden=!s.length;fv.textContent=T('أرسل مفضلتك على واتساب','Send your favourites on WhatsApp')+` (${s.length})`;
- fv.href=wa(T('السلام عليكم ورحمة الله وبركاته،\nأرغب في تفاصيل هذه العقارات:\n\n','Hello,\nI would like details of these properties:\n\n')+s.map(o=>`• ${name(o)} – ${T(fmt(o.price)+' ريال','SAR '+fmt(o.price))} (${o.id})`).join('\n'))}
-document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);b.setAttribute('aria-pressed',on);try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}fav()});
+const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته،\nأرغب في تفاصيل هذه العقارات:\n\n','Hello,\nI would like details of these properties:\n\n')+s.map(o=>`• ${name(o)} – ${T(fmt(o.price)+' ريال','SAR '+fmt(o.price))} (${o.id})`).join('\n'));
+document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);b.setAttribute('aria-pressed',on);try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
-fav();
 /* صفحة العقار المستقلة */
 const pg=document.getElementById('prop');
 if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id===id);
@@ -69,7 +65,6 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
   const row=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
   pg.innerHTML=`<div class="im"><img src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}">${heart(o,n)}</div>
  <div class="pi"><h1>${esc(n)}</h1>${price(o,true)}<div class="ic">${icons(o)}</div>
- <a class="btn pw" href="${ask(o)}" target="_blank" rel="noopener">${T('استفسر عبر واتساب','Ask on WhatsApp')}</a>
  <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
  ${nt.length?`<h2>${T('معلومات إضافية','More information')}</h2><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}}
 /* الصفحة الرئيسية */
@@ -84,5 +79,21 @@ if(box){const c=document.getElementById('xc'),p=document.getElementById('xp'),go
   tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===k))};
  c.addEventListener('change',show);p.addEventListener('change',show);tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(t){k=t.dataset.k;show()}});show()}
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));
+/* واتساب واحد في الموقع: يفتح نافذة فيها قائمة العقارات، والرسالة تُجهَّز حسب الاختيار */
+(()=>{const WI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
+ if(!document.querySelector('.fab')){const f=document.createElement('a');f.className='fab ln';f.href='https://wa.me/'+WA;f.target='_blank';f.rel='noopener';f.setAttribute('aria-label',T('تواصل على واتساب','Chat on WhatsApp'));f.innerHTML=WI;document.body.append(f)}
+ const d=document.createElement('dialog');if(!d.showModal)return;
+ d.className='wd';d.setAttribute('aria-labelledby','wdh');
+ d.innerHTML=`<button type="button" class="wx" aria-label="${T('إغلاق','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="wdh">${T('تواصل عبر واتساب','Contact us on WhatsApp')}</h2><label for="wds">${T('اختر العقار، وستكون رسالتك جاهزة','Choose a property and your message will be ready')}</label><select id="wds"></select><a class="btn" target="_blank" rel="noopener">${T('متابعة إلى واتساب','Continue to WhatsApp')}</a>`;
+ document.body.append(d);
+ const sel=d.querySelector('select'),go=d.querySelector('a'),cur=pg&&new URLSearchParams(location.search).get('id'),mine=()=>L.filter(o=>favs.includes(o.id));
+ const line=o=>[sd(o),(o.beds||pick(o,RK))?(typeof o.beds==='number'?rooms(o.beds):(o.beds||pick(o,RK))+T(' غرف',' bedrooms')):pick(o,AK)||(o.area?fmt(o.area)+T(' م²',' m²'):''),(o.from?T('من ','from '):'')+T(fmt(o.price)+' ريال','SAR '+fmt(o.price))].filter(Boolean).join(T('، ',', '));
+ const set=()=>{const o=L.find(x=>x.id===sel.value);go.href=o?ask(o):sel.value==='fav'?favMsg(mine()):wa(T('السلام عليكم ورحمة الله وبركاته،\nلدي استفسار عن العقارات المعروضة في موقع وسيطك العقاري.','Hello,\nI have a question about the properties listed on the Wasitak Real Estate website.'))};
+ const fill=()=>{const n=mine().length,keep=sel.value||cur||'';
+  sel.innerHTML=`<option value="">${T('استفسار عام','General enquiry')}</option>${n?`<option value="fav">${T('عقاراتي المفضلة','My favourites')} (${n})</option>`:''}`+[...new Set(L.map(cat))].map(k=>`<optgroup label="${esc(catName(k))}">${L.filter(o=>cat(o)===k).sort((x,y)=>x.price-y.price).map(o=>`<option value="${esc(o.id)}">${esc(line(o))}</option>`).join('')}</optgroup>`).join('');
+  sel.value=keep;if(sel.selectedIndex<0)sel.value='';set()};
+ sel.addEventListener('change',set);go.addEventListener('click',()=>setTimeout(()=>d.close(),0));
+ d.querySelector('.wx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ document.querySelectorAll('.fab,.xb a[href*="wa.me"],.ci[href*="wa.me"]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',e=>{e.preventDefault();fill();d.showModal()})})})();
 return {L,card,none,cat,catName,CI,DI,esc};
 })();

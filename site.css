@@ -57,11 +57,8 @@ button:focus-visible{outline:3px solid #c49537;outline-offset:3px}
 .xc h3{margin:2px 0 0;font-size:16.5px;font-weight:600;line-height:1.6;color:#283b49}
 .xc .m,.xc .l{display:block;font-size:14px;color:var(--mute)}.xc .l{font-size:12.5px;margin-top:2px}
 .xc .l a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}
-.xc .w{flex:none;width:50px;height:50px;border-radius:16px;background:#283b49;display:grid;place-items:center}
-.xc .w svg{width:24px;height:24px;fill:none;stroke:#e2b557;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .xn{grid-column:1/-1;margin:0;padding:32px 20px;text-align:center;background:#f1f3f5;border-radius:20px}
 .xm{display:flex;justify-content:center;margin-top:34px}.xm .btn{border:2px solid #c49537;color:#283b49;padding:0 28px}
-.xv{display:flex;align-items:center;justify-content:center;min-height:52px;margin-bottom:24px;border-radius:16px;background:#f7efdd;color:#5e450e;font-weight:600;font-size:15px;text-decoration:none}.xv[hidden]{display:none}
 
 /* بقية الأقسام */
 .band{padding-block:clamp(44px,6vw,80px)}
@@ -147,8 +144,8 @@ footer{background:var(--navy);padding-bottom:56px}
 .xc .im{aspect-ratio:16/10;border-radius:14px}.xc .p{font-size:22px}
 .xc .ic{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:2px 0;color:#4a5963;font-size:15.5px}.xc .ic span{display:inline-flex;align-items:center;gap:7px}.xc .ic svg{width:21px;height:21px;flex:none;fill:none;stroke:#283b49;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .xc h3{font-size:15px;font-weight:500;color:#4a5963}
-.xc .p{white-space:normal}.xc .p small{display:inline-block;white-space:nowrap}.xc .w{width:44px;height:44px;border-radius:13px}
-.xg{align-items:start}.xc .rw{align-items:flex-start}.xc .tx{flex:1;min-width:0}.xc .w{margin-top:4px}
+.xc .p{white-space:normal}.xc .p small{display:inline-block;white-space:nowrap}
+.xg{align-items:start}.xc .rw{align-items:flex-start}.xc .tx{flex:1;min-width:0}
 .xc .ima{display:block;height:100%}.xc h3 a{color:inherit;text-decoration:none}
 .dt{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#8a6518;font-weight:700;font-size:14px;text-decoration:none}.dt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .dt svg{transform:scaleX(-1)}
 /* صفحة العقار */
@@ -159,12 +156,20 @@ footer{background:var(--navy);padding-bottom:56px}
 .pp h1{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.5;color:#283b49}.pp h2{margin:28px 0 8px;font-size:19px}
 .pp .p{margin-top:4px;font-size:29px;font-weight:700;line-height:1.5;color:#8a6518}.pp .p small{display:inline-block;font-size:14px;font-weight:400;color:var(--mute)}
 .pp .ic{display:flex;flex-wrap:wrap;gap:6px 24px;margin:6px 0 18px;font-size:17px;color:#4a5963}.pp .ic span{display:inline-flex;align-items:center;gap:8px}.pp .ic svg{width:24px;height:24px;flex:none;fill:none;stroke:#283b49;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.pp .pw{display:flex;align-items:center;justify-content:center;background:#283b49;color:#e6c27a;border:2px solid #c49537;text-decoration:none}
 .pp dl{margin:0}.pp dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e3e8eb}.pp dt{color:var(--mute)}.pp dd{margin:0;font-weight:600;color:#283b49;text-align:end}.pp dd a{color:inherit;text-underline-offset:3px}
 .pp ul{list-style:none;margin:0;padding:0}.pp li{padding:9px 0;border-bottom:1px solid #e3e8eb}.pp li:last-child{border:0}
 @media(min-width:860px){.pp{grid-template-columns:1fr 1fr;gap:44px}}
 @media(max-width:859px){.pb{padding-bottom:120px}}
 /* كل بطاقة بنفس الأسطر: سعر، أيقونات، اسم في سطر واحد، تفاصيل */
-.xc .rw{position:relative;display:block}.xc .w{position:absolute;top:4px;inset-inline-end:4px;margin:0}
-.xc .p{height:34px;line-height:34px;white-space:nowrap;padding-inline-end:52px}.xc .ic{height:28px;flex-wrap:nowrap;white-space:nowrap;padding-inline-end:52px}
+.xc .rw{position:relative;display:block}
+.xc .p{height:34px;line-height:34px;white-space:nowrap}.xc .ic{height:28px;flex-wrap:nowrap;white-space:nowrap}
 .xc h3{height:26px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* نافذة واتساب الواحدة */
+.fab.ln{position:fixed;inset-inline-start:14px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:#283b49;border:2px solid #c49537;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}.fab.ln svg{width:24px;height:24px;fill:#e6c27a}
+@media(min-width:901px){.fab.ln{display:grid}}@media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.fab.ln{display:none}}
+.wd{width:min(440px,calc(100% - 24px));box-sizing:border-box;border:0;border-radius:24px;padding:26px 22px 22px;background:#fff;color:#1d2c37;box-shadow:0 30px 70px rgba(20,32,42,.4)}.wd::backdrop{background:rgba(20,32,42,.55)}
+.wd h2{margin:0 0 4px;font-size:20px;padding-inline-end:48px}.wd label{display:block;font-size:14.5px;color:#52626e}
+.wd select{width:100%;height:54px;margin:12px 0 14px;padding:0 12px;border:1.5px solid #c49537;border-radius:14px;background:#fff;color:#1d2c37;font:600 16px/1.4 Alexandria,sans-serif}
+.wd .btn{display:flex;align-items:center;justify-content:center;background:#283b49;color:#e6c27a;text-decoration:none}
+.wd .wx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:14px;background:#f1f3f5;cursor:pointer;display:grid;place-items:center;padding:0}.wd .wx svg{width:20px;height:20px;fill:none;stroke:#283b49;stroke-width:2.2;stroke-linecap:round}
+@media(max-width:600px){.wd{margin:auto auto calc(12px + env(safe-area-inset-bottom))}}
