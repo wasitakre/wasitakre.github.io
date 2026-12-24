@@ -142,3 +142,8 @@ footer{background:var(--navy);padding-bottom:56px}
 
 /* الواجهة على الآيباد والشاشات الكبيرة: عنوان أصغر وزران أنحف بامتداد مربع البحث */
 @media(min-width:700px){.xh-k h1{font-size:32px;margin-top:-58px;margin-bottom:0}html[lang=en] .xh-k h1{font-size:30px}.xh-t{max-width:920px;width:calc(100% - 80px);padding:0 0 66px}.xh-t p{font-size:15px}.xh-c{gap:14px;margin-top:14px}.xh-c .btn{min-height:44px;padding-block:0}}
+/* تفاصيل العرض: مطوية تحت السعر والاسم */
+.xg{align-items:start}.xc .rw{align-items:flex-start}.xc .tx{flex:1;min-width:0}.xc .w{margin-top:4px}
+.dt{margin-top:6px}.dt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #c49537;border-radius:99px;color:#283b49;font-weight:700;font-size:15px}.dt summary::-webkit-details-marker{display:none}.dt summary:focus-visible{outline:3px solid #c49537;outline-offset:2px}
+.dt summary svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.dt[open] summary svg{transform:rotate(180deg)}
+.dt ul{list-style:none;margin:10px 0 0;padding:0;color:#4a5963;font-size:15px;line-height:1.6}.dt li{padding:6px 0;border-bottom:1px solid #ece5d8}.dt li:last-child{border:0}.dt li a{color:inherit;text-decoration:underline;text-underline-offset:3px}
