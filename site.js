@@ -89,6 +89,18 @@ document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('clic
   if(ph.classList.contains('bad'))return;
   clearTimeout(t2);ph.classList.add('bad');m.textContent=T('اكتب الرقم بدون الصفر','Type the number without the leading 0');
   t1=setTimeout(()=>{const a=ph.value,b=a.replace(/^[\s0]+/,''),c=Math.max(0,ph.selectionStart-(a.length-b.length));put(b,c);ph.classList.remove('bad');ph.dispatchEvent(new Event('input',{bubbles:true}));t2=setTimeout(()=>m.textContent='',2500)},1200)})})();
+/* شريط مدن المنطقة: يمشي من اليمين لليسار بالعربي، والعكس بالإنجليزي، ويُسحب بالإصبع */
+(()=>{const k=document.getElementById('ctk');if(!k)return;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm){k.parentNode.classList.add('calm');return}
+ [...k.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';k.append(c)});
+ const n=k.children.length/2,W=()=>k.children[n].offsetLeft-k.children[0].offsetLeft;let x=0,last=0,on=false,drag=null,hold=false;
+ const draw=()=>{const w=W();if(w){x=((x%w)+w)%w;k.style.transform=`translate3d(${-x}px,0,0)`}};
+ const tick=t=>{if(!on)return;const dt=Math.min(50,t-(last||t));last=t;if(!drag&&!hold){x+=(EN?-1:1)*dt*.035;draw()}requestAnimationFrame(tick)};
+ const box=k.parentNode;
+ new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=0;requestAnimationFrame(tick)}else if(!v)on=false}).observe(box);
+ box.addEventListener('pointerdown',e=>{drag={p:e.clientX,x};try{box.setPointerCapture(e.pointerId)}catch(_){}});
+ box.addEventListener('pointermove',e=>{if(drag){x=drag.x-(e.clientX-drag.p);draw()}});
+ ['pointerup','pointercancel'].forEach(v=>box.addEventListener(v,()=>drag=null));
+ box.addEventListener('mouseenter',()=>hold=true);box.addEventListener('mouseleave',()=>hold=false);draw()})();
 /* واتساب واحد في الموقع: يفتح نافذة فيها قائمة العقارات، والرسالة تُجهَّز حسب الاختيار */
 (()=>{const WI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
  if(!document.querySelector('.fab')){const f=document.createElement('a');f.className='fab ln';f.href='https://wa.me/'+WA;f.target='_blank';f.rel='noopener';f.setAttribute('aria-label',T('تواصل على واتساب','Chat on WhatsApp'));f.innerHTML=WI;document.body.append(f)}
