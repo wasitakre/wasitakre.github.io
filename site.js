@@ -14,7 +14,7 @@ const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غ
 const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح':'Project with three layouts: front 4 rooms, back 3 rooms, and a 5-room annex with roof','مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل':'Majlis and two entrances, fronts two streets, 20-year structural warranty','مجلس ومدخلين، تكييف سبليت، غاز مركزي':'Majlis and two entrances, split AC, central gas','عليها رخصة بناء':'Building permit issued','مخطط ولي العهد، على شارع عرض 25 م':'Wali Al-Ahd plan, on a 25 m wide street'};
 const TY=o=>T(o.type,TYM[o.type]||o.type),CI=o=>T(o.city,CIM[o.city]||o.city),DI=o=>T(o.district,o.districtEn||DIM[o.district]||o.district);
 const cat=o=>o.type.startsWith('شقة')?'شقة':/مزرعة|زراعي/.test(o.type)?'زراعي':o.type.startsWith('أرض')?'أرض':o.type;
-const catName=t=>({'شقة':T('شقق','Apartments'),'أرض':T('أراضٍ','Land'),'زراعي':T('زراعية','Agricultural')})[t]||T(t,TYM[t]||t);
+const catName=t=>({'شقة':T('شقق سكنية','Apartments'),'أرض':T('أراضٍ سكنية','Residential land'),'زراعي':T('أراضٍ زراعية','Agricultural land')})[t]||T(t,TYM[t]||t);
 /* الاسم المختصر على البطاقة: النوع والحي والمدينة فقط؛ اسم المشروع ورقم المخطط والنوع الكامل في التفاصيل */
 const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.city==='العاصمة المقدسة'?'مكة المكرمة':o.city,CI(o));
 const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
