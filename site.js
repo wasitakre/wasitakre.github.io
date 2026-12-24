@@ -20,6 +20,8 @@ const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.
 const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
 const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+sd(o)+'، '+sc(o),sd(o)+', '+sc(o));
 const name=o=>sty(o)+T(' في ',' in ')+place(o);
+/* اسم البطاقة في سطر واحد: الشقق بالحي والمدينة، والأراضي بالمدينة فقط */
+const short=o=>cat(o)==='شقة'?name(o):sty(o)+T('، ',', ')+sc(o);
 /* صفوف صفحة العقار: [العنوان، القيمة] */
 const rows=o=>{const t=cat(o)==='شقة'&&T(o.title,o.titleEn),b=o.beds||pick(o,RK),a=pick(o,AK)||(o.area&&fmt(o.area)+T(' م²',' m²')),hasSt=stx(o).some(([k])=>/^(الحالة|Status)$/.test(k));
  return [[T('نوع العقار','Property type'),TY(o)],[T('المشروع','Project'),t&&t.replace(/^شقق /,'').replace(/ للبيع$/,'').replace(/ for sale$/,'').replace(/ apartments$/,'').replace(/^مشروع /,'')],
@@ -45,10 +47,10 @@ let favs=[];try{favs=JSON.parse(localStorage.getItem('wsFav')||'[]')}catch(_){}
 if(!Array.isArray(favs))favs=[];
 const page=o=>T('property.html','property-en.html')+'?id='+enc(o.id);
 const heart=(o,n)=>`<button type="button" class="hb" data-id="${esc(o.id)}" aria-pressed="${favs.includes(o.id)}" aria-label="${esc(T('المفضلة: ','Favourite: ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.3c0 6.1-8.5 11.200-8.5 11.200z"/></svg></button>`;
-const price=o=>`<div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div>`;
+const price=(o,full)=>`<div class="p">${o.from?`<small>${T('يبدأ من','From')}</small> `:''}${fmt(o.price)} <span class="sar">⃁</span>${full&&o.neg?` <small>${T('قابل للتفاوض','Negotiable')}</small>`:''}</div>`;
 const card=o=>{const n=name(o);
  return `<article class="xc"><div class="im"><a class="ima" href="${page(o)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}></a>${heart(o,n)}</div>
- <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(n)}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
+ <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(short(o))}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>
  <a class="w" href="${ask(o)}" target="_blank" rel="noopener" aria-label="${esc(T('استفسار عبر واتساب عن ','Ask on WhatsApp about ')+n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.400a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M9 8.300c-.6 3 3.400 7 6.600 6.700l.7-1.700-2-1.100-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2z"/></svg></a></div></article>`};
 const none=`<p class="xn">${T('لا يوجد عرض مطابق حاليًا. أرسل طلبك وسنبحث لك عن الأنسب.','No matching property right now. Send us your request and we will search for you.')}</p>`;
 const fv=document.getElementById('fav');
@@ -66,7 +68,7 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
   document.title=n+T(' | وسيطك العقاري',' | Wasitak Real Estate');
   const row=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
   pg.innerHTML=`<div class="im"><img src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}">${heart(o,n)}</div>
- <div class="pi"><h1>${esc(n)}</h1>${price(o)}<div class="ic">${icons(o)}</div>
+ <div class="pi"><h1>${esc(n)}</h1>${price(o,true)}<div class="ic">${icons(o)}</div>
  <a class="btn pw" href="${ask(o)}" target="_blank" rel="noopener">${T('استفسر عبر واتساب','Ask on WhatsApp')}</a>
  <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
  ${nt.length?`<h2>${T('معلومات إضافية','More information')}</h2><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}}
