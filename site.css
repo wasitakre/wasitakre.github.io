@@ -174,3 +174,8 @@ footer{background:var(--navy);padding-bottom:56px}
 .wd .wx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:14px;background:#f1f3f5;cursor:pointer;display:grid;place-items:center;padding:0}.wd .wx svg{width:20px;height:20px;fill:none;stroke:#283b49;stroke-width:2.2;stroke-linecap:round}
 @media(max-width:600px){.wd{margin:auto auto calc(12px + env(safe-area-inset-bottom))}}
 .phw input{transition:box-shadow .2s,background .2s}.phw input.bad,.phw input.bad:focus{box-shadow:0 0 0 2.5px #c62828!important;background:#fdeeee!important;outline:0}.phm{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#c62828}.phm:empty{display:none}
+/* نموذج الطلب: ارتفاع موحّد وخط لا يُقص (سفاري)، وسهم موحّد للقوائم */
+.rq{color:#c62828}
+.req input:not([type=radio]),.req select{height:52px;min-height:52px;box-sizing:border-box}
+.req select{-webkit-appearance:none;appearance:none;line-height:1.9;padding-block:0;padding-inline:14px 38px;background:#f1f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23283b49' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat left 14px center/14px}
+html[lang=en] .req select,.req .phw select{background-position:right 12px center}.req .phw select{padding:0 28px 0 12px}
