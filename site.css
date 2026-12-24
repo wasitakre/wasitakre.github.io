@@ -227,3 +227,7 @@ footer.fh>p{font-size:13.5px}footer.fh>.fmail{margin-top:-4px}
 @media(min-width:901px){footer.fh{padding-inline:max(84px,calc((100% - 1160px)/2))}}
 @media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){footer.fh{padding-inline:28px}}
 @media(max-width:340px){.fh .socf{gap:3px}.fh .socf a{width:31px;height:31px}}
+/* التذييل بدون شعار: كل شيء في المنتصف */
+footer.fh{grid-template-columns:1fr;grid-template-areas:"s" "u" "c" "m";justify-items:center;padding-top:18px}
+.fh .socf,.fh .socf a{flex:none}.fh .socf{gap:12px}.fh .socf a{width:42px;height:42px}.fh .socf svg{width:20px;height:20px}
+@media(min-width:760px){footer.fh{grid-template-columns:auto auto;grid-template-areas:"s s" "u u" "c m";justify-content:center;gap:12px 22px}footer.fh .sub{width:460px}footer.fh>.fmail{margin-top:0}footer.fh>p{font-size:13.5px;white-space:nowrap}}
