@@ -79,6 +79,16 @@ if(box){const c=document.getElementById('xc'),p=document.getElementById('xp'),go
   tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===k))};
  c.addEventListener('change',show);p.addEventListener('change',show);tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(t){k=t.dataset.k;show()}});show()}
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));
+/* رقم الجوال: إذا بدأ بصفر يحمرّ الإطار ثم يُحذف الصفر أمام العميل. والأرقام العربية ٠١٢ تتحول إلى 012 */
+(()=>{const ph=document.getElementById('ph');if(!ph)return;let t1,t2;
+ const m=document.createElement('p');m.className='phm';m.id='phm';m.setAttribute('role','status');ph.closest('.f').append(m);ph.setAttribute('aria-describedby','phm');
+ const put=(v,c)=>{ph.value=v;try{ph.setSelectionRange(c,c)}catch(_){}};
+ ph.addEventListener('input',()=>{const v=ph.value,w=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+  if(w!==v)put(w,ph.selectionStart);
+  if(!/^\s*0/.test(w)){clearTimeout(t1);ph.classList.remove('bad');return}
+  if(ph.classList.contains('bad'))return;
+  clearTimeout(t2);ph.classList.add('bad');m.textContent=T('اكتب الرقم بدون الصفر','Type the number without the leading 0');
+  t1=setTimeout(()=>{const a=ph.value,b=a.replace(/^[\s0]+/,''),c=Math.max(0,ph.selectionStart-(a.length-b.length));put(b,c);ph.classList.remove('bad');ph.dispatchEvent(new Event('input',{bubbles:true}));t2=setTimeout(()=>m.textContent='',2500)},1200)})})();
 /* واتساب واحد في الموقع: يفتح نافذة فيها قائمة العقارات، والرسالة تُجهَّز حسب الاختيار */
 (()=>{const WI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
  if(!document.querySelector('.fab')){const f=document.createElement('a');f.className='fab ln';f.href='https://wa.me/'+WA;f.target='_blank';f.rel='noopener';f.setAttribute('aria-label',T('تواصل على واتساب','Chat on WhatsApp'));f.innerHTML=WI;document.body.append(f)}
