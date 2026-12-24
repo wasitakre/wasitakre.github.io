@@ -133,3 +133,6 @@ footer{background:var(--navy);padding-bottom:56px}
 .ftn-b{overflow:hidden;border-radius:28px;background:#22384a url(img/hero-waves.svg) center/100% 100% no-repeat;padding:20px}
 .ftn-b img{display:block;width:100%;max-width:643px;height:auto;margin:0 auto;border-radius:20px}
 @media(min-width:700px){.xh-k>img{aspect-ratio:1320/594;object-position:center}.xh-k h1{margin-top:-84px}.ftn{max-width:1200px;padding:8px 20px 0}.ftn-b{padding:32px}}
+
+/* الشريط السفلي يظهر على الآيباد بالعرض أيضًا (أجهزة اللمس) */
+@media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.xb{display:grid}.fab{display:none}footer{padding-bottom:130px}}
