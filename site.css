@@ -1,6 +1,19 @@
 /* الشكل الحديث لموقع وسيطك العقاري (ديسمبر 2026). النسخة السابقة محفوظة في الفرع classic-2026-12-23 */
 @font-face{font-family:Alexandria;src:url('fonts/alexandria-arabic-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Alexandria;src:url('fonts/alexandria-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* أساس الفوتر الموحد لكل الصفحات */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}footer .sub{max-width:400px;margin:22px auto 0;padding:14px 14px;border:1.5px solid rgba(196,149,55,.45);border-radius:18px;background:rgba(255,255,255,.04)}footer .sub h3{margin:0;color:#fff;font-size:16px;font-weight:800}footer .sub .sn{margin:4px 0 10px;font-size:13px;color:#cfd8df}footer .sub form{display:flex;gap:8px;flex-wrap:wrap;background:none;border:0;border-radius:0;padding:0;box-shadow:none}footer .sub input{flex:1 1 220px;min-width:0;min-height:40px;font:inherit;font-size:16px;border-radius:10px;border:1.5px solid rgba(196,149,55,.6);background:#fff;color:#1d2a34;padding:6px 12px;direction:ltr;text-align:left}footer .sub input::placeholder{color:#6b7782}footer .sub button{flex:0 0 auto;min-height:40px;padding:0 18px;border:0;border-radius:10px;background:#c49537;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}footer .sub button:hover{background:#b0852f}footer .sub button:disabled{opacity:.7;cursor:default}footer .sub .sm{margin:8px 0 0;font-size:13px;font-weight:700}footer .sub .sm:empty{display:none}footer .sub .sm.ok{color:#7fd3a4}footer .sub .sm.er{color:#ffb4a8}@media(max-width:420px){footer .sub button{flex:1 1 100%}}
+footer{background:var(--navy);color:#cfd8df;padding:36px max(5vw,16px) 90px;text-align:center}
+footer .lg{background:#fff;border-radius:18px;display:inline-block;padding:14px 22px 10px}
+footer .lg img{height:92px;width:auto;display:block;margin:0 auto}
+footer .lg span{display:block;color:#c49537;font-weight:800;font-size:18px}
+footer p{margin:14px 0 0;font-size:15px}
+.socf{display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.socf a{width:50px;height:50px;border-radius:50%;background:#1d2c37;border:2px solid #c49537;color:#e6c27a;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.55);transition:background .15s}
+.socf a:hover{background:rgba(196,149,55,.18)}
+.socf a:not([href]){cursor:default}
+.socf a:not([href]):hover{background:#1d2c37}
+.socf svg{width:23px;height:23px}
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#1d2c37;--mute:#52626e;--goldtx:#8a6518;--beige:#f4f6f7;--line:#e3e8eb;--card:#fff}
 html{scroll-padding-top:92px}
 body{background:#fff;font-family:Alexandria,SaudiRiyal,"Tajawal",system-ui,sans-serif;font-size:15.5px;line-height:1.75}
@@ -264,7 +277,7 @@ footer.fh .sub form{gap:6px}
 footer.fh .sub input{min-height:34px;padding:2px 10px;border-radius:8px}
 footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radius:8px}
 /* شريط صور المدن تحت الواجهة */
-.xh+.cty{margin:14px 0 0}.xh .xh-t{padding-bottom:28px}.xh2{padding-top:22px}.xh2 .xs{margin-top:0}
+.xh+.cty{margin:14px 0 0}.xh .xh-t{padding-bottom:28px}.xh2{padding-top:22px}
 @media(min-width:700px){.xh2{padding-top:26px}}
 /* عبارة «نرافقك» بين الواجهة والشريط المتحرك */
 .xh .xh-t{padding-bottom:26px}.xh-t .xh-c{margin-top:12px}
@@ -281,3 +294,8 @@ footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radiu
 .om b{font-size:24px;font-weight:700}.om span{font-size:15px}
 .om svg{width:46px;height:46px;padding:11px;margin-top:6px;border-radius:50%;background:#c49537;fill:none;stroke:#1d2c37;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .om svg{transform:scaleX(-1)}
 .oall{display:flex;align-items:center;justify-content:center;width:calc(100% - 40px);max-width:420px;min-height:56px;margin:22px auto 0;font-size:17px;font-weight:700}
+/* الفوتر الموحد: رقم الرخصة */
+footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area:l;color:#e6c27a;font-weight:600}
+@media(min-width:760px){footer.fh{grid-template-areas:"u u" "f f" "s s" "l l" "c m"}}
+/* الرئيسية: الأيقونات، ثم العنوان، ثم البحث، ثم البنر */
+.xh2 .xf{margin-top:0}.xo2{padding-top:38px}.xo2 .xs{margin:0 auto 28px}
