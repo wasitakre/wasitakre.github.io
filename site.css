@@ -353,5 +353,7 @@ html footer.fh>.sub{flex-basis:310px;order:1;margin:0 calc((100% - 310px)/2)}
 html footer.fh>.fol{order:2;margin-bottom:-4px}html footer.fh>.socf{order:3;display:flex;justify-content:center}
 html footer.fh::after{content:"";order:4;flex:0 0 100%;height:1px;background:linear-gradient(rgba(196,149,55,.35),rgba(196,149,55,.35)) center/min(520px,100%) 1px no-repeat;margin:4px 0 0}
 html footer.fh>p{order:5;flex:0 0 auto;font-size:12.5px;white-space:nowrap}html footer.fh>p.flic{order:6}
-@media(max-width:900px){html footer.fh{padding-bottom:26px}html footer.fh>p{flex-basis:100%}html footer.fh>p.flic{margin-top:-6px}body:not(:has(#contact)) footer.fh{padding-bottom:78px}}
+@media(max-width:900px){html footer.fh{padding-bottom:26px}html footer.fh>p{flex-basis:100%}body:not(:has(#contact)) footer.fh{padding-bottom:78px}}
 html footer.fh>.socf{flex:0 0 100%!important;width:100%;max-width:none}
+/* الرخصة أولًا وتحتها الحقوق */
+html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{order:5;margin-top:0}
