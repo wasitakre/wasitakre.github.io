@@ -344,3 +344,5 @@ span.anc{display:block;height:0;overflow:hidden;padding:0!important;margin:0!imp
 .me .bio{margin-top:10px}.me .bio+.lic{margin:18px auto 6px}
 /* اللابتوب: الصورة بارتفاع الشاشة حتى تظهر الجملة والزران كاملين */
 @media(min-width:901px){.xh-p.xh-k>img{height:auto;max-height:max(360px,calc(100vh - 192px));object-fit:cover;object-position:50% 72%}}
+.fab{transition:opacity .25s,visibility .25s}.fab.off{opacity:0;visibility:hidden;pointer-events:none}
+.contact .ci svg[fill="currentColor"]{fill:currentColor;stroke:none}
