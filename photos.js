@@ -1,6 +1,6 @@
 /* رفع صور العقار في نموذج «عرض عقار». تبقى الخانة مخفية حتى يوضع رابط المستقبِل (photos-backend.txt) في PHOTO_URL */
 window.WPH=(()=>{
-const PHOTO_URL='';
+const PHOTO_URL='https://script.google.com/macros/s/AKfycbyRLvRz5P6-eiwdTJC5asaCbfqzFRdM5wMkIaMhP_8MyeV31NGWezYeDpTEV4BKscGxRg/exec';
 const MAX=8,EN=document.documentElement.lang==='en',T=(a,e)=>EN?e:a,box=document.getElementById('phsw');
 const S={on:!!PHOTO_URL&&!!box,url:'',items:[]},U=PHOTO_URL;
 S.count=()=>S.items.filter(i=>i.s==='ok').length;S.busy=()=>S.items.some(i=>i.s==='up');
