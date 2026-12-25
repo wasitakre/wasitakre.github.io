@@ -358,4 +358,4 @@ html footer.fh>.socf{flex:0 0 100%!important;width:100%;max-width:none}
 /* الرخصة أولًا وتحتها الحقوق */
 html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{order:5;margin-top:0}
 /* رخصة فال تحت الاسم في الصورة */
-.hn em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:#70500f;margin-top:2px}@media(max-width:600px){html[lang=en] .hn em{font-size:9.5px}}
+.hn em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:#70500f;margin-top:clamp(8px,1.3vw,16px)}@media(max-width:600px){html[lang=en] .hn em{font-size:9.5px}}
