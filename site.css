@@ -255,3 +255,8 @@ html[lang=en] .brand.sh span{font-size:16px}
 .gl .gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gl .gt::-webkit-scrollbar{display:none}.gl .gt img{flex:0 0 100%;scroll-snap-align:start}
 .gn{display:flex;gap:10px;margin-top:10px}.gn button{flex:0 1 96px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer;opacity:.7}.gn button[aria-pressed=true]{border-color:#c49537;opacity:1}.gn img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .gv{display:block;width:100%;height:auto;margin-top:14px;border-radius:20px;background:#1d2a34}
+/* تابعنا تحت الاشتراك، بأيقونات أصغر */
+footer.fh{grid-template-areas:"u" "f" "s" "c" "m"}
+.fh .fol{margin-top:4px}
+.fh .socf{gap:12px}.fh .socf a{width:34px;height:34px}.fh .socf svg{width:16px;height:16px}
+@media(min-width:760px){footer.fh{grid-template-areas:"u u" "f f" "s s" "c m"}}
