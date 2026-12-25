@@ -316,3 +316,7 @@ section.why#why .pts>div{display:flex;flex-direction:column;align-items:center;g
 @media(min-width:700px){section.why#why .pts b{font-size:16px}}
 /* اسم «وسيطك العقاري» في الشريط العلوي أنزل قليلًا بجانب الشعار */
 .h3 .brand>div{transform:translateY(7px)}
+/* تقليل الفراغات بين الأقسام */
+section.req#request{padding-block:clamp(26px,2.6vw,34px) clamp(22px,2.2vw,28px)}
+section.me#about{padding-top:clamp(22px,2.2vw,28px)}section.me#about .wrap{padding-top:0!important;padding-bottom:12px!important}
+.xo2{padding-bottom:18px}section.band#services{padding-block:clamp(24px,2.4vw,32px) clamp(28px,2.6vw,34px)}
