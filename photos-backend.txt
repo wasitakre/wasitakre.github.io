@@ -1,0 +1,76 @@
+/**
+ * وسيطك العقاري — مستقبِل صور العقارات (Google Apps Script مستقل)
+ * يحفظ صور نموذج «عرض عقار» في مجلد خاص في Google Drive، لا يراه إلا صاحب الحساب.
+ * النشر: تطبيق ويب، التنفيذ باسمك، والوصول: أي شخص.
+ */
+var ROOT_NAME = 'صور عقارات الموقع';
+var MAX_PHOTOS = 8;          // لكل طلب
+var MAX_PER_DAY = 300;       // حماية من العبث
+var MAX_B64 = 2800000;       // نحو 2 ميجابايت للصورة
+
+/* تُشغَّل مرة واحدة من المحرر لمنح الصلاحية وإنشاء المجلد */
+function setup() { Logger.log('تم. المجلد: ' + root_().getUrl()); }
+
+function root_() {
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('ROOT');
+  if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  var n = DriveApp.createFolder(ROOT_NAME);
+  p.setProperty('ROOT', n.getId());
+  return n;
+}
+
+function doGet() { return out_({ ok: true, service: 'wasitak-photos' }); }
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    var r = JSON.parse(e.postData.contents);
+    if (!/^[a-f0-9]{32}$/.test(r.code || '')) return out_({ ok: false, error: 'code' });
+    lock.waitLock(25000);
+    if (r.a === 'add') return out_(add_(r));
+    if (r.a === 'del') return out_(del_(r));
+    return out_({ ok: false, error: 'action' });
+  } catch (err) {
+    return out_({ ok: false, error: 'failed' });
+  } finally { lock.releaseLock(); }
+}
+
+function state_(code) { return JSON.parse(CacheService.getScriptCache().get('c:' + code) || 'null'); }
+function keep_(code, s) { CacheService.getScriptCache().put('c:' + code, JSON.stringify(s), 21600); }
+
+function add_(r) {
+  var b64 = String(r.img || '');
+  if (!b64 || b64.length > MAX_B64) return { ok: false, error: 'size' };
+  var bytes = Utilities.base64Decode(b64);
+  if ((bytes[0] & 255) !== 0xFF || (bytes[1] & 255) !== 0xD8 || (bytes[2] & 255) !== 0xFF) return { ok: false, error: 'type' };
+  var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd');
+  var d = JSON.parse(p.getProperty('DAY') || '{}');
+  if (d.day !== day) d = { day: day, n: 0 };
+  if (d.n >= MAX_PER_DAY) return { ok: false, error: 'limit' };
+  var s = state_(r.code);
+  if (s && s.ids.length >= MAX_PHOTOS) return { ok: false, error: 'limit' };
+  var folder;
+  if (s) folder = DriveApp.getFolderById(s.folder);
+  else {
+    folder = root_().createFolder(Utilities.formatDate(new Date(), 'Asia/Riyadh', 'yyyy-MM-dd HH.mm') + ' - ' + r.code.slice(0, 6));
+    s = { folder: folder.getId(), ids: [], n: 0 };
+  }
+  s.n++;
+  var file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'صورة ' + s.n + '.jpg'));
+  s.ids.push(file.getId());
+  keep_(r.code, s);
+  d.n++; p.setProperty('DAY', JSON.stringify(d));
+  return { ok: true, id: file.getId(), url: folder.getUrl() };
+}
+
+/* لا يُحذف إلا ملف رُفع بالرمز نفسه، ويذهب إلى سلة المحذوفات */
+function del_(r) {
+  var s = state_(r.code), i = s ? s.ids.indexOf(r.id) : -1;
+  if (i < 0) return { ok: false, error: 'none' };
+  DriveApp.getFileById(r.id).setTrashed(true);
+  s.ids.splice(i, 1);
+  keep_(r.code, s);
+  return { ok: true };
+}
+
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

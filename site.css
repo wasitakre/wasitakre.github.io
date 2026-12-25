@@ -296,3 +296,9 @@ footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area
 @media(min-width:760px){footer.fh{grid-template-areas:"u u" "f f" "s s" "l l" "c m"}}
 /* الرئيسية: الأيقونات، ثم العنوان، ثم البحث، ثم البنر */
 .xh2 .xf{margin-top:0}.xo2{padding-top:38px}.xo2 .xs{margin:0 auto 28px}
+/* رفع صور العقار */
+.phl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}#phsw .phb{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border:1.5px dashed #b98a2e;border-radius:14px;background:#f1f3f5;color:#283b49;font-weight:700;font-size:15px;cursor:pointer}#phs:focus-visible+.phb{outline:3px solid #283b49;outline-offset:2px}
+#phsw small{display:block;margin-top:6px;font-size:12.5px;color:#52626e}.phg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.phg:empty{display:none}
+.pt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#e3e8eb}.pt img{width:100%;height:100%;object-fit:cover;display:block}.pt.up img{opacity:.45}.pt.er{outline:2px solid #b3261e}
+.pt button{position:absolute;top:0;inset-inline-end:0;width:34px;height:34px;border:0;border-radius:0 0 12px 0;background:rgba(29,44,55,.82);color:#fff;font-size:20px;line-height:1;cursor:pointer}html[lang=en] .pt button{border-radius:0 0 0 12px}
+.phsm{margin:8px 0 0;font-size:13.5px;font-weight:600;color:#1f7a4d}.phsm:empty{display:none}.phsm.er{color:#b3261e}
