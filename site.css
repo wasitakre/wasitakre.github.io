@@ -336,8 +336,11 @@ span.anc{display:block;height:0;overflow:hidden;padding:0!important;margin:0!imp
 .h3 #mnav svg{flex:none;width:22px;height:22px;fill:none;stroke:#e2b557;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.h3 .hd{padding-bottom:0}.h3 #mnav{margin-top:8px;padding:4px 0;box-shadow:0 0 0 100vmax #1d2c37;clip-path:inset(0 -100vmax)}.h3 #mnav a{flex-direction:column;gap:2px;min-height:52px;font-size:13px;line-height:1.5}}
 @media(max-width:360px){.h3 #mnav a{font-size:12px}}
-/* اللابتوب بنفس شكل الجوال: الشعار واللغة فوق، والقائمة شريط كحلي كامل تحتهما */
-@media(min-width:901px){.h3{top:-66px}.h3 .hd{grid-template-columns:1fr auto;gap:0 10px;padding-bottom:0}.h3 #mnav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding:5px 0;box-shadow:0 0 0 100vmax #1d2c37;clip-path:inset(0 -100vmax)}.h3 #mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:0 4px;font-size:15px;line-height:1.5}.h3 #mnav svg{width:25px;height:25px}}
+/* اللابتوب: الشعار والقائمة واللغة في صف كحلي واحد */
+.brand picture{display:contents}.brand source{display:none}
+@media(min-width:901px){header.h3{top:0;background-color:#1d2c37}.h3 .hd{grid-template-columns:1fr auto 1fr;gap:0 20px;padding-block:6px}.h3 #mnav{display:grid;grid-template-columns:repeat(4,minmax(112px,1fr));gap:4px;margin:0;padding:0}.h3 #mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:0 8px;font-size:15px;line-height:1.5}.h3 #mnav svg{width:24px;height:24px}.h3 .brand span{color:#e6c27a}.h3 .lg summary{background:rgba(255,255,255,.1)}.h3 .lg summary .cv{stroke:#fff;color:#fff}}
 @media(hover:hover){.h3 #mnav a:hover{background:rgba(255,255,255,.08)}}
 @media(hover:none){.h3 #mnav a:hover{background:none}}
 .me .bio{margin-top:10px}.me .bio+.lic{margin:18px auto 6px}
+/* اللابتوب: الصورة بارتفاع الشاشة حتى تظهر الجملة والزران كاملين */
+@media(min-width:901px){.xh-p.xh-k>img{height:auto;max-height:max(360px,calc(100vh - 192px));object-fit:cover;object-position:50% 72%}}
