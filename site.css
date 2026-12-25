@@ -270,3 +270,5 @@ footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radiu
 /* شريط صور المدن تحت الواجهة */
 .xh+.cty{margin:14px 0 0}.xh .xh-t{padding-bottom:28px}.xh2{padding-top:22px}.xh2 .xs{margin-top:0}
 @media(min-width:700px){.xh2{padding-top:26px}}
+/* عبارة «نرافقك» تحت الزرين وفوق الشريط */
+.xh .xh-t{padding-bottom:20px}.xh-t .xh-c{margin-top:12px}.xh-t .xh-c+p{margin-top:16px}
