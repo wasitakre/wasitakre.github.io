@@ -92,7 +92,7 @@ const LP=T('listings.html','listings-en.html');
 (()=>{const k=document.getElementById('ock');if(!k)return;
  const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
  for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
- const h=l.map(card);
+ const h=l.map(o=>card(o).replace(/<button[^>]*class="hb"[\s\S]*?<\/button>/,''));/* القلب في صفحتي العروض والعقار فقط */
  k.innerHTML=(EN?h.reverse():h).join('');
  document.getElementById('oall').textContent=T('شاهد كل العروض','View all properties')+` (${L.length})`})();
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;const y=document.getElementById('ty'),v=a.dataset.ty;if(y&&v){y.value=v;y.dataset.auto=v}else if(y&&y.dataset.auto&&y.value===y.dataset.auto){y.value='';y.dataset.auto=''}m.dispatchEvent(new Event('change',{bubbles:true}))}}));
