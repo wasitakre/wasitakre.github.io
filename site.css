@@ -274,3 +274,5 @@ footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radiu
 .xh .xh-t{padding-bottom:26px}.xh-t .xh-c{margin-top:12px}
 .xl{margin:0;padding:18px 12px;text-align:center;color:#283b49;font-size:17px;font-weight:600;line-height:1.8;text-wrap:balance}.xh+.cty{margin-top:0}
 @media(min-width:700px){.xl{font-size:20px;padding:22px 12px}}
+@media(max-width:699px){.xl{padding:14px 4px 16px;font-size:clamp(13.5px,4vw,16px);font-weight:500;line-height:1.7;text-wrap:wrap;color:#4a5963}.xl b{display:block;font-size:clamp(17px,5vw,20px);font-weight:700;line-height:1.6;color:#283b49}html[lang=en] .xl{font-size:clamp(11.5px,3.45vw,14px)}}
+@media(min-width:700px){.xl b{font-weight:inherit}}
