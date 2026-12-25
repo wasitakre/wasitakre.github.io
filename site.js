@@ -42,7 +42,7 @@ const icons=o=>{const b=o.beds||pick(o,RK),a=pick(o,AK)||(o.area&&fmt(o.area)+T(
 const enc=encodeURIComponent,wa=m=>`https://wa.me/${WA}?text=${enc(m)}`;
 const ask=o=>{const d=EN?[`🏠 Property type: ${TY(o)}`]:[`🏠 نوع العقار: ${o.type}`];
  if(o.beds)d.push(T('🛏️ عدد الغرف: ','🛏️ Bedrooms: ')+o.beds);if(o.area)d.push(T('📐 المساحة: ','📐 Area: ')+fmt(o.area)+T(' م²',' m²'));
- d.push(T('📍 الموقع: ','📍 Location: ')+place(o));d.push(T(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`,`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`));d.push(T('🔖 رقم الإعلان: ','🔖 Ad number: ')+o.id);
+ d.push(T('📍 الموقع: ','📍 Location: ')+place(o));d.push(T(`💰 السعر: ${o.from?'يبدأ من ':''}${fmt(o.price)} ريال`,`💰 Price: ${o.from?'from ':''}SAR ${fmt(o.price)}`));if(o.adLic)d.push(T('🔖 رقم ترخيص الإعلان: ','🔖 Ad licence number: ')+o.adLic);
  return wa(T(`السلام عليكم ورحمة الله وبركاته،\nأرغب في الاستفسار عن العقار التالي:\n\n${d.join('\n')}\n\nوأتطلع لتواصلكم، شكرًا لكم.`,`Hello,\nI would like to inquire about the following property:\n\n${d.join('\n')}\n\nI look forward to hearing from you. Thank you.`))};
 const noImg="data:image/svg+xml,"+enc('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#283b49"/><path d="M110 260V150l50-24v134z" fill="#bfb39b"/><path d="M160 260V126l90 36v98z" fill="#f1ebdf"/><path d="M160 126l90 36" stroke="#c49537" stroke-width="5"/><rect y="260" width="400" height="40" fill="#c49537"/></svg>');
 /* المفضلة: تُحفظ في جهاز العميل فقط */
@@ -55,7 +55,7 @@ const card=o=>{const n=name(o);
  return `<article class="xc"><div class="im"><a class="ima" href="${page(o)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${esc(o.imgUrl||noImg)}" alt="${esc(n)}"${o.id==='88072572'?' style="object-position:78% 50%"':''}></a>${heart(o,n)}</div>
  <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(short(o))}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div></div></article>`};
 const none=`<p class="xn">${T('لا يوجد عرض مطابق حاليًا. أرسل طلبك وسنبحث لك عن الأنسب.','No matching property right now. Send us your request and we will search for you.')}</p>`;
-const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته،\nأرغب في تفاصيل هذه العقارات:\n\n','Hello,\nI would like details of these properties:\n\n')+s.map(o=>`• ${name(o)} – ${T(fmt(o.price)+' ريال','SAR '+fmt(o.price))} (${o.id})`).join('\n'));
+const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته،\nأرغب في تفاصيل هذه العقارات:\n\n','Hello,\nI would like details of these properties:\n\n')+s.map(o=>`• ${name(o)} – ${T(fmt(o.price)+' ريال','SAR '+fmt(o.price))}${o.adLic?T(' – ترخيص الإعلان ',' – ad licence ')+o.adLic:''}`).join('\n'));
 document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);document.querySelectorAll('.hb').forEach(h=>{if(h.dataset.id===i)h.setAttribute('aria-pressed',on)});try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 /* عروض لها أكثر من صورة: الصورة الرئيسية ثم بقية الصور */
