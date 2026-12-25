@@ -95,7 +95,7 @@ const LP=T('listings.html','listings-en.html');
  const h=l.map(card);
  k.innerHTML=(EN?h.reverse():h).join('');
  document.getElementById('oall').textContent=T('شاهد كل العروض','View all properties')+` (${L.length})`})();
-document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));
+document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;const y=document.getElementById('ty'),v=a.dataset.ty;if(y&&v){y.value=v;y.dataset.auto=v}else if(y&&y.dataset.auto&&y.value===y.dataset.auto){y.value='';y.dataset.auto=''}m.dispatchEvent(new Event('change',{bubbles:true}))}}));
 /* رقم الجوال: إذا بدأ بصفر يحمرّ الإطار ثم يُحذف الصفر أمام العميل. والأرقام العربية ٠١٢ تتحول إلى 012 */
 (()=>{const ph=document.getElementById('ph');if(!ph)return;let t1,t2;
  const m=document.createElement('p');m.className='phm';m.id='phm';m.setAttribute('role','status');ph.closest('.f').append(m);ph.setAttribute('aria-describedby','phm');
