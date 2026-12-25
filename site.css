@@ -310,3 +310,7 @@ footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area
 .sv .go{flex:none;width:20px;height:20px;fill:none;stroke:#8a6518;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .sv .go{transform:scaleX(-1)}
 @media(min-width:900px){.svs{grid-template-columns:repeat(3,1fr);gap:16px}.sv{padding:20px}}
 @media(max-width:560px){.sv{gap:12px;padding:14px 12px}.sv .go{width:18px;height:18px}html[lang=ar] .sv .tx span{font-size:clamp(11.5px,3.25vw,14px);white-space:nowrap}}
+/* المزايا امتداد لقسم «تعرّف على وسيطك» بلا عنوان ثانٍ */
+section.why#why{padding-top:18px;padding-bottom:22px}section.why#why .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px;margin:0 auto}
+section.why#why .pts>div{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:0;border:0;text-align:center}section.why#why .pts b{display:block;font-size:14px;font-weight:700;line-height:1.55;text-wrap:balance}
+@media(min-width:700px){section.why#why .pts b{font-size:16px}}
