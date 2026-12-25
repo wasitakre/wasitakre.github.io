@@ -304,7 +304,7 @@ footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area
 .phsm{margin:8px 0 0;font-size:13.5px;font-weight:600;color:#1f7a4d}.phsm:empty{display:none}.phsm.er{color:#b3261e}
 /* خدماتنا: ثلاث خدمات تُضغط */
 #services{padding-block:clamp(34px,4.5vw,56px)}.svs{display:grid;gap:12px;margin-top:22px}
-.sv{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#f4f6f7;color:#1d2c37;text-decoration:none;transition:background .2s}.sv:hover{background:#e9edef}.sv:focus-visible{outline:3px solid #b98a2e;outline-offset:2px}
+.sv{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#f4f6f7;color:#1d2c37;text-decoration:none;transition:background .2s}@media(hover:hover) and (pointer:fine){.sv:hover{background:#e9edef}}.sv:active{background:#e9edef}.sv{-webkit-tap-highlight-color:transparent}.sv:focus-visible{outline:3px solid #b98a2e;outline-offset:2px}
 .sv .ic{flex:none;width:48px;height:48px;border-radius:14px;background:#283b49;display:grid;place-items:center}.sv .ic svg{width:23px;height:23px;fill:none;stroke:#e6c27a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sv .tx{flex:1;min-width:0}.sv b{display:block;font-size:17px;font-weight:700;line-height:1.5}.sv .tx span{display:block;font-size:14px;line-height:1.6;color:#52626e}
 .sv .go{flex:none;width:20px;height:20px;fill:none;stroke:#8a6518;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .sv .go{transform:scaleX(-1)}
