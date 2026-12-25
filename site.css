@@ -314,3 +314,5 @@ footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area
 section.why#why{padding-top:18px;padding-bottom:22px}section.why#why .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px;margin:0 auto}
 section.why#why .pts>div{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:0;border:0;text-align:center}section.why#why .pts b{display:block;font-size:14px;font-weight:700;line-height:1.55;text-wrap:balance}
 @media(min-width:700px){section.why#why .pts b{font-size:16px}}
+/* اسم «وسيطك العقاري» في الشريط العلوي أنزل قليلًا بجانب الشعار */
+.h3 .brand>div{transform:translateY(7px)}
