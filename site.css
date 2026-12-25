@@ -330,3 +330,6 @@ section.me#about{padding-top:clamp(22px,2.2vw,28px)}section.me#about .wrap{paddi
 .xh2 .xf{margin-bottom:0}.xo2{padding-top:28px}.xo2 .xo-h{margin-bottom:14px}.xo2 .xs{margin-bottom:22px}.oall{margin-top:14px}
 .me .lic{margin:12px auto 16px}section.why#why{padding-top:10px;padding-bottom:12px}section.contact#contact{padding-top:18px;padding-bottom:22px}
 .req .row .phw select{padding:0 28px 0 12px;text-overflow:clip}main.main{padding-bottom:30px}
+/* توحيد عناوين الأقسام في الرئيسية */
+.xo2 .xo-h h2,#services h2,#request h2,section.me#about h2,section.contact#contact h2{font-size:clamp(25px,2.8vw,34px);line-height:1.45;text-align:center}
+.xo2 .xo-h{display:block;text-align:center}
