@@ -346,3 +346,12 @@ span.anc{display:block;height:0;overflow:hidden;padding:0!important;margin:0!imp
 @media(min-width:901px){.xh-p.xh-k>img{height:auto;max-height:max(360px,calc(100vh - 192px));object-fit:cover;object-position:50% 72%}}
 .fab{transition:opacity .25s,visibility .25s}.fab.off{opacity:0;visibility:hidden;pointer-events:none}
 .contact .ci svg[fill="currentColor"]{fill:currentColor;stroke:none}
+/* آخر الصفحة: الحقوق والرخصة بعد خط فاصل */
+html footer.fh{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;padding-bottom:22px}
+html footer.fh>*{flex:0 0 100%;margin:0;text-align:center}
+html footer.fh>.sub{flex-basis:310px;order:1;margin:0 calc((100% - 310px)/2)}
+html footer.fh>.fol{order:2;margin-bottom:-4px}html footer.fh>.socf{order:3;display:flex;justify-content:center}
+html footer.fh::after{content:"";order:4;flex:0 0 100%;height:1px;background:linear-gradient(rgba(196,149,55,.35),rgba(196,149,55,.35)) center/min(520px,100%) 1px no-repeat;margin:4px 0 0}
+html footer.fh>p{order:5;flex:0 0 auto;font-size:12.5px;white-space:nowrap}html footer.fh>p.flic{order:6}
+@media(max-width:900px){html footer.fh{padding-bottom:26px}html footer.fh>p{flex-basis:100%}html footer.fh>p.flic{margin-top:-6px}body:not(:has(#contact)) footer.fh{padding-bottom:78px}}
+html footer.fh>.socf{flex:0 0 100%!important;width:100%;max-width:none}
