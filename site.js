@@ -87,14 +87,14 @@ const LP=T('listings.html','listings-en.html');
  c.innerHTML+=[...new Set(L.map(o=>o.city))].map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
  const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
   if(c.value)q.set('city',c.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
-  go.textContent=n?T('عرض النتائج','Show results')+` (${n})`:T('لا توجد نتائج مطابقة','No matching results')};
+  go.textContent=n?T('بحث','Search'):T('لا توجد نتائج مطابقة','No matching results')};
  c.addEventListener('change',show);p.addEventListener('change',show);window.addEventListener('pageshow',show);show()})();
 (()=>{const k=document.getElementById('ock');if(!k)return;
  const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
  for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
  const h=l.map(o=>card(o).replace(/<button[^>]*class="hb"[\s\S]*?<\/button>/,''));/* القلب في صفحتي العروض والعقار فقط */
  k.innerHTML=(EN?h.reverse():h).join('');
- document.getElementById('oall').textContent=T('شاهد كل العروض','View all properties')+` (${L.length})`})();
+ document.getElementById('oall').textContent=T('المزيد','More')})();
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;const y=document.getElementById('ty'),v=a.dataset.ty;if(y&&v){y.value=v;y.dataset.auto=v}else if(y&&y.dataset.auto&&y.value===y.dataset.auto){y.value='';y.dataset.auto=''}m.dispatchEvent(new Event('change',{bubbles:true}))}}));
 /* رقم الجوال: إذا بدأ بصفر يحمرّ الإطار ثم يُحذف الصفر أمام العميل. والأرقام العربية ٠١٢ تتحول إلى 012 */
 (()=>{const ph=document.getElementById('ph');if(!ph)return;let t1,t2;
