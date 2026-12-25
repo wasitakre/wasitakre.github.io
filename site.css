@@ -340,3 +340,4 @@ span.anc{display:block;height:0;overflow:hidden;padding:0!important;margin:0!imp
 @media(min-width:901px){.h3{top:-66px}.h3 .hd{grid-template-columns:1fr auto;gap:0 10px;padding-bottom:0}.h3 #mnav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding:5px 0;box-shadow:0 0 0 100vmax #1d2c37;clip-path:inset(0 -100vmax)}.h3 #mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:0 4px;font-size:15px;line-height:1.5}.h3 #mnav svg{width:25px;height:25px}}
 @media(hover:hover){.h3 #mnav a:hover{background:rgba(255,255,255,.08)}}
 @media(hover:none){.h3 #mnav a:hover{background:none}}
+.me .bio{margin-top:10px}.me .bio+.lic{margin:18px auto 6px}
