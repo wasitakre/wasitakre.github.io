@@ -92,7 +92,7 @@ const LP=T('listings.html','listings-en.html');
 (()=>{const k=document.getElementById('ock');if(!k)return;
  const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
  for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
- const h=l.map(card);h.push(`<a class="om" href="${LP}"><b>${T('المزيد','More')}</b><span>${T('كل العروض','All properties')} (${L.length})</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`);
+ const h=l.map(card);
  k.innerHTML=(EN?h.reverse():h).join('');
  document.getElementById('oall').textContent=T('شاهد كل العروض','View all properties')+` (${L.length})`})();
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));

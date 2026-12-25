@@ -290,9 +290,6 @@ footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radiu
 .oc{overflow:hidden;direction:ltr;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.oc.calm{overflow-x:auto;touch-action:auto}
 .ock{display:flex;gap:16px;width:max-content;padding:2px 20px 8px;will-change:transform}
 .ock>*{flex:none;width:min(70vw,290px)}html[lang=ar] .ock>*{direction:rtl}.ock img{-webkit-user-drag:none}
-.om{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#22384a url(img/hero-waves.svg) center/cover;color:#fff;text-decoration:none;text-align:center;line-height:1.5}
-.om b{font-size:24px;font-weight:700}.om span{font-size:15px}
-.om svg{width:46px;height:46px;padding:11px;margin-top:6px;border-radius:50%;background:#c49537;fill:none;stroke:#1d2c37;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .om svg{transform:scaleX(-1)}
 .oall{display:flex;align-items:center;justify-content:center;width:calc(100% - 40px);max-width:420px;min-height:56px;margin:22px auto 0;font-size:17px;font-weight:700}
 /* الفوتر الموحد: رقم الرخصة */
 footer.fh{grid-template-areas:"u" "f" "s" "l" "c" "m"}footer.fh>p.flic{grid-area:l;color:#e6c27a;font-weight:600}
