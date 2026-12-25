@@ -56,7 +56,7 @@ const card=o=>{const n=name(o);
  <div class="rw"><div class="tx">${price(o)}<div class="ic">${icons(o)}</div><h3><a href="${page(o)}">${esc(short(o))}</a></h3><a class="dt" href="${page(o)}" aria-label="${esc(T('تفاصيل ','Details: ')+n)}">${T('التفاصيل','Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div></div></article>`};
 const none=`<p class="xn">${T('لا يوجد عرض مطابق حاليًا. أرسل طلبك وسنبحث لك عن الأنسب.','No matching property right now. Send us your request and we will search for you.')}</p>`;
 const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته،\nأرغب في تفاصيل هذه العقارات:\n\n','Hello,\nI would like details of these properties:\n\n')+s.map(o=>`• ${name(o)} – ${T(fmt(o.price)+' ريال','SAR '+fmt(o.price))} (${o.id})`).join('\n'));
-document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);b.setAttribute('aria-pressed',on);try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
+document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);document.querySelectorAll('.hb').forEach(h=>{if(h.dataset.id===i)h.setAttribute('aria-pressed',on)});try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 /* عروض لها أكثر من صورة: الصورة الرئيسية ثم بقية الصور */
 const GAL={'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp']};
@@ -81,15 +81,20 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
   const gt=pg.querySelector('.gt');if(gt){const b=[...pg.querySelectorAll('.gn button')];
    b.forEach((x,i)=>x.addEventListener('click',()=>gt.scrollTo({left:(EN?1:-1)*i*gt.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
    gt.addEventListener('scroll',()=>{const k=Math.round(Math.abs(gt.scrollLeft)/gt.clientWidth);b.forEach((x,i)=>x.setAttribute('aria-pressed',i===k))},{passive:true})}}}
-/* الصفحة الرئيسية */
-const box=document.getElementById('xg');
-if(box){const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo'),tabs=document.getElementById('xt'),uniq=a=>[...new Set(a)];let k='';
- c.innerHTML+=uniq(L.map(o=>o.city)).map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
- tabs.innerHTML=['',...uniq(L.map(cat))].map(v=>`<button type="button" data-k="${esc(v)}">${v?esc(catName(v)):T('الكل','All')}</button>`).join('');
- const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),l=L.filter(o=>(!c.value||o.city===c.value)&&(!k||cat(o)===k)&&o.price>=a&&o.price<b);
-  box.innerHTML=l.length?l.map(o=>card(o)).join(''):none;go.textContent=l.length?T('عرض النتائج','Show results')+` (${l.length})`:T('لا توجد نتائج مطابقة','No matching results');
-  tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===k))};
- c.addEventListener('change',show);p.addEventListener('change',show);tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(t){k=t.dataset.k;show()}});show()}
+/* الصفحة الرئيسية: بحث ينقل إلى صفحة العروض، وبنر متحرك بعروض مختارة من كل نوع */
+const LP=T('listings.html','listings-en.html');
+(()=>{const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo');if(!go)return;
+ c.innerHTML+=[...new Set(L.map(o=>o.city))].map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
+ const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
+  if(c.value)q.set('city',c.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
+  go.textContent=n?T('عرض النتائج','Show results')+` (${n})`:T('لا توجد نتائج مطابقة','No matching results')};
+ c.addEventListener('change',show);p.addEventListener('change',show);window.addEventListener('pageshow',show);show()})();
+(()=>{const k=document.getElementById('ock');if(!k)return;
+ const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
+ for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
+ const h=l.map(card);h.push(`<a class="om" href="${LP}"><b>${T('المزيد','More')}</b><span>${T('كل العروض','All properties')} (${L.length})</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`);
+ k.innerHTML=(EN?h.reverse():h).join('');
+ document.getElementById('oall').textContent=T('شاهد كل العروض','View all properties')+` (${L.length})`})();
 document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('m-buy');if(m){m.checked=true;m.dispatchEvent(new Event('change',{bubbles:true}))}}));
 /* رقم الجوال: إذا بدأ بصفر يحمرّ الإطار ثم يُحذف الصفر أمام العميل. والأرقام العربية ٠١٢ تتحول إلى 012 */
 (()=>{const ph=document.getElementById('ph');if(!ph)return;let t1,t2;
@@ -101,18 +106,24 @@ document.querySelectorAll('[data-mode=buy]').forEach(a=>a.addEventListener('clic
   if(ph.classList.contains('bad'))return;
   clearTimeout(t2);ph.classList.add('bad');m.textContent=T('اكتب الرقم بدون الصفر','Type the number without the leading 0');
   t1=setTimeout(()=>{const a=ph.value,b=a.replace(/^[\s0]+/,''),c=Math.max(0,ph.selectionStart-(a.length-b.length));put(b,c);ph.classList.remove('bad');ph.dispatchEvent(new Event('input',{bubbles:true}));t2=setTimeout(()=>m.textContent='',2500)},1200)})})();
-/* شريط مدن المنطقة: يمشي من اليمين لليسار بالعربي، والعكس بالإنجليزي، ويُسحب بالإصبع */
-(()=>{const k=document.getElementById('ctk');if(!k)return;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm){k.parentNode.classList.add('calm');return}
- [...k.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';k.append(c)});
- const n=k.children.length/2,W=()=>k.children[n].offsetLeft-k.children[0].offsetLeft;let x=0,last=0,on=false,drag=null,hold=false;
+/* الأشرطة المتحركة (المدن والعروض): من اليمين لليسار بالعربي، والعكس بالإنجليزي، وتُسحب بالإصبع */
+const strip=(k,end)=>{if(!k||!k.children.length)return;const box=k.parentNode;if(matchMedia('(prefers-reduced-motion:reduce)').matches){box.classList.add('calm');if(end)box.scrollLeft=box.scrollWidth;return}
+ [...k.children].forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>i.alt='');[c,...c.querySelectorAll('a,button')].forEach(e=>{if(e.matches('a,button'))e.tabIndex=-1});k.append(c)});
+ const n=k.children.length/2,W=()=>k.children[n].offsetLeft-k.children[0].offsetLeft;let x=0,last=0,on=false,drag=null,hold=false,moved=false,rest=0;
  const draw=()=>{const w=W();if(w){x=((x%w)+w)%w;k.style.transform=`translate3d(${-x}px,0,0)`}};
- const tick=t=>{if(!on)return;const dt=Math.min(50,t-(last||t));last=t;if(!drag&&!hold){x+=(EN?-1:1)*dt*.035;draw()}requestAnimationFrame(tick)};
- const box=k.parentNode;
- new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=0;requestAnimationFrame(tick)}else if(!v)on=false}).observe(box);
- box.addEventListener('pointerdown',e=>{drag={p:e.clientX,x};try{box.setPointerCapture(e.pointerId)}catch(_){}});
- box.addEventListener('pointermove',e=>{if(drag){x=drag.x-(e.clientX-drag.p);draw()}});
- ['pointerup','pointercancel'].forEach(v=>box.addEventListener(v,()=>drag=null));
- box.addEventListener('mouseenter',()=>hold=true);box.addEventListener('mouseleave',()=>hold=false);draw()})();
+ const tick=t=>{if(!on)return;const dt=Math.min(50,t-(last||t));last=t;if(!drag&&!hold&&t>rest){x+=(EN?-1:1)*dt*.035;draw()}requestAnimationFrame(tick)};
+ new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=0;k.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');requestAnimationFrame(tick)}else if(!v)on=false},{rootMargin:'200px 0px'}).observe(box);
+ box.addEventListener('dragstart',e=>e.preventDefault());
+ box.addEventListener('pointerdown',e=>{if(e.button)return;drag={p:e.clientX,x};moved=false});
+ box.addEventListener('pointermove',e=>{if(!drag)return;if(!e.buttons){drag=null;return}const d=e.clientX-drag.p;if(!moved&&Math.abs(d)<8)return;if(!moved){moved=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}x=drag.x-d;draw()});
+ ['pointerup','pointercancel'].forEach(v=>box.addEventListener(v,()=>{if(drag)rest=performance.now()+1500;drag=null}));
+ box.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});box.addEventListener('pointerleave',()=>{hold=false;if(!moved)drag=null});
+ /* لوحة المفاتيح: يتوقف الشريط وتظهر البطاقة المختارة */
+ box.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;hold=true;const c=[...k.children].find(f=>f.contains(e.target));box.scrollLeft=0;if(c){x=c.offsetLeft-k.children[0].offsetLeft;draw()}});
+ box.addEventListener('focusout',()=>hold=false);
+ if(end)x=W()-box.clientWidth;draw()};
+strip(document.getElementById('ctk'));strip(document.getElementById('ock'),EN);
 /* واتساب واحد في الموقع: يفتح نافذة فيها قائمة العقارات، والرسالة تُجهَّز حسب الاختيار */
 (()=>{const WI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
  if(!document.querySelector('.fab')){const f=document.createElement('a');f.className='fab ln';f.href='https://wa.me/'+WA;f.target='_blank';f.rel='noopener';f.setAttribute('aria-label',T('تواصل على واتساب','Chat on WhatsApp'));f.innerHTML=WI;document.body.append(f)}

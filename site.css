@@ -97,7 +97,7 @@ html[lang=en] .me .ph2 img{transform:scaleX(-1)}
 .h3 nav{display:flex;flex-wrap:nowrap;gap:8px;margin:0}
 .h3 nav a{padding:10px 16px;font-weight:600;color:#283b49;white-space:nowrap}
 /* الجوال: الروابط في سطر ثانٍ، ويبقى هو وحده ظاهرًا أثناء النزول في الصفحة */
-@media(max-width:900px){.h3{top:-62px}.h3 .hd{grid-template-columns:1fr auto;gap:0 10px;padding-bottom:2px}.h3 nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}.h3 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;font-size:14px}}
+@media(max-width:900px){.h3{top:-62px}.h3 .hd{grid-template-columns:1fr auto;gap:0 10px;padding-bottom:2px}.h3 nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}.h3 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;font-size:14px}}
 @media(max-width:360px){.h3 nav a{font-size:12.5px}.h3 .brand b{font-size:14px}}
 .h3 nav a{text-decoration:none;border-radius:14px}.h3 nav a[aria-current]{color:#8a6518}
 
@@ -240,10 +240,6 @@ section.contact#contact h2{font-size:clamp(25px,3vw,38px)}
 footer.fh{grid-template-areas:"f" "s" "u" "c" "m";padding-top:14px}
 .fh .fol{grid-area:f;margin:0 0 -3px;color:#fff;font-size:16px;font-weight:800;line-height:1.5}
 @media(min-width:760px){footer.fh{grid-template-areas:"f f" "s s" "u u" "c m"}.fh .fol{margin-bottom:-5px;font-size:17px}}
-/* القائمة العلوية: لا تكرر الشريط السفلي حين يكون ظاهرًا */
-.h3 nav a.nm{display:none}
-@media(max-width:900px){.h3 nav a.nd{display:none}.h3 nav a.nm{display:flex}}
-@media(min-width:901px) and (max-width:1400px) and (any-pointer:coarse){.h3 nav a.nd{display:none}.h3 nav a.nm{display:inline-block}}
 /* شعار الرئيسية المختصر */
 .brand b{max-height:34px;overflow:hidden;padding-bottom:6px;margin-bottom:-6px;transition:max-height .25s,opacity .2s}
 .brand span{transition:font-size .25s}
@@ -276,3 +272,12 @@ footer.fh .sub button{min-height:34px;padding:0 12px;font-size:13px;border-radiu
 @media(min-width:700px){.xl{font-size:20px;padding:22px 12px}}
 @media(max-width:699px){.xl{padding:14px 4px 16px;font-size:clamp(13.5px,4vw,16px);font-weight:500;line-height:1.7;text-wrap:wrap;color:#4a5963}.xl b{display:block;font-size:clamp(17px,5vw,20px);font-weight:700;line-height:1.6;color:#283b49}html[lang=en] .xl{font-size:clamp(11.5px,3.45vw,14px)}}
 @media(min-width:700px){.xl b{font-weight:inherit}}
+/* بنر العروض المتحرك في الصفحة الرئيسية */
+.xo2{max-width:1240px;padding-inline:0;padding-bottom:34px}.xo2 .xo-h{padding-inline:20px;margin-bottom:18px}
+.oc{overflow:hidden;direction:ltr;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.oc.calm{overflow-x:auto;touch-action:auto}
+.ock{display:flex;gap:16px;width:max-content;padding:2px 20px 8px;will-change:transform}
+.ock>*{flex:none;width:min(70vw,290px)}html[lang=ar] .ock>*{direction:rtl}.ock img{-webkit-user-drag:none}
+.om{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#22384a url(img/hero-waves.svg) center/cover;color:#fff;text-decoration:none;text-align:center;line-height:1.5}
+.om b{font-size:24px;font-weight:700}.om span{font-size:15px}
+.om svg{width:46px;height:46px;padding:11px;margin-top:6px;border-radius:50%;background:#c49537;fill:none;stroke:#1d2c37;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang=en] .om svg{transform:scaleX(-1)}
+.oall{display:flex;align-items:center;justify-content:center;width:calc(100% - 40px);max-width:420px;min-height:56px;margin:22px auto 0;font-size:17px;font-weight:700}
