@@ -338,7 +338,7 @@ span.anc{display:block;height:0;overflow:hidden;padding:0!important;margin:0!imp
 @media(max-width:360px){.h3 #mnav a{font-size:12px}}
 /* اللابتوب: الشعار والقائمة واللغة في صف كحلي واحد */
 .brand picture{display:contents}.brand source{display:none}
-@media(min-width:901px){header.h3{top:0;background-color:#1d2c37}.h3 .hd{grid-template-columns:auto 1fr auto;gap:0;padding-block:6px}.h3 #mnav{display:flex;justify-content:space-evenly;gap:0;margin:0;padding:0}.h3 #mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:0 8px;font-size:15px;line-height:1.5}.h3 #mnav svg{width:24px;height:24px}.h3 .brand span{color:#e6c27a}.h3 .lg summary{background:rgba(255,255,255,.1)}.h3 .lg summary .cv{stroke:#fff;color:#fff}}
+@media(min-width:901px){header.h3{top:0;background-color:#1d2c37}.h3 .hd{grid-template-columns:auto 1fr auto;gap:0;padding-block:6px}.h3 #mnav{display:flex;justify-content:space-evenly;gap:0;margin:0;padding:0}.h3 #mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:0 8px;font-size:15px;line-height:1.5}.h3 #mnav svg{width:24px;height:24px}.h3 .brand span{color:#fff}.h3 .lg summary{background:rgba(255,255,255,.1)}.h3 .lg summary .cv{stroke:#fff;color:#fff}}
 @media(hover:hover){.h3 #mnav a:hover{background:rgba(255,255,255,.08)}}
 @media(hover:none){.h3 #mnav a:hover{background:none}}
 .me .bio{margin-top:10px}.me .bio+.lic{margin:18px auto 6px}
