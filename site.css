@@ -357,3 +357,5 @@ html footer.fh>p{order:5;flex:0 0 auto;font-size:12.5px;white-space:nowrap}html 
 html footer.fh>.socf{flex:0 0 100%!important;width:100%;max-width:none}
 /* الرخصة أولًا وتحتها الحقوق */
 html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{order:5;margin-top:0}
+/* رخصة فال تحت الاسم في الصورة */
+.hn em{display:block;font-style:normal;font-size:clamp(12.5px,1.6vw,18px);font-weight:600;color:#1f323f;margin-top:2px}
