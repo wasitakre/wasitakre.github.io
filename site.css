@@ -320,3 +320,13 @@ section.why#why .pts>div{display:flex;flex-direction:column;align-items:center;g
 section.req#request{padding-block:clamp(26px,2.6vw,34px) clamp(22px,2.2vw,28px)}
 section.me#about{padding-top:clamp(22px,2.2vw,28px)}section.me#about .wrap{padding-top:0!important;padding-bottom:12px!important}
 .xo2{padding-bottom:18px}section.band#services{padding-block:clamp(24px,2.4vw,32px) clamp(28px,2.6vw,34px)}
+/* ترتيب الفراغات بين البيانات */
+.req form{gap:14px}.req .row{gap:14px 12px}.req textarea{display:block;min-height:84px}.req .err:empty{min-height:0;margin-top:-14px}
+.req .row:has(>.f[style*="none"]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){html[lang=ar] .req .row:not(:has(#nm)){grid-template-columns:repeat(2,minmax(0,1fr))}html[lang=ar] .req .row:not(:has(#nm)):has(>.f[style*="none"]){grid-template-columns:minmax(0,1fr)}.req .f{min-width:0}.req .row select{text-overflow:ellipsis;padding-inline:12px 32px}}
+.xg{gap:16px 20px}.xc{gap:9px}.count{margin-bottom:10px}
+.pp{gap:20px}.pp .ic{margin:4px 0 12px}.pp h2{margin:20px 0 4px}.pp dl div{padding:8px 0}.pp li{padding:7px 0}main.pb{padding-bottom:26px}
+@media(min-width:860px){.pp{gap:40px}}
+.xh2 .xf{margin-bottom:0}.xo2{padding-top:28px}.xo2 .xo-h{margin-bottom:14px}.xo2 .xs{margin-bottom:22px}.oall{margin-top:14px}
+.me .lic{margin:12px auto 16px}section.why#why{padding-top:10px;padding-bottom:12px}section.contact#contact{padding-top:18px;padding-bottom:22px}
+.req .row .phw select{padding:0 28px 0 12px;text-overflow:clip}main.main{padding-bottom:30px}
