@@ -59,9 +59,9 @@ const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته
 document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);document.querySelectorAll('.hb').forEach(h=>{if(h.dataset.id===i)h.setAttribute('aria-pressed',on)});try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 /* عروض لها أكثر من صورة: الصورة الرئيسية ثم بقية الصور */
-const GAL={'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp']};
+const GAL={'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp'],'img/listing-asfan-farm-1.webp':['img/listing-asfan-farm.webp']};
 /* المخططات: صورة عريضة للبطاقة، ونسخة أكبر طولية لصفحة العقار */
-const BIG=['10415131','10415273','10415531'].reduce((m,k)=>(m[`img/plan-${k}.webp`]=`img/plan-${k}-l.webp`,m),{});
+const BIG=['10415131','10415273','10415531'].reduce((m,k)=>(m[`img/plan-${k}.webp`]=`img/plan-${k}-l.webp`,m),{'img/listing-asfan-farm-1.webp':'img/listing-asfan-farm-1-l.webp'});
 const PLN={'img/photo-10414983.webp':'img/plan-10414983-l.webp'};
 const VID={'img/listing-almureira-1.webp':'img/video-almureira'};
 const shots=(o,n)=>{const g=[BIG[o.imgUrl]||o.imgUrl||noImg,...(GAL[o.imgUrl]||[])],one=(u,i)=>`<img src="${esc(u)}" alt="${esc(n+(i?T('، صورة ',', photo ')+(i+1):''))}">`;
