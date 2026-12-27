@@ -152,19 +152,19 @@ return {L,card,none,cat,catName,CI,DI,esc};
 {const c=document.getElementById('contact');if(c&&'IntersectionObserver' in window)new IntersectionObserver(es=>{const e=es[es.length-1],h=e.isIntersecting||e.boundingClientRect.top<0;document.querySelectorAll('.fab').forEach(f=>f.classList.toggle('off',h))},{rootMargin:'0px 0px -60px 0px'}).observe(c)}
 
 /* قوائم النموذج بتصميم الموقع: القائمة الأصلية تبقى مصدر القيمة، وفوقها زر يفتح لوحة كحلية وذهبية */
-(()=>{const T=(a,e)=>document.documentElement.lang==='en'?e:a,all=document.querySelectorAll('.req select');if(!all.length)return;let P=null;
+(()=>{const T=(a,e)=>document.documentElement.lang==='en'?e:a,all=document.querySelectorAll('.req select,.xs select,.srch select');if(!all.length)return;let P=null;
  const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').trim();
  const close=back=>{if(!P)return;const {p,b,w}=P;P=null;p.remove();w.classList.remove('on');b.setAttribute('aria-expanded','false');if(back)b.focus({preventScroll:true})};
  all.forEach((s,i)=>{const w=document.createElement('span'),b=document.createElement('button');w.className='qsel';b.type='button';s.before(w);w.append(s,b);
-  const lb=s.closest('.f').querySelector('label'),nm=()=>s.getAttribute('aria-label')||lb.textContent.replace('*','').replace(/\(.*\)/,'').trim();
+  const flt=!s.closest('.req'),lb=flt?s.closest('label')||document.querySelector('label[for="'+s.id+'"]'):s.closest('.f').querySelector('label'),nm=()=>s.getAttribute('aria-label')||(lb.contains(s)?lb.firstChild:lb).textContent.replace('*','').replace(/\(.*\)/,'').trim();
   const say=()=>b.setAttribute('aria-label',nm()+T('، ',', ')+(s.selectedOptions[0]?s.selectedOptions[0].textContent:''));
   s.tabIndex=-1;s.setAttribute('aria-hidden','true');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');say();
   s.addEventListener('focus',()=>b.focus());s.addEventListener('change',say);b.addEventListener('focus',say);
-  if(s.id!=='cc')lb.addEventListener('click',e=>{if(s.style.display!=='none'){e.preventDefault();b.focus()}});
+  if(s.id!=='cc')lb.addEventListener('click',e=>{if(!w.contains(e.target)&&s.style.display!=='none'){e.preventDefault();b.focus()}});
   const open=()=>{close();const p=document.createElement('div'),o=document.createElement('div'),rows=[],FIND=['cc','hys'].includes(s.id)&&s.options.length>12;p.className='qlist '+(s.id==='cc'?'cc':'');o.className='so';o.setAttribute('role','listbox');o.setAttribute('aria-label',nm());
    p.innerHTML='<div class="sh"></div>';p.firstChild.textContent=nm();
    const pick=x=>{s.value=x.value;s.selectedIndex=x.index;close(true);s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))};
-   let g=null;for(const x of s.options){if(x.disabled||x.hidden||(!x.value&&x.selected&&s.options.length>1))continue;const G=x.parentNode.label;if(G&&G!==g){const h=document.createElement('b');h.textContent=G;o.append(h)}g=G;
+   let g=null;for(const x of s.options){if(x.disabled||x.hidden||(!flt&&!x.value&&x.selected&&s.options.length>1))continue;const G=x.parentNode.label;if(G&&G!==g){const h=document.createElement('b');h.textContent=G;o.append(h)}g=G;
     const r=document.createElement('div');r.setAttribute('role','option');r.tabIndex=-1;r.setAttribute('aria-selected',x.selected);const t=document.createElement('span');t.textContent=x.textContent;if(s.dir)t.dir=s.dir;r.append(t);r._k=norm(x.textContent+' '+(x.title||''));r.addEventListener('click',()=>pick(x));o.append(r);rows.push(r)}
    if(FIND){const q=document.createElement('div'),n=document.createElement('input'),z=document.createElement('p');q.className='sq';n.type='search';n.autocomplete='off';n.placeholder=T('ابحث','Search');n.setAttribute('aria-label',n.placeholder);z.className='sn0';z.textContent=T('لا توجد نتائج','No results');z.hidden=true;q.append(n);p.append(q);o.append(z);
     n.addEventListener('input',()=>{const v=norm(n.value);let c=0;rows.forEach(r=>{r.hidden=!r._k.includes(v);c+=!r.hidden});o.querySelectorAll('b').forEach(h=>h.hidden=!!v);z.hidden=!!c;o.scrollTop=0});
