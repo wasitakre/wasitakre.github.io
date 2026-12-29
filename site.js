@@ -7,7 +7,7 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 /* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري (بتوقيت الرياض). المنتهي يبقى في صفحة الإدارة فقط */
 const today=new Date(Date.now()+108e5).toISOString().slice(0,10);
 const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&today>o.adExp));
-const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land','مزرعة':'Farm','أرض زراعية':'Agricultural land'};
+const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land','مزرعة':'Farm','أرض زراعية':'Agricultural land','أرض تجارية':'Commercial land','أرض':'Land','فيلا':'Villa','عمارة':'Building'};
 const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan','الشامية':'Al-Shamiyah','المريرة بالشامية':'Al-Mureira, Al-Shamiyah'};
 const CIM={'جدة':'Jeddah','العاصمة المقدسة':'Makkah','عسفان':'Asfan'};
 const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غربية':'West','شمالية غربية':'North-west','جنوبية غربية':'South-west'};
@@ -59,7 +59,7 @@ const favMsg=s=>wa(T('السلام عليكم ورحمة الله وبركاته
 document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const i=b.dataset.id,on=!favs.includes(i);favs=on?[...favs,i]:favs.filter(x=>x!==i);document.querySelectorAll('.hb').forEach(h=>{if(h.dataset.id===i)h.setAttribute('aria-pressed',on)});try{localStorage.setItem('wsFav',JSON.stringify(favs))}catch(_){}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest('.im')&&i.src!==noImg)i.src=noImg},true);
 /* عروض لها أكثر من صورة: الصورة الرئيسية ثم بقية الصور */
-const GAL={'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp'],'img/listing-asfan-farm-1.webp':['img/listing-asfan-farm.webp']};
+const GAL={...(window.WG||{}),'img/listing-almureira-1.webp':['img/listing-almureira-2.webp','img/listing-almureira-3.webp'],'img/listing-asfan-farm-1.webp':['img/listing-asfan-farm.webp']};
 /* المخططات: صورة عريضة للبطاقة، ونسخة أكبر طولية لصفحة العقار */
 const BIG=['10415131','10415273','10415531'].reduce((m,k)=>(m[`img/plan-${k}.webp`]=`img/plan-${k}-l.webp`,m),{'img/listing-asfan-farm-1.webp':'img/listing-asfan-farm-1-l.webp'});
 const PLN={'img/photo-10414983.webp':'img/plan-10414983-l.webp'};

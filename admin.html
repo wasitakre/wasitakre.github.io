@@ -68,6 +68,31 @@ textarea{min-height:70px;resize:vertical}
 .fl button.rd{color:var(--bad)}
 .fl button.rd.on{background:var(--bad);color:#fff;border-color:var(--bad)}
 .li .nt{display:block;font-size:12px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:12px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:start;padding:0;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.ac:hover{box-shadow:0 10px 28px rgba(40,59,73,.16);transform:translateY(-2px)}
+.ac:focus-visible,.gb:focus-visible,.gn button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ac .im{position:relative;display:block;width:100%;aspect-ratio:4/3;background:var(--navy);overflow:hidden}
+.ac .im img{width:100%;height:100%;object-fit:cover;display:block}
+.nop{display:flex;height:100%;align-items:center;justify-content:center;color:#e6c27a;font-weight:700}
+.ac .cn,.ac .sb{position:absolute;background:rgba(29,43,54,.88);color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:4px 11px}
+.ac .cn{bottom:10px;inset-inline-end:10px}.ac .sb{top:10px;inset-inline-start:10px}
+.ac .tx{padding:14px 16px 16px;display:block}
+.ac .pp{display:block;font-size:22px;font-weight:800;color:#8a6317;line-height:1.3}
+.ac b{display:block;font-size:17px;margin-top:2px;line-height:1.45}
+.ac .sp3{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ac .sp3 span{background:var(--beige);border-radius:999px;font-size:13px;font-weight:500;padding:3px 11px}
+#av .gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--navy)}
+#av .gt img{flex:0 0 100%;width:100%;height:min(75vw,58vh,520px);object-fit:contain;scroll-snap-align:center}
+#av .gn{display:flex;gap:8px;padding:10px 18px 0;overflow-x:auto}
+#av .gn button{flex:0 0 auto;border:2px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer;overflow:hidden}
+#av .gn button.on{border-color:var(--gold)}
+#av .gn img{width:72px;height:54px;object-fit:cover;display:block}
+#av dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+#av dl div{background:var(--beige);border-radius:12px;padding:8px 12px}
+#av dt{font-size:13px;color:var(--grey)}#av dd{margin:0;font-weight:700}
+#av ul{margin:6px 0;padding-inline-start:20px;line-height:1.9}
+#av .pp{font-size:28px;font-weight:800;color:#8a6317}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .fg label{display:block;font-size:14px;font-weight:700}
 .fg label small{font-weight:400;color:var(--grey)}
@@ -122,7 +147,7 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 
 <!-- اللوحة -->
 <section id="app" class="hide">
-<div class="tabs"><button data-t="reqs" class="on">طلبات العملاء</button><button data-t="lst">العروض</button><button data-t="set">الإعدادات</button></div>
+<div class="tabs"><button data-t="reqs" class="on">طلبات العملاء</button><button data-t="lst">العروض</button><button data-t="arc">أرشيف الإعلانات</button><button data-t="set">الإعدادات</button></div>
 
 <div id="t-reqs">
 <div class="row" style="margin-bottom:10px"><select id="rqF" style="max-width:220px"><option value="">كل الحالات</option></select><input id="rqQ" placeholder="بحث بالاسم أو الجوال أو الحي"><button id="rqR" class="btn b-line" style="flex:0 0 auto">تحديث</button></div>
@@ -137,6 +162,14 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 <div id="lsF" class="fl"></div>
 <div id="ls" class="ls"></div>
 <p class="muted">بعد الحفظ يظهر التعديل في الموقع خلال دقائق.</p>
+</div>
+
+<div id="t-arc" class="hide">
+<p class="muted">إعلانات ترخيصها منتهٍ أو بدون ترخيص. محفوظة لك هنا، وما تظهر للعملاء. إذا جددت ترخيص عقار، اكتب رقمه وتاريخه من «تعديل» ويظهر في الموقع تلقائيًا.</p>
+<input id="acQ" type="search" placeholder="بحث بالحي أو المدينة أو رقم الترخيص" aria-label="بحث في الأرشيف" style="margin:6px 0 10px">
+<div id="acF" class="fl"></div>
+<div id="acC" class="muted"></div>
+<div id="ac" class="ag"></div>
 </div>
 
 <div id="t-set" class="hide">
@@ -191,10 +224,12 @@ code{background:var(--beige);padding:2px 6px;border-radius:6px;direction:ltr;uni
 </div></div>
 <div class="df"><button type="submit" id="lfS" class="btn b-gold">حفظ</button><span id="lfM" class="muted" style="align-self:center"></span></div>
 </form></dialog>
+<dialog id="av" aria-labelledby="avT"><div class="dh"><h2 id="avT"></h2><button type="button" class="btn sm b-line" id="avX">إغلاق</button></div><div id="avB"></div><div class="df"><button type="button" class="btn b-gold" id="avE">تعديل أو إضافة ترخيص جديد</button></div></dialog>
 <datalist id="dTypes"><option>شقة</option><option>شقة استوديو</option><option>دور</option><option>فيلا</option><option>دوبلكس</option><option>ملحق</option><option>عمارة</option><option>أرض سكنية</option><option>أرض تجارية</option><option>أرض سكنية تجارية</option></datalist>
 <datalist id="dCities"><option>جدة</option><option>العاصمة المقدسة</option><option>الطائف</option><option>رابغ</option><option>الليث</option><option>القنفذة</option></datalist>
 <datalist id="dFronts"><option>شمالية</option><option>جنوبية</option><option>شرقية</option><option>غربية</option><option>شمالية شرقية</option><option>شمالية غربية</option><option>جنوبية شرقية</option><option>جنوبية غربية</option></datalist>
 
+<script src="gallery.js?v=1"></script>
 <script>
 (()=>{
 const API_DEFAULT='https://script.google.com/macros/s/AKfycbxpVjBls70n8jmahWV84L0NScvfxah3FU02WHANUMAZThna25xUz5TKYbBk_-EPgDhx/exec';
@@ -269,7 +304,7 @@ $('apiSave').onclick=async()=>{const v=$('apiIn').value.trim();if(!/^https:\/\/s
   localStorage.setItem('wasitak_api',v);show('login');prepLogin()};
 
 /* ---------- التبويبات ---------- */
-const tab=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['reqs','lst','set'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t));if(t==='lst'&&!LS)loadL();if(t==='set')loadSet()};
+const tab=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['reqs','lst','arc','set'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t));if((t==='lst'||t==='arc')&&!LS)loadL();if(t==='arc'&&LS)drawA();if(t==='set')loadSet()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go)});
 function openApp(){show('app');tab('reqs');loadR()}
@@ -314,8 +349,38 @@ const today=()=>new Date(Date.now()+108e5).toISOString().slice(0,10);
 const lst=o=>{if(!o.adLic)return 'none';if(!o.adExp)return 'ok';const t=today();if(t>o.adExp)return 'exp';return (new Date(o.adExp)-new Date(t))/864e5<=30?'soon':'ok'};
 const dAr=d=>{try{return new Date(d+'T00:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){return d}};
 const pub=o=>!o.hide&&['ok','soon'].includes(lst(o));
+/* ---------- أرشيف الإعلانات ---------- */
+let AF='';
+const pics=o=>o.imgUrl?[o.imgUrl,...((window.WG||{})[o.imgUrl]||[])]:[];
+const acat=o=>/^شقة/.test(o.type)?'شقق':/^أرض/.test(o.type)?'أراضٍ':/فيلا|دور|دوبلكس/.test(o.type)?'فلل':/عمارة/.test(o.type)?'عمائر':/مزرعة/.test(o.type)?'مزارع':o.type;
+const aprice=o=>o.price?`${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁`:'السعر غير مكتوب';
+const aname=o=>`${o.type} في ${/مزرعة/.test(o.type)?'':'حي '}${o.district}، ${o.city}`;
+const ast=o=>lst(o)==='exp'?'انتهى '+dAr(o.adExp):'بدون ترخيص';
+function drawA(){
+  const all=LS.filter(o=>['exp','none'].includes(lst(o))),cs=[...new Set(all.map(acat))],q=nd($('acQ').value).trim();
+  if(AF&&!cs.includes(AF))AF='';
+  $('acF').innerHTML=['',...cs].map(c=>`<button data-c="${esc(c)}" class="${AF===c?'on':''}">${esc(c||'الكل')} (${c?all.filter(o=>acat(o)===c).length:all.length})</button>`).join('');
+  $('acF').querySelectorAll('button').forEach(b=>b.onclick=()=>{AF=b.dataset.c;drawA()});
+  const sh=all.filter(o=>(!AF||acat(o)===AF)&&(!q||[aname(o),o.title,o.adLic].some(v=>v&&nd(v).includes(q)))).sort((a,b)=>!a.imgUrl-!b.imgUrl);
+  $('acC').textContent=sh.length+' إعلان';
+  $('ac').innerHTML=sh.map(o=>{const p=pics(o);return `<button type="button" class="ac" data-k="${esc(o.id)}"><span class="im">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:'<span class="nop">بدون صورة</span>'}<span class="sb">${esc(ast(o))}</span>${p.length>1?`<span class="cn">${p.length} صور</span>`:''}</span><span class="tx"><span class="pp">${aprice(o)}</span><b>${esc(aname(o))}</b><span class="sp3">${o.area?`<span>${fmt(o.area)} م²</span>`:''}${o.beds?`<span>${esc(o.beds)} غرف</span>`:''}${o.baths?`<span>${esc(o.baths)} دورات مياه</span>`:''}${o.front?`<span>${esc(o.front)}</span>`:''}</span></span></button>`}).join('')||'<p class="muted">ما فيه إعلان مطابق.</p>';
+  $('ac').querySelectorAll('.ac').forEach(b=>b.onclick=()=>openA(LS.find(o=>o.id===b.dataset.k)));
+}
+function openA(o){
+  const p=pics(o),row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+  $('avT').textContent=o.title||aname(o);
+  $('avB').innerHTML=(p.length?`<div class="gt" tabindex="0" role="group" aria-label="صور العقار">${p.map((u,i)=>`<img src="${esc(u)}" alt="صورة ${i+1}">`).join('')}</div>${p.length>1?`<div class="gn">${p.map((u,i)=>`<button type="button" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}`:'')+
+  `<div class="db"><div class="pp">${aprice(o)}</div><dl>${row('النوع',o.type)}${row('الحي',o.district)}${row('المدينة',o.city)}${row('المساحة',o.area&&fmt(o.area)+' م²')}${row('الغرف',o.beds)}${row('دورات المياه',o.baths)}${row('الواجهة',o.front)}${row('الحالة',o.st==='rd'?'جاهز':o.st==='uc'?'تحت الإنشاء':'')}${row('ترخيص الإعلان',o.adLic||'بدون ترخيص')}${row('انتهى في',o.adExp&&dAr(o.adExp))}</dl>${o.note?`<ul>${o.note.split('\n').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
+  const g=$('avB').querySelector('.gt'),b=[...$('avB').querySelectorAll('.gn button')];
+  b.forEach((x,i)=>x.onclick=()=>g.scrollTo({left:-i*g.clientWidth,behavior:'smooth'}));
+  if(g)g.onscroll=()=>{const k=Math.round(Math.abs(g.scrollLeft)/g.clientWidth);b.forEach((x,i)=>x.classList.toggle('on',i===k))};
+  $('avE').onclick=()=>{$('av').close();openForm(o)};
+  $('av').showModal();$('av').scrollTop=0;
+}
+$('avX').onclick=()=>$('av').close();$('acQ').oninput=()=>{if(LS)drawA()};
 let LF='';
 function drawL(ro){
+  if(!$('t-arc').classList.contains('hide'))drawA();
   const q=nd($('lsQ').value).trim(),qd=q.replace(/[\s,،-]/g,'');
   const hit=o=>!q||[o.brk,o.adLic,o.id].some(v=>v&&qd&&nd(v).replace(/[\s,،-]/g,'').includes(qd))||[ttl(o),o.district,o.city,o.type].some(v=>v&&nd(v).includes(q));
   const nR=LS.filter(o=>['exp','none'].includes(lst(o))).length,nS=LS.filter(o=>lst(o)==='soon').length;
@@ -324,7 +389,7 @@ function drawL(ro){
   $('lsF').querySelectorAll('button').forEach(b=>b.onclick=()=>{LF=b.dataset.f;drawL(ro)});
   const sh=LS.map((o,i)=>[o,i]).filter(([o])=>hit(o)&&(!LF||(LF==='rn'?['exp','none'].includes(lst(o)):lst(o)==='soon')));
   $('lsC').textContent=`${LS.length} عرض، الظاهر للعملاء ${LS.filter(pub).length}`+(q?` · نتائج البحث ${sh.length}`:'');
-  $('ls').innerHTML=(q&&!sh.length?'<p class="muted">ما لقيت عرض بهذا الرقم. رقم العقد يطلع في البحث بعد ما تكتبه في العرض من «تعديل».</p>':'')+sh.map(([o,i])=>`<div class="li${o.hide?' hid':''}${['exp','none'].includes(lst(o))?' exp':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.adLic||o.brk?`<span class="muted" dir="rtl" style="display:block;font-size:12px">${o.adLic?'ترخيص '+esc(o.adLic)+(o.adExp&&lst(o)!=='exp'?' · ينتهي '+esc(dAr(o.adExp)):''):''}${o.adLic&&o.brk?' · ':''}${o.brk?'عقد '+esc(o.brk):''}</span>`:''}${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${lst(o)==='exp'?`<span class="tag bad">يحتاج تجديد · انتهى ${esc(dAr(o.adExp))}</span>`:lst(o)==='none'?'<span class="tag bad">يحتاج ترخيص</span>':lst(o)==='soon'?`<span class="tag warn">ينتهي ${esc(dAr(o.adExp))}</span>`:''}${['exp','none'].includes(lst(o))&&o.note?`<span class="nt">${esc(o.note)}</span>`:''}<div class="pr">${o.from?'يبدأ من ':''}${fmt(o.price)} ⃁</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
+  $('ls').innerHTML=(q&&!sh.length?'<p class="muted">ما لقيت عرض بهذا الرقم. رقم العقد يطلع في البحث بعد ما تكتبه في العرض من «تعديل».</p>':'')+sh.map(([o,i])=>`<div class="li${o.hide?' hid':''}${['exp','none'].includes(lst(o))?' exp':''}"><img loading="lazy" src="${esc(o.imgUrl||'app-icon.png')}" alt=""><div class="in"><b>${esc(ttl(o))}</b><span class="muted">${esc(o.city)} · ${o.area?fmt(o.area)+' م²':''}</span>${o.adLic||o.brk?`<span class="muted" dir="rtl" style="display:block;font-size:12px">${o.adLic?'ترخيص '+esc(o.adLic)+(o.adExp&&lst(o)!=='exp'?' · ينتهي '+esc(dAr(o.adExp)):''):''}${o.adLic&&o.brk?' · ':''}${o.brk?'عقد '+esc(o.brk):''}</span>`:''}${o.hide?'<span class="tag">مخفي</span>':''}${o.st==='uc'?'<span class="tag">تحت الإنشاء</span>':''}${lst(o)==='exp'?`<span class="tag bad">يحتاج تجديد · انتهى ${esc(dAr(o.adExp))}</span>`:lst(o)==='none'?'<span class="tag bad">يحتاج ترخيص</span>':lst(o)==='soon'?`<span class="tag warn">ينتهي ${esc(dAr(o.adExp))}</span>`:''}${['exp','none'].includes(lst(o))&&o.note?`<span class="nt">${esc(o.note)}</span>`:''}<div class="pr">${aprice(o)}</div></div>${ro?'':`<div class="acts"><button class="btn sm b-navy" data-op="edit" data-k="${esc(o.id)}">تعديل</button><button class="btn sm b-line" data-op="${o.hide?'show':'hide'}" data-k="${esc(o.id)}">${o.hide?'إظهار':'إخفاء'}</button><button class="btn sm b-line" data-op="up" data-k="${esc(o.id)}" ${i?'':'disabled'} aria-label="لفوق">▲</button><button class="btn sm b-line" data-op="down" data-k="${esc(o.id)}" ${i<LS.length-1?'':'disabled'} aria-label="لتحت">▼</button><button class="btn sm b-red" data-op="delete" data-k="${esc(o.id)}">حذف</button></div>`}</div>`).join('');
   $('ls').querySelectorAll('button[data-op]').forEach(b=>b.onclick=async()=>{
     const k=b.dataset.k,op=b.dataset.op,o=LS.find(x=>x.id===k);
     if(op==='edit'){openForm(o);return}
