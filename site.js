@@ -6,10 +6,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>Number(n).toLocaleString('en-US');
 /* للعملاء: يظهر فقط العرض اللي له ترخيص إعلان ساري (بتوقيت الرياض). المنتهي يبقى في صفحة الإدارة فقط */
 const today=new Date(Date.now()+108e5).toISOString().slice(0,10);
+(window.WL||[]).forEach(o=>{if(o.city==='العاصمة المقدسة')o.city='مكة المكرمة'});
 const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&today>o.adExp));
 const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land','مزرعة':'Farm','أرض زراعية':'Agricultural land','أرض تجارية':'Commercial land','أرض':'Land','فيلا':'Villa','عمارة':'Building'};
 const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan','الشامية':'Al-Shamiyah','الطينة بالشامية':'Al-Tinah, Al-Shamiyah','المريرة بالشامية':'Al-Mureira, Al-Shamiyah'};
-const CIM={'جدة':'Jeddah','العاصمة المقدسة':'Makkah','عسفان':'Asfan'};
+const CIM={'جدة':'Jeddah','مكة المكرمة':'Makkah','عسفان':'Asfan'};
 const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غربية':'West','شمالية غربية':'North-west','جنوبية غربية':'South-west'};
 const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح':'Project with three layouts: front 4 rooms, back 3 rooms, and a 5-room annex with roof','مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل':'Majlis and two entrances, fronts two streets, 20-year structural warranty','مجلس ومدخلين، تكييف سبليت، غاز مركزي':'Majlis and two entrances, split AC, central gas','عليها رخصة بناء':'Building permit issued','مخطط ولي العهد، على شارع عرض 25 م':'Wali Al-Ahd plan, on a 25 m wide street'};
 const TY=o=>T(o.type,TYM[o.type]||o.type),CI=o=>T(o.city,CIM[o.city]||o.city),DI=o=>T(o.district,o.districtEn||DIM[o.district]||o.district);
@@ -19,7 +20,7 @@ const FI=['88137718','87987764','87969888','88096113','87988119','88072572'],CO=
 L.sort((x,y)=>ix(CO,cat(x))-ix(CO,cat(y))||ix(FI,x.id)-ix(FI,y.id));
 const catName=t=>({'شقة':T('شقق سكنية','Apartments'),'أرض':T('أراضٍ سكنية','Residential land'),'تجاري':T('أراضٍ تجارية','Commercial land'),'زراعي':T('أراضٍ زراعية','Agricultural land')})[t]||T(t,TYM[t]||t);
 /* الاسم المختصر على البطاقة: النوع والحي والمدينة فقط؛ اسم المشروع ورقم المخطط والنوع الكامل في التفاصيل */
-const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=o=>T(o.city==='العاصمة المقدسة'?'مكة المكرمة':o.city,CI(o));
+const PL=/[،,]?\s*(مخطط|Plan)\s*\d+$/,sd=o=>DI(o).replace(PL,''),sc=CI;
 const TS={'أرض سكنية تجارية':['أرض تجارية','Commercial land'],'مزرعة':['أرض زراعية','Agricultural land']},sty=o=>TS[o.type]?T(...TS[o.type]):TY(o);
 const place=o=>T((/مزرعة|زراعية/.test(o.type)?'':'حي ')+sd(o)+'، '+sc(o),sd(o)+', '+sc(o));
 const name=o=>sty(o)+T(' في ',' in ')+place(o);
@@ -83,17 +84,15 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
    gt.addEventListener('scroll',()=>{const k=Math.round(Math.abs(gt.scrollLeft)/gt.clientWidth);b.forEach((x,i)=>x.setAttribute('aria-pressed',i===k))},{passive:true})}}}
 /* الصفحة الرئيسية: بحث ينقل إلى صفحة العروض، وبنر متحرك بعروض مختارة من كل نوع */
 const LP=T('listings.html','listings-en.html');
-(()=>{const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo');if(!go)return;
- /* خانة النوع بين المدينة والسعر، بنفس أسماء التصنيفات */
+(()=>{const c=document.getElementById('xc'),go=document.getElementById('xgo');if(!go)return;
+ /* خانة النوع بعد المدينة، بنفس أسماء التصنيفات */
  const tl=document.createElement('label'),t=document.createElement('select');t.id='xt';t.innerHTML=`<option value="">${T('الكل','All')}</option>`+['شقة',...CO.filter(k=>k!=='شقة')].filter(k=>L.some(o=>cat(o)===k)).map(k=>`<option value="${esc(k)}">${esc(catName(k))}</option>`).join('');tl.append(T('النوع','Type'),t);c.closest('label').after(tl);
  c.innerHTML+=[...new Set(L.map(o=>o.city))].map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
- /* النوع حسب المدينة، والسعر حسب المدينة والنوع: لا يظهر إلا ما له عروض */
- const inP=(o,v)=>{const [a,b]=v.split('-').map(Number);return o.price>=a&&o.price<b},lim=(s,ok)=>{for(const x of s.options)x.hidden=x.disabled=!!x.value&&!ok(x.value);if(s.selectedOptions[0]&&s.selectedOptions[0].hidden){s.value='';s.dispatchEvent(new Event('change'))}};
- const fit=()=>{const A=L.filter(o=>!c.value||o.city===c.value);lim(t,v=>A.some(o=>cat(o)===v));const B=A.filter(o=>!t.value||cat(o)===t.value);lim(p,v=>B.some(o=>inP(o,v)))};
- const show=()=>{fit();const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&(!t.value||cat(o)===t.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
-  if(c.value)q.set('city',c.value);if(t.value)q.set('type',t.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
-  go.textContent=n?T('بحث','Search'):T('لا توجد نتائج مطابقة','No matching results')};
- [c,t,p].forEach(e=>e.addEventListener('change',show));window.addEventListener('pageshow',show);show()})();
+ /* النوع حسب المدينة: لا يظهر إلا ما له عروض */
+ const show=()=>{for(const x of t.options)x.hidden=x.disabled=!!x.value&&!L.some(o=>(!c.value||o.city===c.value)&&cat(o)===x.value);
+  if(t.selectedOptions[0]&&t.selectedOptions[0].hidden){t.value='';t.dispatchEvent(new Event('change'));return}
+  const q=new URLSearchParams();if(c.value)q.set('city',c.value);if(t.value)q.set('type',t.value);go.href=LP+(String(q)?'?'+q:'');go.textContent=T('بحث','Search')};
+ [c,t].forEach(e=>e.addEventListener('change',show));window.addEventListener('pageshow',show);show()})();
 (()=>{const k=document.getElementById('ock');if(!k)return;
  const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
  for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
