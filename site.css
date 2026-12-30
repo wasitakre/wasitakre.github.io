@@ -384,3 +384,5 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 /* نافذة واتساب بلا عنوان: زر الإغلاق في صف صغير فوق القائمة */
 .wd .wp{margin-top:38px}.wd .wx{width:38px;height:38px;min-height:0}
 .wd:focus,.wd:focus-visible{outline:none}
+/* زر واتساب يختفي أثناء النزول ويرجع عند التوقف أو الصعود */
+.fab.dn{opacity:0;visibility:hidden;pointer-events:none}

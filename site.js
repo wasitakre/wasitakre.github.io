@@ -74,10 +74,12 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
  if(!o)pg.innerHTML=`<p class="xn">${T('هذا العرض غير متاح حاليًا.','This property is not available right now.')}</p>`;
  else{const n=name(o),lic=o.elan?`<a href="${esc(o.elan)}" target="_blank" rel="noopener">${esc(o.adLic)}</a>`:esc(o.adLic),nt=o.note?T(o.note,o.noteEn||NTM[o.note]||o.note).split('\n'):[];
   document.title=n+T(' | وسيطك العقاري',' | Wasitak Real Estate');
+  /* ما ظهر في العنوان والأيقونات لا يتكرر في الجدول */
+  const TOP=new Set(EN?['Property type','City','District','Rooms','Bedrooms','Area']:['نوع العقار','المدينة','الحي','الغرف','المساحة']);
   const row=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
   pg.innerHTML=`${shots(o,n)}
  <div class="pi"><h1>${esc(n)}</h1>${price(o,true)}<div class="ic">${icons(o)}</div>
- <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
+ <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).filter(([k])=>!TOP.has(k)||(k===T('نوع العقار','Property type')&&o.type==='أرض سكنية تجارية')).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
  ${nt.length?`<h2>${T('معلومات إضافية','More information')}</h2><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
   const gt=pg.querySelector('.gt');if(gt){const b=[...pg.querySelectorAll('.gn button')];
    b.forEach((x,i)=>x.addEventListener('click',()=>gt.scrollTo({left:(EN?1:-1)*i*gt.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
@@ -190,3 +192,4 @@ return {L,card,none,cat,catName,CI,DI,esc};
   b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}})});
  document.addEventListener('pointerdown',e=>{if(P&&!P.p.contains(e.target)&&!P.w.contains(e.target))close()});
  let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;close()}})})();
+{let y=scrollY,t;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;y=scrollY;const F=document.querySelectorAll('.fab');F.forEach(f=>f.classList.toggle('dn',d>0));clearTimeout(t);t=setTimeout(()=>F.forEach(f=>f.classList.remove('dn')),700)},{passive:true})}
