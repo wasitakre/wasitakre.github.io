@@ -27,9 +27,25 @@ const pond=base=>{const c=document.createElement('canvas');c.width=1320;c.height
  /* الجوال يعرض الجهة اليمنى من الصورة فقط، فيسبح السرب في الجزء الظاهر من البحر */
  const P={wide:{a:0,b:480,y:464,s:11,n:6,L:24,v:17},near:{a:641,b:786,y:488,s:6,n:4,L:20,v:10}};let mode,S=[],last=0;
  const fill=z=>{S=Array.from({length:z.n},(_,i)=>({x:z.a+(z.b-z.a)*.55-i*z.L*1.35+R(-5,5),y:z.y+(i%3)*z.s+R(-2,2),v:z.v*R(.92,1.08),p:R(0,6)}))};
+/* الموج يضرب الصخور والجدار: قمة تتقدم، ثم رذاذ، ثم زبد ينسحب إلى البحر */
+ const dot=document.createElement('canvas');dot.width=dot.height=32;{const k=dot.getContext('2d'),q=k.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'rgba(216,226,231,.95)');q.addColorStop(.35,'rgba(212,223,229,.5)');q.addColorStop(1,'rgba(208,220,226,0)');k.fillStyle=q;k.fillRect(0,0,32,32)}
+ const put=(x,y,w,h,a)=>{if(a<=.01)return;g.globalAlpha=Math.min(1,a);g.drawImage(dot,x-w/2,y-h/2,w,h)};
+ const mk=(pts,o)=>{const e=[];for(let i=1;i<pts.length;i++){const [x,y]=pts[i-1],[X,Y]=pts[i],n=Math.max(2,Math.round(Math.hypot(X-x,Y-y)/2.6));for(let k=0;k<n;k++)e.push({x:x+(X-x)*k/n,y:y+(Y-y)*k/n,r:Math.random(),q:Math.random(),j:R(-3.2,3.2)})}e.forEach((p,i)=>{p.y+=1.6*Math.sin(i*.31+1)+1.2*Math.sin(i*.83);p.e=Math.pow(Math.sin(Math.PI*(i+.5)/e.length),.8)});return {e,...o,t0:-9,next:o.first,hit:0,pw:1}};
+ const SH=[mk([[404,475],[440,470],[470,465],[500,461],[518,459],[540,463]],{first:1.2,h:40,sx:-1,sy:-.12,gap:[3.6,5.4],hot:.8,n:190}),
+  mk([[690,480],[720,484],[745,489],[772,494],[800,499],[826,503]],{first:2.6,h:27,sx:-.75,sy:.35,gap:[3.8,5.6],hot:.66,n:130})];
+ let Q=[];
+ const surf=(t,dt)=>{for(const w of SH){if(t>=w.next){w.t0=t;w.pw=R(.68,1.15);w.ph=R(0,60);w.hit=0;w.hot2=w.hot+R(-.16,.14);w.next=t+R(...w.gap)}
+   const u=t-w.t0,A=1.15,N=w.e.length,den=i=>{const n=.5+.32*Math.sin(i*.19+w.ph)+.3*Math.sin(i*.43-w.ph*1.7);return Math.max(0,Math.min(1,n*1.35-.22))*w.e[i].e};if(u<0||u>4.4)continue;
+   if(u<A){const k=u/A,D=46*(1-k)*(1-k*.25);w.e.forEach((p,i)=>{const b=den(i);put(p.x+w.sx*D+p.j,p.y+w.sy*D+p.j*.6,8+p.r*9,2.2+p.q*2,k*k*b*(.08+.26*p.r)*w.pw)})}
+   else{const v=u-A,up=Math.sin(Math.min(1,v/.55)*Math.PI/2)*Math.max(0,1-Math.max(0,v-.55)/1.5),f=Math.max(0,1-v/3.1);
+    w.e.forEach((p,i)=>{const back=Math.max(0,v-.8)*7*p.q;put(p.x+w.sx*back+p.j,p.y-up*(1+7*p.r*p.q)*w.pw+w.sy*back+p.j*.7,6+p.r*9+v*2.6,2.6+p.q*3+up*2.6,f*f*den(i)*(.1+.4*p.r)*w.pw)});
+    /* الرذاذ يخرج خلال نصف ثانية متتابعًا على امتداد الجدار */
+    const want=Math.round(w.n*w.pw*Math.min(1,v/.5));while(w.hit<want){w.hit++;const c=w.hot2+(Math.random()+Math.random()-1)*.34,p=w.e[Math.max(0,Math.min(N-1,Math.floor(c*N)))],near=Math.exp(-Math.pow((c-w.hot2)/.17,2)),V=Math.sqrt(2*150*w.h*w.pw*R(.12,1)*(.25+.75*near)),fine=Math.random()<.3;
+     Q.push({x:p.x+R(-3,3),y:p.y+R(-2,1),vx:R(-15,11)+(-w.sx)*4,vy:-V,l:0,T:R(.7,1.35),r:fine?R(.7,1.35):R(3.2,8),a:fine?.6:R(.1,.27),m:fine?0:10,y0:p.y+2})}}}
+  Q=Q.filter(o=>{o.l+=dt;if(o.l>=o.T)return false;o.vy+=150*dt;o.vx*=1-dt*.5;o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.vy>0&&o.y>o.y0)return false;const k=o.l/o.T,z=o.r*2+o.m*k;put(o.x,o.y,z,z*(o.m?.9:1.25),o.a*(1-k*k));return true});g.globalAlpha=1};
  return t=>{const dt=Math.min(.06,t-last);last=t;g.clearRect(0,0,1320,594);const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];if(m!==mode){mode=m;fill(z)}
   g.fillStyle='#0c1b26';for(const f of S){f.x+=f.v*dt;if(f.x>z.b+z.L)f.x=z.a-z.L*R(1,2.5);const a=Math.max(0,Math.min(1,(f.x-z.a)/30,(z.b-f.x)/40))*.42;if(!a)continue;
-   g.save();g.translate(f.x,f.y+Math.sin(t*1.1+f.p)*(m==='near'?1.2:2.2));g.rotate(Math.sin(t*.9+f.p)*.07);g.globalAlpha=a;g.fill(body(z.L,Math.sin(t*8+f.p)*2));g.restore()}}};
+   g.save();g.translate(f.x,f.y+Math.sin(t*1.1+f.p)*(m==='near'?1.2:2.2));g.rotate(Math.sin(t*.9+f.p)*.07);g.globalAlpha=a;g.fill(body(z.L,Math.sin(t*8+f.p)*2));g.restore()}surf(t,dt)}};
 const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=3')]);
  const c=document.createElement('canvas');c.width=1320;c.height=594;
  const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!g)return;
