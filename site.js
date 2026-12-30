@@ -8,7 +8,7 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 const today=new Date(Date.now()+108e5).toISOString().slice(0,10);
 const L=(window.WL||[]).filter(o=>!o.hide&&o.adLic&&!(o.adExp&&today>o.adExp));
 const TYM={'شقة':'Apartment','شقة استوديو':'Studio apartment','أرض سكنية تجارية':'Residential-commercial land','أرض سكنية':'Residential land','مزرعة':'Farm','أرض زراعية':'Agricultural land','أرض تجارية':'Commercial land','أرض':'Land','فيلا':'Villa','عمارة':'Building'};
-const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan','الشامية':'Al-Shamiyah','المريرة بالشامية':'Al-Mureira, Al-Shamiyah'};
+const DIM={'الصفا':'Al-Safa','السلامة':'Al-Salamah','البوادي':'Al-Bawadi','الشرائع مخطط 5':'Al-Shara\u2019i, Plan 5','الفلق الجديد':'Al-Falaq Al-Jadeed','الريان':'Al-Rayyan','الشامية':'Al-Shamiyah','الطينة بالشامية':'Al-Tinah, Al-Shamiyah','المريرة بالشامية':'Al-Mureira, Al-Shamiyah'};
 const CIM={'جدة':'Jeddah','العاصمة المقدسة':'Makkah','عسفان':'Asfan'};
 const FRM={'شمالية':'North','جنوبية':'South','شرقية':'East','غربية':'West','شمالية غربية':'North-west','جنوبية غربية':'South-west'};
 const NTM={'مشروع بثلاثة نماذج: أمامية 4 غرف، خلفية 3 غرف، وملحق 5 غرف مع سطح':'Project with three layouts: front 4 rooms, back 3 rooms, and a 5-room annex with roof','مجلس ومدخلين، واجهة على شارعين، ضمان 20 سنة على الهيكل':'Majlis and two entrances, fronts two streets, 20-year structural warranty','مجلس ومدخلين، تكييف سبليت، غاز مركزي':'Majlis and two entrances, split AC, central gas','عليها رخصة بناء':'Building permit issued','مخطط ولي العهد، على شارع عرض 25 م':'Wali Al-Ahd plan, on a 25 m wide street'};
