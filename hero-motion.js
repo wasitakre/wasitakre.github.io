@@ -100,6 +100,18 @@ const walk=base=>{const c=document.createElement('canvas');c.width=1320;c.height
   for(const f of [0,...BAR]){g.lineWidth=f?1.05:1.7;g.beginPath();TB.forEach(([x,a,b],i)=>i?g.lineTo(x,a+(b-a)*f):g.moveTo(x,a+(b-a)*f));g.globalAlpha=f?.72:.95;g.stroke()}
   g.globalAlpha=.9;g.strokeStyle='#5c6973';for(const x of PO){const [a,b]=at(x),k=(b-a)/29;g.lineWidth=.8+1.3*k;g.beginPath();g.moveTo(x,b);g.quadraticCurveTo(x-3*k,(a+b)/2,x+7*k,a);g.stroke()}
   g.globalAlpha=1}};
+/* الإنارة: أعمدة الصورة نفسها تضيء واحدًا تلو الآخر، وكشافات صغيرة أسفل السور، ثم تثبت بلا رسم متكرر */
+const lamp=base=>{const c=document.createElement('canvas');c.width=1320;c.height=594;c.className='lmp';c.setAttribute('aria-hidden','true');base.after(c);const g=c.getContext('2d');
+ const G=(x,y,rx,ry,a,col='255,190,104')=>{g.save();g.translate(x,y);g.scale(1,ry/rx);const q=g.createRadialGradient(0,0,0,0,0,rx);q.addColorStop(0,`rgba(${col},${a})`);q.addColorStop(.3,`rgba(${col},${a*.45})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore()};
+ /* س، ص للرأس، الحجم، ص الأرض (0 = إنارة شارع بعيدة) */
+ const L=[[531,425,.55,445],[897.5,399,.75,450],[957,391,.9,453],[1019,384.5,1,457],[1172.5,369,1.25,463],[1246,373.5,1.3,467],[1077,388.5,.4,0],[1091,388.5,.4,0],[1103,374.5,.5,0],[1122,374.5,.5,0],[1146,363.5,.6,0],[1169,363.5,.6,0]];
+ const base2=[[823,447.6],[843,448.6],[863,450],[883,451],[903,452],[923.6,453],[949,454.4],[977,456.2],[1009.6,458],[1049,460],[1097.4,462.4],[1137,464.2],[1180,466],[1228,468.3],[1286,470]];
+ const deck=[];for(let x=532;x<800;x+=27)deck.push([x,446.5]);
+ const J=[...L.map((l,i)=>({t:.5+i*.16,f:a=>{const [x,y,z,b]=l;G(x,y,95*z,80*z,.15*a);G(x,y,30*z,30*z,.62*a);G(x,y,6.5*z,6*z,1*a,'255,236,200');G(x,y,3.4*z,3*z,1*a,'255,250,236');
+   if(b){const q=g.createLinearGradient(0,y,0,b);q.addColorStop(0,`rgba(255,196,116,${.13*a})`);q.addColorStop(1,`rgba(255,196,116,${.03*a})`);g.fillStyle=q;g.beginPath();g.moveTo(x-1.5,y);g.lineTo(x+1.5,y);g.lineTo(x+30*z,b);g.lineTo(x-30*z,b);g.closePath();g.fill();G(x,b-3*z,46*z,6.5*z,.4*a)}}})),
+  ...base2.map(([x,y],i)=>({t:1.6+i*.09,f:a=>{const k=.55+(x-820)/700;G(x,y-1,15*k,8*k,.5*a);G(x,y+5*k,17*k,9*k,.3*a);G(x,y-1,2.6*k,2.2*k,1*a,'255,240,208')}})),
+  ...deck.map(([x,y],i)=>({t:1.5+i*.08,f:a=>{G(x,y,10,5.5,.46*a);G(x,y+4.5,12,7,.24*a);G(x,y,1.8,1.6,1*a,'255,240,208');if(x>545&&x<745)G(x,494,3.2,13,.2*a)}}))];
+ let done=false;return t=>{if(done)return;g.clearRect(0,0,1320,594);let all=true;for(const j of J){const a=Math.max(0,Math.min(1,(t-j.t)/.7));if(a<1)all=false;if(a)j.f(a)}done=all}};
 const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=3')]);
  const c=document.createElement('canvas');c.width=1320;c.height=594;
  const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!g)return;
@@ -110,9 +122,9 @@ const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),lo
  [[A,'I'],[B,'M']].forEach(([x,n],i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const q of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);for(const q of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,x);g.uniform1i(g.getUniformLocation(P,n),i)});
  const T=g.getUniformLocation(P,'t');let time=0,last=0,on=false,dead=false;
  const draw=()=>{g.uniform1f(T,time);g.drawArrays(g.TRIANGLES,0,3)};
- const tick=n=>{if(!on||dead)return;requestAnimationFrame(tick);const d=n-last;if(d<30)return;last=n;time+=Math.min(d,60)/1000;draw();ppl(time);fish(time)};
+ const tick=n=>{if(!on||dead)return;requestAnimationFrame(tick);const d=n-last;if(d<30)return;last=n;time+=Math.min(d,60)/1000;draw();ppl(time);lit(time);fish(time)};
  c.setAttribute('role','img');c.setAttribute('aria-label',im.alt);
- c.addEventListener('webglcontextlost',()=>{dead=true;c.remove();document.querySelectorAll('.fsh,.wlk').forEach(x=>x.remove());im.hidden=false;im.style.display=''});
- draw();im.after(c);im.style.display='none';const fish=pond(c),ppl=walk(c);
+ c.addEventListener('webglcontextlost',()=>{dead=true;c.remove();document.querySelectorAll('.fsh,.wlk,.lmp').forEach(x=>x.remove());im.hidden=false;im.style.display=''});
+ draw();im.after(c);im.style.display='none';const fish=pond(c),ppl=walk(c),lit=lamp(document.querySelector('.wlk'));
  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(c)};
 const run=()=>go().catch(()=>{});document.readyState==='complete'?run():addEventListener('load',run)})();
