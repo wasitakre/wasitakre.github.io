@@ -125,7 +125,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 </footer>
 
 <script src="listings-data.js?v=17"></script>
-<script src="site.js?v=37"></script>
+<script src="site.js?v=38"></script>
 <script>
 {
 const {L,card,none,cat,catName:_TY,CI:_CI,DI:_DI,esc}=WX;
@@ -135,7 +135,11 @@ const uniq=a=>[...new Set(a)];const opt=(v,l)=>`<option value="${esc(v)}">${esc(
 $('fc').innerHTML=opt('','كل المدن')+uniq(L.map(o=>o.city)).map(c=>opt(c,_CI({city:c}))).join('');
 $('ft').innerHTML=opt('','كل الأنواع')+uniq(L.map(cat)).map(c=>opt(c,_TY(c))).join('');
 function dists(){const c=$('fc').value,cur=$('fd').value;const ds=uniq(L.filter(o=>!c||o.city===c).map(o=>o.district)).sort((x,y)=>_DI({district:x}).localeCompare(_DI({district:y})));$('fd').innerHTML=opt('','كل الأحياء')+ds.map(d=>opt(d,_DI({district:d}))).join('');if(ds.includes(cur))$('fd').value=cur}
+/* لا يظهر في النوع والسعر إلا ما له عروض حسب المدينة والحي */
+const inP=(o,v)=>{const [a,b]=v.split('-').map(Number);return o.price>=a&&o.price<b},lim=(s,ok)=>{for(const x of s.options)x.hidden=x.disabled=!!x.value&&!ok(x.value);if(s.selectedOptions[0]&&s.selectedOptions[0].hidden)s.value=''};
+function fit(){const A=L.filter(o=>(!$('fc').value||o.city===$('fc').value)&&(!$('fd').value||o.district===$('fd').value));lim($('ft'),v=>A.some(o=>cat(o)===v));const B=A.filter(o=>!$('ft').value||cat(o)===$('ft').value);lim($('fp'),v=>B.some(o=>inP(o,v)))}
 function show(){
+  fit();
   const c=$('fc').value,d=$('fd').value,ty=$('ft').value,[mn,mx]=($('fp').value||'0-1e15').split('-').map(Number),so=$('fs').value;
   let list=L.filter(o=>(!c||o.city===c)&&(!d||o.district===d)&&(!ty||cat(o)===ty)&&o.price>=mn&&o.price<mx);
   if(so)list=list.slice().sort((x,y)=>so==='a'?x.price-y.price:y.price-x.price);

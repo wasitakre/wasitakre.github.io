@@ -87,7 +87,10 @@ const LP=T('listings.html','listings-en.html');
  /* خانة النوع بين المدينة والسعر، بنفس أسماء التصنيفات */
  const tl=document.createElement('label'),t=document.createElement('select');t.id='xt';t.innerHTML=`<option value="">${T('الكل','All')}</option>`+['شقة',...CO.filter(k=>k!=='شقة')].filter(k=>L.some(o=>cat(o)===k)).map(k=>`<option value="${esc(k)}">${esc(catName(k))}</option>`).join('');tl.append(T('النوع','Type'),t);c.closest('label').after(tl);
  c.innerHTML+=[...new Set(L.map(o=>o.city))].map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
- const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&(!t.value||cat(o)===t.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
+ /* النوع حسب المدينة، والسعر حسب المدينة والنوع: لا يظهر إلا ما له عروض */
+ const inP=(o,v)=>{const [a,b]=v.split('-').map(Number);return o.price>=a&&o.price<b},lim=(s,ok)=>{for(const x of s.options)x.hidden=x.disabled=!!x.value&&!ok(x.value);if(s.selectedOptions[0]&&s.selectedOptions[0].hidden){s.value='';s.dispatchEvent(new Event('change'))}};
+ const fit=()=>{const A=L.filter(o=>!c.value||o.city===c.value);lim(t,v=>A.some(o=>cat(o)===v));const B=A.filter(o=>!t.value||cat(o)===t.value);lim(p,v=>B.some(o=>inP(o,v)))};
+ const show=()=>{fit();const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&(!t.value||cat(o)===t.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
   if(c.value)q.set('city',c.value);if(t.value)q.set('type',t.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
   go.textContent=n?T('بحث','Search'):T('لا توجد نتائج مطابقة','No matching results')};
  [c,t,p].forEach(e=>e.addEventListener('change',show));window.addEventListener('pageshow',show);show()})();
@@ -172,6 +175,8 @@ return {L,card,none,cat,catName,CI,DI,esc};
     n.addEventListener('input',()=>{const v=norm(n.value);let c=0;rows.forEach(r=>{r.hidden=!r._k.includes(v);c+=!r.hidden});o.querySelectorAll('b').forEach(h=>h.hidden=!!v);z.hidden=!!c;o.scrollTop=0});
     n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const r=rows.find(r=>!r.hidden);if(r)r.click()}})}
    p.append(o);document.body.append(p);
+   /* فلاتر البحث: ترتفع الصفحة قليلًا لتفتح القائمة تحت الخانة ولا تغطي ما فوقها */
+   if(flt){const r=b.getBoundingClientRect(),m=Math.min(380,p.offsetHeight)+26-(innerHeight-r.bottom);if(m>0)scrollBy({top:Math.min(m,Math.max(0,r.top-150)),behavior:'instant'})}
    const R=b.getBoundingClientRect(),vw=document.documentElement.clientWidth,W=Math.min(vw-24,Math.max(R.width,s.id==='cc'?310:230)),dn=innerHeight-R.bottom-20,up=R.top-130,flip=dn<240&&up>dn,H=Math.min(FIND?420:380,Math.max(200,flip?up:dn));
    let L=getComputedStyle(b).direction==='rtl'?R.right-W:R.left;L=Math.min(Math.max(12,L),vw-W-12);
    p.style.cssText=`width:${W}px;left:${L+scrollX}px;max-height:${H}px`;p.style.top=(flip?R.top-6-p.offsetHeight:R.bottom+6)+scrollY+'px';
