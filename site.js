@@ -79,7 +79,7 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
   const row=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
   pg.innerHTML=`${shots(o,n)}
  <div class="pi"><h1>${esc(n)}</h1>${price(o,true)}<div class="ic">${icons(o)}</div>
- <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).filter(([k])=>!TOP.has(k)||(k===T('نوع العقار','Property type')&&o.type==='أرض سكنية تجارية')).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
+ <h2>${T('تفاصيل العقار','Property details')}</h2><dl>${rows(o).filter(([k])=>!TOP.has(k)).map(([k,v])=>row(k,`<bdi>${esc(v)}</bdi>`)).join('')}${row(T('ترخيص الإعلان','Ad license'),lic)}</dl>
  ${nt.length?`<h2>${T('معلومات إضافية','More information')}</h2><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
   const gt=pg.querySelector('.gt');if(gt){const b=[...pg.querySelectorAll('.gn button')];
    b.forEach((x,i)=>x.addEventListener('click',()=>gt.scrollTo({left:(EN?1:-1)*i*gt.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
