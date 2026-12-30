@@ -167,8 +167,8 @@ return {L,card,none,cat,catName,CI,DI,esc};
   s.addEventListener('focus',()=>b.focus());s.addEventListener('change',say);b.addEventListener('focus',say);
   if(s.id!=='cc')lb.addEventListener('click',e=>{if(!w.contains(e.target)&&s.style.display!=='none'){e.preventDefault();b.focus()}});
   const open=()=>{close();const p=document.createElement('div'),o=document.createElement('div'),rows=[],FIND=['cc','hys'].includes(s.id)&&s.options.length>12;p.className='qlist '+(s.id==='cc'?'cc':'');o.className='so';o.setAttribute('role','listbox');o.setAttribute('aria-label',nm());
-   /* الفلاتر: اسم الخانة ظاهر فوقها فلا يتكرر داخل القائمة */
-   if(!flt){p.innerHTML='<div class="sh"></div>';p.firstChild.textContent=nm()}
+   /* اسم الخانة ظاهر فوقها فلا يتكرر داخل القائمة، إلا مفتاح الدولة لأنه بلا اسم */
+   if(s.id==='cc'){p.innerHTML='<div class="sh"></div>';p.firstChild.textContent=nm()}
    const pick=x=>{s.value=x.value;s.selectedIndex=x.index;close(true);s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))};
    let g=null;for(const x of s.options){if(x.disabled||x.hidden||(s.id!=='fs'&&!x.value&&x.selected&&s.options.length>1))continue;/* «الكل» يظهر فقط للرجوع إليه بعد اختيار غيره */const G=x.parentNode.label;if(G&&G!==g){const h=document.createElement('b');h.textContent=G;o.append(h)}g=G;
     const r=document.createElement('div');r.setAttribute('role','option');r.tabIndex=-1;r.setAttribute('aria-selected',x.selected);const t=document.createElement('span');t.textContent=x.textContent;if(s.dir)t.dir=s.dir;r.append(t);r._k=norm(x.textContent+' '+(x.title||''));r.addEventListener('click',()=>pick(x));o.append(r);rows.push(r)}
