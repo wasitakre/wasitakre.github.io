@@ -386,3 +386,5 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 .wd:focus,.wd:focus-visible{outline:none}
 /* زر واتساب يختفي أثناء النزول ويرجع عند التوقف أو الصعود */
 .fab.dn{opacity:0;visibility:hidden;pointer-events:none}
+/* نافذة واتساب: الأنواع ظاهرة مباشرة بلا خانة تُفتح */
+.wp summary{display:none!important}.wp .wo{border-top:0}
