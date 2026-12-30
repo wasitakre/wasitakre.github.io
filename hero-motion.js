@@ -5,9 +5,9 @@ const FS=`precision highp float;varying vec2 u;uniform sampler2D I,M;uniform flo
 const vec2 Z=vec2(1320.,594.);
 vec3 px(vec2 p){return texture2D(I,p/Z).rgb;}
 void main(){vec2 p=u*Z,o=vec2(0.);vec3 m=texture2D(M,u).rgb;vec3 c;
- if(m.g>.004){float g=.62+.38*sin(t*.55-p.x*.006);
-  o.x+=m.g*g*(3.6*sin(t*1.25-p.x*.012)+1.7*sin(t*2.9+p.x*.11+p.y*.07));
-  o.y+=m.g*g*(1.3*sin(t*2.3+p.x*.13)+.8*sin(t*3.7-p.y*.12+p.x*.05));}
+ if(m.g>.004){float g=.72+.28*sin(t*.6-p.x*.006);
+  o.x+=m.g*g*(7.2*sin(t*1.45-p.x*.012)+2.2*sin(t*3.1+p.x*.08+p.y*.03));
+  o.y+=m.g*g*(2.*sin(t*2.4+p.x*.10)+.7*sin(t*3.7-p.y*.05+p.x*.05));}
  if(m.r>.004){float s=clamp((p.y-439.)/60.,0.,1.),k=mix(1.05,.30,s);
   o.y+=m.r*mix(.5,2.,s)*sin(p.y*k-t*2.1+1.6*sin(p.x*.028+t*.45));
   o.x+=m.r*mix(.7,2.4,s)*sin(p.y*k*.7+p.x*.045+t*1.5);
@@ -30,7 +30,7 @@ const pond=base=>{const c=document.createElement('canvas');c.width=1320;c.height
  return t=>{const dt=Math.min(.06,t-last);last=t;g.clearRect(0,0,1320,594);const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];if(m!==mode){mode=m;fill(z)}
   g.fillStyle='#0c1b26';for(const f of S){f.x+=f.v*dt;if(f.x>z.b+z.L)f.x=z.a-z.L*R(1,2.5);const a=Math.max(0,Math.min(1,(f.x-z.a)/30,(z.b-f.x)/40))*.42;if(!a)continue;
    g.save();g.translate(f.x,f.y+Math.sin(t*1.1+f.p)*(m==='near'?1.2:2.2));g.rotate(Math.sin(t*.9+f.p)*.07);g.globalAlpha=a;g.fill(body(z.L,Math.sin(t*8+f.p)*2));g.restore()}}};
-const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=1')]);
+const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=3')]);
  const c=document.createElement('canvas');c.width=1320;c.height=594;
  const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!g)return;
  const P=g.createProgram();for(const [k,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)}
