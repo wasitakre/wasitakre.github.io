@@ -84,11 +84,13 @@ if(pg){const id=new URLSearchParams(location.search).get('id'),o=L.find(x=>x.id=
 /* الصفحة الرئيسية: بحث ينقل إلى صفحة العروض، وبنر متحرك بعروض مختارة من كل نوع */
 const LP=T('listings.html','listings-en.html');
 (()=>{const c=document.getElementById('xc'),p=document.getElementById('xp'),go=document.getElementById('xgo');if(!go)return;
+ /* خانة النوع بين المدينة والسعر، بنفس أسماء التصنيفات */
+ const tl=document.createElement('label'),t=document.createElement('select');t.id='xt';t.innerHTML=`<option value="">${T('الكل','All')}</option>`+['شقة',...CO.filter(k=>k!=='شقة')].filter(k=>L.some(o=>cat(o)===k)).map(k=>`<option value="${esc(k)}">${esc(catName(k))}</option>`).join('');tl.append(T('النوع','Type'),t);c.closest('label').after(tl);
  c.innerHTML+=[...new Set(L.map(o=>o.city))].map(v=>`<option value="${esc(v)}">${esc(CI({city:v}))}</option>`).join('');
- const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
-  if(c.value)q.set('city',c.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
+ const show=()=>{const [a,b]=(p.value||'0-1e15').split('-').map(Number),n=L.filter(o=>(!c.value||o.city===c.value)&&(!t.value||cat(o)===t.value)&&o.price>=a&&o.price<b).length,q=new URLSearchParams();
+  if(c.value)q.set('city',c.value);if(t.value)q.set('type',t.value);if(p.value)q.set('price',p.value);go.href=LP+(q.size||String(q)?'?'+q:'');
   go.textContent=n?T('بحث','Search'):T('لا توجد نتائج مطابقة','No matching results')};
- c.addEventListener('change',show);p.addEventListener('change',show);window.addEventListener('pageshow',show);show()})();
+ [c,t,p].forEach(e=>e.addEventListener('change',show));window.addEventListener('pageshow',show);show()})();
 (()=>{const k=document.getElementById('ock');if(!k)return;
  const g=CO.map(t=>L.filter(o=>cat(o)===t)).concat([L.filter(o=>!CO.includes(cat(o)))]),l=[];
  for(let i=0;l.length<6&&g.some(x=>x[i]);i++)g.forEach(x=>{if(x[i]&&l.length<6)l.push(x[i])});
