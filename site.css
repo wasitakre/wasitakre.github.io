@@ -383,3 +383,4 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 @media(max-width:699px){html[lang=en] .xs{grid-template-columns:minmax(0,140fr) minmax(0,178fr)}html[lang=en] :is(.xs,.srch) .qsel select{font-size:13px}}
 /* نافذة واتساب بلا عنوان: زر الإغلاق في صف صغير فوق القائمة */
 .wd .wp{margin-top:38px}.wd .wx{width:38px;height:38px;min-height:0}
+.wd:focus,.wd:focus-visible{outline:none}
