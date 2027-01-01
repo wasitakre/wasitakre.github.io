@@ -392,11 +392,11 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 .xh-k>canvas.lmp{position:absolute;top:0;inset-inline:0;pointer-events:none;-webkit-mask:none;mask:none;mix-blend-mode:screen}
 .xh-k>canvas.wlk{position:absolute;top:0;inset-inline:0;pointer-events:none;-webkit-mask:none;mask:none}
 
-.xh-k>.hn~h1{margin-top:12px}
+.xh-p.xh-k>h1{margin-top:12px}
 .xh-p.xh-k>:is(img,canvas):not(.fsh,.wlk,.lmp){-webkit-mask:linear-gradient(180deg,#000 93%,transparent 100%);mask:linear-gradient(180deg,#000 93%,transparent 100%)}
 /* الاسم يصغر مع الشاشات القصيرة */
 @media(min-width:901px){.xh-p.xh-k>:is(img,canvas){max-height:max(330px,calc(100vh - var(--hh,192px) - 40px))}}
-@media(min-width:901px) and (max-height:620px){.hn{padding-top:20px}.hn b{font-size:38px}.hn i{margin-block:4px}.hn span{font-size:19px}.hn em{margin-top:5px}.xh-k>.hn~h1{margin-top:6px;font-size:28px}}
+@media(min-width:901px) and (max-height:620px){.hn{padding-top:20px}.hn b{font-size:38px}.hn i{margin-block:4px}.hn span{font-size:19px}.hn em{margin-top:5px}.xh-p.xh-k>h1{margin-top:6px;font-size:28px}}
 /* صورة حامد بدل الأيقونة فوق «من نحن» في القائمة، والكلمات الأربع على سطر واحد */
 .h3 #mnav .nvp{display:block;flex:none;width:29px;height:25px;max-width:none;object-fit:contain;border:0;border-radius:0;background:none}
 .h3 #mnav a{justify-content:flex-end!important;padding-bottom:5px!important}
@@ -414,3 +414,11 @@ a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid
 /* الخلفية تحت صورة الواجهة أفتح، والزران أغمق منها قليلًا ليبرزا */
 .xh-b .xh-c a.btn.b-gold,.xh-b .xh-c a.btn.b-gold:active{background:#2c4457!important}
 @media(hover:hover){.xh-b .xh-c a.btn.b-gold:hover{background:#365268!important}}
+/* الاسم والصفة ورخصة فال في قسم «من نحن» بدل صورة الواجهة */
+.hn2{margin:16px 0 14px;text-align:center;line-height:1.5;color:#1f323f}
+.hn2 b{display:block;font-size:clamp(25px,3.2vw,34px);font-weight:700;line-height:1.4}
+.hn2 i{display:block;position:relative;width:190px;height:9px;margin:5px auto 7px;background:linear-gradient(90deg,transparent,#b98a2e 18%,#b98a2e 44%,transparent 44%,transparent 56%,#b98a2e 56%,#b98a2e 82%,transparent) center/100% 1.6px no-repeat}
+.hn2 i::before{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;background:#b98a2e;transform:translate(-50%,-50%) rotate(45deg)}
+.hn2 span{display:block;font-size:clamp(16px,2vw,20px);font-weight:600;color:#70500f}
+.hn2 em{display:block;margin-top:8px;font-style:normal;font-size:14px;font-weight:600;color:#70500f}
+@media(max-width:600px){html[lang=en] .hn2 b{font-size:23px}html[lang=en] .hn2 span{font-size:15px}}
