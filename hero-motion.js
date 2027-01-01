@@ -140,7 +140,7 @@ const gulls=base=>{const c=document.createElement('canvas');c.width=1980;c.heigh
   if(S>22){const e=pr(.31,-.05,.045+bob);g.fillStyle='#23272b';g.beginPath();g.arc(e[0],e[1],.013*S,0,7);g.fill()}
   paint(-1,false);g.restore()};
  return t=>{const dt=Math.min(.06,t-last);last=t;const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];/* أعلى حد للطيران: تحت الاسم والرخصة، مهما كان قص الصورة */
-  if(!(tk++%30)){const sc=Math.max(q.width/1320,q.height/594),h=document.querySelector('.hn');of=(m==='wide'?.72:.5)*Math.max(0,594-q.height/sc);ln=h?of+(h.getBoundingClientRect().bottom-q.top)/sc+38:0}
+  if(!(tk++%30)){const sc=Math.max(q.width/1320,q.height/594),h=document.querySelector('.hn');of=Math.max(0,(document.querySelector('.xh-b').getBoundingClientRect().top-q.top)/sc);ln=h?of+(h.getBoundingClientRect().bottom-q.top)/sc+38:0}
   if(m!==mode){mode=m;B=Array.from({length:z.n},(_,i)=>born(z,i,true))}
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1980,891);g.setTransform(1.5,0,0,1.5,0,0);
   B.forEach((b,i)=>{b.x+=b.d*b.v*dt;if(b.d>0?b.x>z.b+40:b.x<z.a-40)b=B[i]=born(z,i,false);
