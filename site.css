@@ -425,10 +425,10 @@ a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid
 @media(min-width:901px){.xh-b .xh-p.xh-k>:is(img,canvas){max-height:none;object-fit:fill}.xh-b .xh-p.xh-k{margin-top:calc(-1*clamp(0px,min(1160px,100vw - 40px)*.55 - (100vh - var(--hh,192px) - 110px),min(1160px,100vw - 40px)*.075))}}
 .xh-f{height:0;padding-top:27%;background:#d8cab0 url(img/hero-rail-2.webp) right top/194.44% auto no-repeat}
 @media(min-width:700px){.xh-f{padding-top:20%;background-size:100% auto}}
-@media(min-width:901px){.xh-f{padding-top:10%}}
+@media(min-width:901px){.xh-f{padding-top:7%}}
 /* العنوان والزران في المساحة البيضاء تحت الصورة، فوق «نرافقك بخبرةٍ وأمانة» */
 .xh .xh-t{width:auto;max-width:640px;margin:0 auto;padding:16px 12px 0}
 .xh-t h1{margin:0;text-align:center;color:#1f323f;font-size:min(calc((100vw - 60px)/11.5),40px);line-height:1.4;font-weight:700;white-space:nowrap}
 html[lang=en] .xh-t h1{font-size:min(calc((100vw - 60px)/14.5),38px)}
-.xh-t .xh-c{margin-top:12px}
-@media(min-width:901px){.xh .xh-t{display:flex;align-items:center;justify-content:center;gap:36px;max-width:none}.xh-t h1,html[lang=en] .xh-t h1{font-size:34px}.xh-t .xh-c{margin-top:0;width:400px}}
+.xh-t .xh-c{margin-top:6px}
+@media(min-width:901px){.xh .xh-t{max-width:460px;padding-top:8px}.xh-t h1,html[lang=en] .xh-t h1{font-size:34px}}
