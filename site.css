@@ -398,5 +398,7 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 .xh-k>.pf img{position:absolute;left:50%;top:15%;transform:translateX(-50%);box-sizing:border-box;width:57%;height:66%;max-width:none;object-fit:cover;object-position:50% 100%;border:calc(var(--d)*.012) solid #c39535;border-radius:50% 50% 5px 5px/43% 43% 5px 5px;background:#2a4254}
 .xh-k>.pf+h1{margin-top:12px}
 .xh-p.xh-k>:is(img,canvas):not(.fsh,.wlk,.lmp){-webkit-mask:linear-gradient(180deg,#000 93%,transparent 100%);mask:linear-gradient(180deg,#000 93%,transparent 100%)}
-@media(min-width:700px){.xh-k>.pf{--d:250px}}
-@media(min-width:901px){.xh-p.xh-k>:is(img,canvas){max-height:max(360px,calc(100vh - var(--hh,192px) - 40px))}}
+@media(min-width:700px){.xh-k>.pf{--d:clamp(148px,21vw,250px)}}
+/* الدائرة والاسم يصغران مع الشاشات القصيرة حتى لا تغطي الدائرة رقم الرخصة */
+@media(min-width:901px){.xh-k>.pf{--d:clamp(170px,min(24vw,calc((100vh - 232px)*.45)),250px)}.xh-p.xh-k>:is(img,canvas){max-height:max(330px,calc(100vh - var(--hh,192px) - 40px))}}
+@media(min-width:901px) and (max-height:620px){.hn{padding-top:20px}.hn b{font-size:38px}.hn i{margin-block:4px}.hn span{font-size:19px}.hn em{margin-top:5px}.xh-k>.pf+h1{margin-top:6px;font-size:28px}}

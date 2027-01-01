@@ -117,7 +117,7 @@ const gulls=base=>{const c=document.createElement('canvas');c.width=1980;c.heigh
  /* wide: الصورة كاملة، near: الجزء الأيمن الظاهر في الجوال */
  const P={wide:{a:-60,b:1120,n:8,s:[.62,1.6],y:[290,352],up:165},near:{a:610,b:1345,n:5,s:[.62,1.15],y:[238,284],up:0}};
  const N=12,CH=s=>.30*Math.pow(1-s,.55)*(1-.25*s)+.035*(1-s),LE=s=>.13+.13*Math.sin(Math.min(1,s/.48)*Math.PI/2)-Math.pow(Math.max(0,s-.42)/.58,1.5)*.46;
- let mode,B=[],last=0;
+ let mode,B=[],last=0,tk=0,of=0,ln=0;
  const born=(z,i,first)=>{const k=z.n>1?(i+.5)/z.n:.5,d=i%3===2?-1:1,s=mix(z.s[0],z.s[1],Math.pow(k,1.4))*R(.93,1.07);return {d,s,x:first?mix(z.a+80,z.b-80,((i*.618+.17)%1)):d>0?z.a-R(20,160):z.b+R(20,160),y:mix(z.y[1],z.y[0],((i*.382+.3)%1))+R(-14,14),v:R(21,27)*(.45+.55*s),yaw:R(.5,.85),ph:R(0,6.3),w:R(2.9,3.5)/Math.sqrt(s),f:Math.random()<.5?1:0,fa:.5,ft:R(.5,3),q:R(0,6.3),z:k}};
  const bird=(b,t)=>{const S=30*b.s,sl=Math.sin(t*.5+b.q),roll=.16*Math.sin(t*.43+b.q*1.7),pit=.05+.07*sl,E=.42,cy=Math.cos(b.yaw),sy=Math.sin(b.yaw),cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pit),sp=Math.sin(pit),cE=Math.cos(E),sE=Math.sin(E);
   /* x للأمام، y للجانب، z للأعلى */
@@ -139,14 +139,16 @@ const gulls=base=>{const c=document.createElement('canvas');c.width=1980;c.heigh
   const k0=pr(.35,0,.025+bob),k1=pr(.45,0,.005+bob);g.strokeStyle='#c98f3c';g.lineWidth=.032*S;g.beginPath();g.moveTo(k0[0],k0[1]);g.lineTo(k1[0],k1[1]);g.stroke();
   if(S>22){const e=pr(.31,-.05,.045+bob);g.fillStyle='#23272b';g.beginPath();g.arc(e[0],e[1],.013*S,0,7);g.fill()}
   paint(-1,false);g.restore()};
- return t=>{const dt=Math.min(.06,t-last);last=t;const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];if(m!==mode){mode=m;B=Array.from({length:z.n},(_,i)=>born(z,i,true))}
+ return t=>{const dt=Math.min(.06,t-last);last=t;const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];/* أعلى حد للطيران: تحت الاسم والرخصة، مهما كان قص الصورة */
+  if(!(tk++%30)){const sc=Math.max(q.width/1320,q.height/594),h=document.querySelector('.hn');of=(m==='wide'?.72:.5)*Math.max(0,594-q.height/sc);ln=h?of+(h.getBoundingClientRect().bottom-q.top)/sc+38:0}
+  if(m!==mode){mode=m;B=Array.from({length:z.n},(_,i)=>born(z,i,true))}
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1980,891);g.setTransform(1.5,0,0,1.5,0,0);
   B.forEach((b,i)=>{b.x+=b.d*b.v*dt;if(b.d>0?b.x>z.b+40:b.x<z.a-40)b=B[i]=born(z,i,false);
    /* رفرفة قصيرة ثم انسياب */
    b.ft-=dt;if(b.ft<0){b.f=1-b.f;b.ft=b.f?R(1.6,3.6):R(2,4.5)}b.fa+=(b.f-b.fa)*Math.min(1,dt*2.2);b.ph+=b.w*dt*mix(1.2,2.1,b.fa);
    /* يتلاشى قبل البرج حتى لا يمر فوقه */
    b.al=Math.max(0,Math.min(1,(1165-b.x)/55))*Math.min(1,t/1.2);/* يرتفع عند الأطراف وينزل تحت الاسم ورقم الرخصة */
-   {const k=Math.max(0,Math.min(1,(Math.abs(b.x-660)-250)/230));b.up=z.up*k*k*(3-2*k)*(.25+.75*Math.abs(Math.sin(b.q*3)))}if(b.al>.01)bird(b,t)})}};
+   {const k=Math.max(0,Math.min(1,(Math.abs(b.x-660)-250)/230));b.up=z.up*k*k*(3-2*k)*(.25+.75*Math.abs(Math.sin(b.q*3)));const Y=Math.max(b.y,ln+(b.y-z.y[0])*.35);b.up=Math.min(b.up,Math.max(0,Y-of-34))+b.y-Y}if(b.al>.01)bird(b,t)})}};
 const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=3')]);
  const c=document.createElement('canvas');c.width=1320;c.height=594;
  const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!g)return;
