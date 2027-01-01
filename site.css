@@ -405,3 +405,9 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 /* أزرار «المزيد» و«أرسل طلبك» و«اعرض عقارك»: كحلي مخفف بإطار وخط ذهبي مثل أيقونات التواصل */
 a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid #c49537!important;color:#f3d797!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
 @media(hover:hover){a.btn.b-gold:hover{background:#45627a!important}}
+/* قائمة اللغة أصغر قليلًا */
+.h3 .lg .lgp{width:184px;gap:6px;padding:8px;border-radius:14px}
+.h3 .lg .lgp a{min-height:44px;padding:0 11px;gap:9px;font-size:14px;border-radius:10px}
+.h3 .lg .lgp a img{width:27px;height:20px}
+.h3 .lg .lgp i{width:18px;height:18px}
+.h3 .lg .lgp a.on i{background:radial-gradient(circle,var(--gold) 0 4.5px,transparent 5.5px)}
