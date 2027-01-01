@@ -435,5 +435,6 @@ html[lang=en] .xh-t h1{font-size:min(calc((100vw - 60px)/14.5),38px)}
 .xh .xl{padding:4px 12px 0}
 .xh .xh-t2{padding-top:0;padding-bottom:22px}.xh-t2 .xh-c{margin-top:14px}
 @media(min-width:901px){.xh .xl{padding-top:0}.xh-t2 .xh-c{margin-top:8px}}
-/* على اللابتوب يتبع عرض الصورة ارتفاع الشاشة حتى يظهر العنوان والزران معها دون نزول */
-@media(min-width:901px){.xh{--w:max(700px,min(1160px,100vw - 40px,(100vh - 326px)/.445))}.xh-b{width:var(--w);margin-inline:auto}}
+/* الصورة بعرض الصفحة كاملًا بمحاذاة الشعار وقائمة اللغة */
+@media(min-width:901px){.xh{--w:min(1160px,100vw - 40px)}.xh .xh-t{padding-top:14px}}
+@media(min-width:901px){.xh .xh-t2{padding-top:0}}
