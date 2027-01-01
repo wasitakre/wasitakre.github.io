@@ -36,8 +36,6 @@ footer .lg{border-radius:20px}
 /* الصورة أصغر بالثلث طولًا وعرضًا، والعنوان تحتها مباشرة قرب الجملة، والشعار أعلى يمينها */
 .xh-p{position:relative;width:100%}
 .xh-p>:is(img,canvas){display:block;width:67%;height:auto;aspect-ratio:804/571;margin:0 auto;object-fit:cover;border-radius:20px}
-.xh-p h1{margin:18px 0 2px;text-align:center;color:#fff;font-size:min(calc((100vw - 60px)/13.4),42px);line-height:1.4;font-weight:700;white-space:nowrap}
-html[lang=en] .xh-p h1{font-size:min(calc((100vw - 60px)/16),38px)}
 .xh-t{max-width:640px;margin:0 auto;padding:4px 24px 76px;color:#fff;text-align:center}
 .xh-t p{margin:0;font-size:16.5px;line-height:1.8;text-wrap:balance}
 .xh-c{display:flex;gap:10px;margin-top:22px}.xh-c .btn{flex:1 1 0;padding:0 8px;font-size:15px;font-weight:700;white-space:nowrap}
@@ -134,18 +132,17 @@ footer{background:var(--navy);padding-bottom:56px}
 /* الواجهة: صورة الكورنيش تذوب في الكحلي، والنافورة في بلوك مستقل */
 .xh-b{padding-top:0}
 .xh-k>:is(img,canvas){width:100%;max-width:none!important;aspect-ratio:4/3.5;border-radius:0;object-position:100% center;-webkit-mask:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.12) 90%,transparent 100%)}
-.xh-k h1{position:relative;margin-top:-46px;text-shadow:0 2px 14px rgba(20,32,42,.75)}
 .ftn{max-width:984px;margin:0 auto;padding:8px 12px 0}
 .ftn-b{overflow:hidden;border-radius:28px;background:#22384a url(img/hero-waves.svg) center/100% 100% no-repeat;padding:20px}
 .ftn-b img{display:block;width:100%;max-width:643px;height:auto;margin:0 auto;border-radius:20px}
-@media(min-width:700px){.xh-k>:is(img,canvas){aspect-ratio:1320/594;object-position:center}.xh-k h1{margin-top:-84px}.ftn{max-width:1200px;padding:8px 20px 0}.ftn-b{padding:32px}}
+@media(min-width:700px){.xh-k>:is(img,canvas){aspect-ratio:1320/594;object-position:center}.ftn{max-width:1200px;padding:8px 20px 0}.ftn-b{padding:32px}}
 
 /* الشريط السفلي يظهر على الآيباد بالعرض أيضًا (أجهزة اللمس) */
 
 /* الشريط السفلي بامتداد الشاشة على الآيباد بالطول والعرض */
 
 /* الواجهة على الآيباد والشاشات الكبيرة: عنوان أصغر وزران أنحف بامتداد مربع البحث */
-@media(min-width:700px){.xh-k h1{font-size:32px;margin-top:-58px;margin-bottom:0}html[lang=en] .xh-k h1{font-size:30px}.xh-t{max-width:920px;width:calc(100% - 80px);padding:0 0 66px}.xh-t p{font-size:15px}.xh-c{gap:14px;margin-top:14px}.xh-c .btn{min-height:44px;padding-block:0}}
+@media(min-width:700px){.xh-t{max-width:920px;width:calc(100% - 80px);padding:0 0 66px}.xh-t p{font-size:15px}.xh-c{gap:14px;margin-top:14px}.xh-c .btn{min-height:44px;padding-block:0}}
 /* ترتيب البطاقة: السعر ثم الأيقونات ثم الاسم والموقع */
 .xg{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:30px 20px}
 .xc .im{aspect-ratio:16/10;border-radius:14px}.xc .p{font-size:22px}
@@ -394,11 +391,10 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 .xh-k>canvas.lmp{position:absolute;top:0;inset-inline:0;pointer-events:none;-webkit-mask:none;mask:none;mix-blend-mode:screen}
 .xh-k>canvas.wlk{position:absolute;top:0;inset-inline:0;pointer-events:none;-webkit-mask:none;mask:none}
 
-.xh-p.xh-k>h1{margin-top:12px}
 .xh-p.xh-k>:is(img,canvas):not(.fsh,.wlk,.lmp){-webkit-mask:none;mask:none}
 /* الاسم يصغر مع الشاشات القصيرة */
 @media(min-width:901px){.xh-p.xh-k>:is(img,canvas){max-height:max(300px,calc(100vh - var(--hh,192px) - 78px))}}
-@media(min-width:901px) and (max-height:620px){.hn{padding-top:20px}.hn b{font-size:38px}.hn i{margin-block:4px}.hn span{font-size:19px}.hn em{margin-top:5px}.xh-p.xh-k>h1{margin-top:6px;font-size:28px}}
+@media(min-width:901px) and (max-height:620px){.hn{padding-top:20px}.hn b{font-size:38px}.hn i{margin-block:4px}.hn span{font-size:19px}.hn em{margin-top:5px}}
 /* صورة حامد بدل الأيقونة فوق «من نحن» في القائمة، والكلمات الأربع على سطر واحد */
 .h3 #mnav .nvp{display:block;flex:none;width:29px;height:25px;max-width:none;object-fit:contain;border:0;border-radius:0;background:none}
 .h3 #mnav a{justify-content:flex-end!important;padding-bottom:5px!important}
@@ -414,8 +410,8 @@ a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid
 .h3 .lg .lgp i{width:18px;height:18px}
 .h3 .lg .lgp a.on i{background:radial-gradient(circle,var(--gold) 0 4.5px,transparent 5.5px)}
 /* الخلفية تحت صورة الواجهة أفتح، والزران أغمق منها قليلًا ليبرزا */
-.xh-b .xh-c a.btn.b-gold,.xh-b .xh-c a.btn.b-gold:active{background:#2c4457!important}
-@media(hover:hover){.xh-b .xh-c a.btn.b-gold:hover{background:#365268!important}}
+.xh-t .xh-c a.btn.b-gold,.xh-t .xh-c a.btn.b-gold:active{background:#2c4457!important}
+@media(hover:hover){.xh-t .xh-c a.btn.b-gold:hover{background:#365268!important}}
 /* الاسم والصفة ورخصة فال في قسم «من نحن» بدل صورة الواجهة */
 .hn2{margin:16px 0 14px;text-align:center;line-height:1.5;color:#1f323f}
 .hn2 b{display:block;font-size:clamp(25px,3.2vw,34px);font-weight:700;line-height:1.4}
@@ -424,9 +420,15 @@ a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid
 .hn2 span{display:block;font-size:clamp(16px,2vw,20px);font-weight:600;color:#70500f}
 .hn2 em{display:block;margin-top:8px;font-style:normal;font-size:14px;font-weight:600;color:#70500f}
 @media(max-width:600px){html[lang=en] .hn2 b{font-size:23px}html[lang=en] .hn2 span{font-size:15px}}
-/* شبك الكورنيش يكمل تحت الصورة حتى آخر اليسار، ثم الممشى خلف العنوان والأزرار. hero-rail-2.webp امتداد الصورة من سطرها الأخير بالمقياس نفسه */
-.xh-b .xh-p.xh-k>h1{position:relative;margin-top:60px;color:#1f323f;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-.xh-b .xh-p.xh-k>h1::before{content:'';position:absolute;z-index:-1;top:-60px;inset-inline:0;height:520px;background:#d8cab0 url(img/hero-rail-2.webp) right top/194.44% auto no-repeat;pointer-events:none}
-@media(min-width:700px){.xh-b .xh-p.xh-k>h1{margin-top:clamp(56px,6.4vw,72px);padding:0 3% 0 50%}.xh-b .xh-p.xh-k>h1::before{top:calc(clamp(56px,6.4vw,72px)*-1);background-size:100% auto}.xh-b .xh-t{width:47%;max-width:none;margin:0 3% 0 auto;padding-bottom:40px}}
+/* شبك الكورنيش يكمل تحت الصورة حتى آخر اليسار، ثم أرضية الممشى. hero-rail-2.webp امتداد الصورة من سطرها الأخير بالمقياس نفسه */
 /* على الشاشات الواسعة يُقص الزائد من السماء برفع الصورة داخل الإطار، لا بـ object-fit، حتى تبقى لوحات الحركة والشبك على المقياس نفسه */
-@media(min-width:901px){.xh-b .xh-p.xh-k>:is(img,canvas){max-height:none;object-fit:fill}.xh-b .xh-p.xh-k{margin-top:calc(-1*max(0px,min(1160px,100vw - 40px)*.45 - max(300px,100vh - var(--hh,192px) - 78px)))}}
+@media(min-width:901px){.xh-b .xh-p.xh-k>:is(img,canvas){max-height:none;object-fit:fill}.xh-b .xh-p.xh-k{margin-top:calc(-1*clamp(0px,min(1160px,100vw - 40px)*.55 - (100vh - var(--hh,192px) - 110px),min(1160px,100vw - 40px)*.075))}}
+.xh-f{height:0;padding-top:27%;background:#d8cab0 url(img/hero-rail-2.webp) right top/194.44% auto no-repeat}
+@media(min-width:700px){.xh-f{padding-top:20%;background-size:100% auto}}
+@media(min-width:901px){.xh-f{padding-top:10%}}
+/* العنوان والزران في المساحة البيضاء تحت الصورة، فوق «نرافقك بخبرةٍ وأمانة» */
+.xh .xh-t{width:auto;max-width:640px;margin:0 auto;padding:16px 12px 0}
+.xh-t h1{margin:0;text-align:center;color:#1f323f;font-size:min(calc((100vw - 60px)/11.5),40px);line-height:1.4;font-weight:700;white-space:nowrap}
+html[lang=en] .xh-t h1{font-size:min(calc((100vw - 60px)/14.5),38px)}
+.xh-t .xh-c{margin-top:12px}
+@media(min-width:901px){.xh .xh-t{display:flex;align-items:center;justify-content:center;gap:36px;max-width:none}.xh-t h1,html[lang=en] .xh-t h1{font-size:34px}.xh-t .xh-c{margin-top:0;width:400px}}
