@@ -438,3 +438,4 @@ html[lang=en] .xh-t h1{font-size:min(calc((100vw - 60px)/14.5),38px)}
 /* الصورة بعرض الصفحة كاملًا بمحاذاة الشعار وقائمة اللغة */
 @media(min-width:901px){.xh{--w:min(1160px,100vw - 40px)}.xh .xh-t{padding-top:14px}}
 @media(min-width:901px){.xh .xh-t2{padding-top:0}}
+section.me#about .hn2{margin-top:6px}
