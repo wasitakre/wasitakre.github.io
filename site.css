@@ -439,3 +439,6 @@ html[lang=en] .xh-t h1{font-size:min(calc((100vw - 60px)/14.5),38px)}
 @media(min-width:901px){.xh{--w:min(1160px,100vw - 40px)}.xh .xh-t{padding-top:14px}}
 @media(min-width:901px){.xh .xh-t2{padding-top:0}}
 section.me#about .hn2{margin-top:6px}
+/* مسافات أوسع بين الصورة والعنوان والعبارة والزرين على الشاشات الواسعة */
+@media(min-width:700px){.xh .xh-t{padding-top:28px}.xh .xl{padding-top:8px}.xh .xh-t2{padding-top:0;padding-bottom:36px}.xh-t2 .xh-c{margin-top:22px}}
+@media(min-width:901px){.xh .xh-t:not(.xh-t2){max-width:640px}}
