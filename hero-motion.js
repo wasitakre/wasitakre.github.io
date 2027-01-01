@@ -112,6 +112,41 @@ const lamp=base=>{const c=document.createElement('canvas');c.width=1320;c.height
   ...base2.map(([x,y],i)=>({t:1.6+i*.09,f:a=>{const k=.55+(x-820)/700;G(x,y-1,15*k,8*k,.5*a);G(x,y+5*k,17*k,9*k,.3*a);G(x,y-1,2.6*k,2.2*k,1*a,'255,240,208')}})),
   ...deck.map(([x,y],i)=>({t:1.5+i*.08,f:a=>{G(x,y,10,5.5,.46*a);G(x,y+4.5,12,7,.24*a);G(x,y,1.8,1.6,1*a,'255,240,208');if(x>545&&x<745)G(x,494,3.2,13,.2*a)}}))];
  let done=false;return t=>{if(done)return;g.clearRect(0,0,1320,594);let all=true;for(const j of J){const a=Math.max(0,Math.min(1,(t-j.t)/.7));if(a<1)all=false;if(a)j.f(a)}done=all}};
+/* النوارس: سرب صغير يطير فوق البحر، يرفرف ثم ينساب. كل طائر مجسّم بسيط يُسقط على الصورة، فتتغير أجنحته مع الميل والاتجاه */
+const gulls=base=>{const c=document.createElement('canvas');c.width=1980;c.height=891;c.className='fsh';c.setAttribute('aria-hidden','true');base.after(c);const g=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),mix=(a,b,k)=>a+(b-a)*k;
+ /* wide: الصورة كاملة، near: الجزء الأيمن الظاهر في الجوال */
+ const P={wide:{a:-60,b:1120,n:8,s:[.62,1.6],y:[290,352],up:165},near:{a:610,b:1345,n:5,s:[.62,1.15],y:[238,284],up:0}};
+ const N=12,CH=s=>.30*Math.pow(1-s,.55)*(1-.25*s)+.035*(1-s),LE=s=>.13+.13*Math.sin(Math.min(1,s/.48)*Math.PI/2)-Math.pow(Math.max(0,s-.42)/.58,1.5)*.46;
+ let mode,B=[],last=0;
+ const born=(z,i,first)=>{const k=z.n>1?(i+.5)/z.n:.5,d=i%3===2?-1:1,s=mix(z.s[0],z.s[1],Math.pow(k,1.4))*R(.93,1.07);return {d,s,x:first?mix(z.a+80,z.b-80,((i*.618+.17)%1)):d>0?z.a-R(20,160):z.b+R(20,160),y:mix(z.y[1],z.y[0],((i*.382+.3)%1))+R(-14,14),v:R(21,27)*(.45+.55*s),yaw:R(.5,.85),ph:R(0,6.3),w:R(2.9,3.5)/Math.sqrt(s),f:Math.random()<.5?1:0,fa:.5,ft:R(.5,3),q:R(0,6.3),z:k}};
+ const bird=(b,t)=>{const S=30*b.s,sl=Math.sin(t*.5+b.q),roll=.16*Math.sin(t*.43+b.q*1.7),pit=.05+.07*sl,E=.42,cy=Math.cos(b.yaw),sy=Math.sin(b.yaw),cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pit),sp=Math.sin(pit),cE=Math.cos(E),sE=Math.sin(E);
+  /* x للأمام، y للجانب، z للأعلى */
+  const pr=(x,y,z)=>{let Y=y*cr-z*sr,Z=y*sr+z*cr,X=x*cp-Z*sp;Z=x*sp+Z*cp;const u=X*cy-Y*sy,w=X*sy+Y*cy;return [u*b.d*S,-(Z*cE+w*sE)*S]};
+  const fl=b.fa,a1=mix(.16,.1+.62*Math.sin(b.ph),fl),a2=mix(-.12,-.1+.55*Math.sin(b.ph-.95),fl),bob=-fl*Math.sin(b.ph)*.05;
+  const wing=q=>{const L=[],T=[];let y=.05,z=.03+bob;for(let i=0;i<=N;i++){const s=i/N;if(i){const a=mix(a1,a2,Math.max(0,Math.min(1,(s-.28)/.3)));y+=Math.cos(a)/N;z+=Math.sin(a)/N}const l=LE(s);L.push(pr(l,q*y,z));T.push(pr(l-CH(s),q*y,z-.012))}return {L,T}};
+  const path=(W,i0)=>{g.beginPath();W.L.forEach((p,i)=>{if(i>=i0)i===i0?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1])});for(let i=N;i>=i0;i--)g.lineTo(W.T[i][0],W.T[i][1]);g.closePath()};
+  const paint=(q,far)=>{const W=wing(q),r=W.L[0],e=W.L[N],G=g.createLinearGradient(r[0],r[1],e[0],e[1]);G.addColorStop(0,far?'#a9adb2':'#dcdbd8');G.addColorStop(.6,far?'#979ca3':'#c6c8ca');G.addColorStop(1,far?'#7f858d':'#a2a7ad');g.fillStyle=G;path(W,0);g.fill();
+   /* طرف الجناح الأسود وحافة خلفية فاتحة */
+   g.fillStyle='#2b3036';path(W,N-3);g.fill();g.strokeStyle=far?'rgba(214,214,212,.5)':'rgba(244,240,234,.75)';g.lineWidth=.022*S;g.beginPath();W.T.slice(0,N-2).forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+   g.strokeStyle='rgba(84,92,101,.55)';g.lineWidth=.02*S;g.beginPath();W.L.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()};
+  g.save();g.translate(b.x,b.y+sl*7*b.s-b.up);g.lineJoin=g.lineCap='round';g.globalAlpha=b.al*mix(.82,1,b.z);
+  paint(1,true);
+  /* الذيل ثم الجسم ثم الرأس والمنقار */
+  g.fillStyle='#d4d3d0';g.beginPath();[[-.26,.035],[-.5,.1],[-.52,0],[-.5,-.1],[-.26,-.035]].forEach((p,i)=>{const e=pr(p[0],p[1],bob);i?g.lineTo(e[0],e[1]):g.moveTo(e[0],e[1])});g.closePath();g.fill();
+  const el=(x,z,rx,rz,f)=>{const m=pr(x,0,z+bob),n=pr(x+.1,0,z+bob);g.fillStyle=f;g.beginPath();g.ellipse(m[0],m[1],Math.max(rz,rx*Math.hypot(n[0]-m[0],n[1]-m[1])/(.1*S))*S,rz*S,Math.atan2((n[1]-m[1]),(n[0]-m[0])),0,7);g.fill()};
+  const t0=pr(0,0,.1+bob),t1=pr(0,0,-.1+bob),G=g.createLinearGradient(0,t0[1],0,t1[1]);G.addColorStop(0,'#f1eeea');G.addColorStop(.55,'#dddad6');G.addColorStop(1,'#a8a7a8');
+  el(-.02,0,.33,.085,G);el(.27,.03,.1,.066,'#ece9e5');
+  const k0=pr(.35,0,.025+bob),k1=pr(.45,0,.005+bob);g.strokeStyle='#c98f3c';g.lineWidth=.032*S;g.beginPath();g.moveTo(k0[0],k0[1]);g.lineTo(k1[0],k1[1]);g.stroke();
+  if(S>22){const e=pr(.31,-.05,.045+bob);g.fillStyle='#23272b';g.beginPath();g.arc(e[0],e[1],.013*S,0,7);g.fill()}
+  paint(-1,false);g.restore()};
+ return t=>{const dt=Math.min(.06,t-last);last=t;const q=c.getBoundingClientRect(),m=q.width/q.height<1.6?'near':'wide',z=P[m];if(m!==mode){mode=m;B=Array.from({length:z.n},(_,i)=>born(z,i,true))}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1980,891);g.setTransform(1.5,0,0,1.5,0,0);
+  B.forEach((b,i)=>{b.x+=b.d*b.v*dt;if(b.d>0?b.x>z.b+40:b.x<z.a-40)b=B[i]=born(z,i,false);
+   /* رفرفة قصيرة ثم انسياب */
+   b.ft-=dt;if(b.ft<0){b.f=1-b.f;b.ft=b.f?R(1.6,3.6):R(2,4.5)}b.fa+=(b.f-b.fa)*Math.min(1,dt*2.2);b.ph+=b.w*dt*mix(1.2,2.1,b.fa);
+   /* يتلاشى قبل البرج حتى لا يمر فوقه */
+   b.al=Math.max(0,Math.min(1,(1165-b.x)/55))*Math.min(1,t/1.2);/* يرتفع عند الأطراف وينزل تحت الاسم ورقم الرخصة */
+   {const k=Math.max(0,Math.min(1,(Math.abs(b.x-660)-250)/230));b.up=z.up*k*k*(3-2*k)*(.25+.75*Math.abs(Math.sin(b.q*3)))}if(b.al>.01)bird(b,t)})}};
 const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),load('img/hero-motion.png?v=3')]);
  const c=document.createElement('canvas');c.width=1320;c.height=594;
  const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});if(!g)return;
@@ -122,9 +157,9 @@ const go=async()=>{const [A,B]=await Promise.all([load(im.currentSrc||im.src),lo
  [[A,'I'],[B,'M']].forEach(([x,n],i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const q of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);for(const q of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,x);g.uniform1i(g.getUniformLocation(P,n),i)});
  const T=g.getUniformLocation(P,'t');let time=0,last=0,on=false,dead=false;
  const draw=()=>{g.uniform1f(T,time);g.drawArrays(g.TRIANGLES,0,3)};
- const tick=n=>{if(!on||dead)return;requestAnimationFrame(tick);const d=n-last;if(d<30)return;last=n;time+=Math.min(d,60)/1000;draw();ppl(time);lit(time);fish(time)};
+ const tick=n=>{if(!on||dead)return;requestAnimationFrame(tick);const d=n-last;if(d<30)return;last=n;time+=Math.min(d,60)/1000;draw();ppl(time);lit(time);fish(time);fly(time)};
  c.setAttribute('role','img');c.setAttribute('aria-label',im.alt);
  c.addEventListener('webglcontextlost',()=>{dead=true;c.remove();document.querySelectorAll('.fsh,.wlk,.lmp').forEach(x=>x.remove());im.hidden=false;im.style.display=''});
- draw();im.after(c);im.style.display='none';const fish=pond(c),ppl=walk(c),lit=lamp(document.querySelector('.wlk'));
+ draw();im.after(c);im.style.display='none';const fish=pond(c),ppl=walk(c),lit=lamp(document.querySelector('.wlk')),fly=gulls(c);
  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(c)};
 const run=()=>go().catch(()=>{});document.readyState==='complete'?run():addEventListener('load',run)})();
