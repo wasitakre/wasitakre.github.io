@@ -402,3 +402,6 @@ html footer.fh>p{order:6;flex:0 0 100%;margin-top:-6px}html footer.fh>p.flic{ord
 .h3 #mnav a{justify-content:flex-end!important;padding-bottom:5px!important}
 @media all{.h3 #mnav a{min-height:62px}}
 @media(min-width:700px){.h3 #mnav .nvp{width:33px;height:28px}.h3 #mnav a{min-height:68px!important}}
+/* أزرار «المزيد» و«أرسل طلبك» و«اعرض عقارك»: كحلي مخفف بإطار وخط ذهبي مثل أيقونات التواصل */
+a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid #c49537!important;color:#f3d797!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+@media(hover:hover){a.btn.b-gold:hover{background:#45627a!important}}
