@@ -456,3 +456,5 @@ html[lang=en] .xr-t h1{font-size:clamp(17px,5.2vw,32px)}html[lang=en] .xr-t p{fo
 .xh-b+.xh-t2{padding-top:16px!important}
 @media(min-width:700px){.xr-t{top:5%}.xr-t h1{font-size:36px}.xr-t p{font-size:22px}html[lang=en] .xr-t h1{font-size:32px}html[lang=en] .xr-t p{font-size:19px}}
 @media(min-width:901px){.xr img{height:clamp(450px,calc(100vh - 290px),600px);object-position:50% 20%}.xr-t{top:10%;left:6%}.xr-t p{font-size:21px}html[lang=en] .xr-t{left:5%}html[lang=en] .xr-t h1{font-size:30px}html[lang=en] .xr-t p{font-size:17.5px}}
+/* الجوال: الكتابة في منتصف الصورة، والسطران بعرض متقارب */
+@media(max-width:699.98px){.xr-t{left:0;right:0;top:3.2%}.xr-t h1{font-size:clamp(20px,6.6vw,40px);line-height:1.35}html[lang=en] .xr-t h1{font-size:clamp(17px,5.5vw,34px)}}
