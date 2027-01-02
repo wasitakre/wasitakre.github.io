@@ -445,3 +445,14 @@ section.me#about .hn2{margin-top:6px}
 
 /* الجوال: الصورة كاملة (الشمس والنخيل والبرج) وأقصر، مثل اللابتوب */
 @media(max-width:699.98px){.xh-p.xh-k>:is(img,canvas){aspect-ratio:1320/594;object-position:50% 50%}.xh-f{padding-top:20%;background-size:100% auto}}
+
+/* الواجهة: صورة الصخور، والعنوان ثم العبارة سطران فقط أعلى يسار السماء على كل الأجهزة */
+.xh .xr{position:relative;line-height:1.6}.xr img{display:block;width:100%;height:auto;object-fit:cover}
+.xr-t{position:absolute;top:3.5%;left:4%;text-align:center;color:#1b2c39}
+.xr-t h1,.xr-t p{margin:0;color:inherit;white-space:nowrap}
+.xr-t h1{font-size:clamp(19px,5.9vw,34px);line-height:1.45;font-weight:700}
+.xr-t p{font-size:clamp(12.5px,3.75vw,22px);line-height:1.6;font-weight:600}
+html[lang=en] .xr-t h1{font-size:clamp(17px,5.2vw,32px)}html[lang=en] .xr-t p{font-size:clamp(11.5px,3.3vw,20px)}
+.xh-b+.xh-t2{padding-top:16px!important}
+@media(min-width:700px){.xr-t{top:5%}.xr-t h1{font-size:36px}.xr-t p{font-size:22px}html[lang=en] .xr-t h1{font-size:32px}html[lang=en] .xr-t p{font-size:19px}}
+@media(min-width:901px){.xr img{height:clamp(450px,calc(100vh - 290px),600px);object-position:50% 20%}.xr-t{top:10%;left:6%}.xr-t p{font-size:21px}html[lang=en] .xr-t{left:5%}html[lang=en] .xr-t h1{font-size:30px}html[lang=en] .xr-t p{font-size:17.5px}}
