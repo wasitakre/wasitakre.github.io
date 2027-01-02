@@ -423,7 +423,7 @@ a.btn.b-gold,a.btn.b-gold:active{background:#3a5468!important;border:1.5px solid
 /* شبك الكورنيش يكمل تحت الصورة حتى آخر اليسار، ثم أرضية الممشى. hero-rail-2.webp امتداد الصورة من سطرها الأخير بالمقياس نفسه */
 /* على الشاشات الواسعة يُقص الزائد من السماء برفع الصورة داخل الإطار، لا بـ object-fit، حتى تبقى لوحات الحركة والشبك على المقياس نفسه */
 @media(min-width:901px){.xh-b .xh-p.xh-k>:is(img,canvas){max-height:none;object-fit:fill}.xh-b .xh-p.xh-k{margin-top:calc(-1*clamp(0px,var(--w)*.55 - (100vh - var(--hh,192px) - 110px),var(--w)*.075))}}
-.xh-f{height:0;padding-top:27%;background:#d8cab0 url(img/hero-rail-2.webp) right top/194.44% auto no-repeat}
+.xh-f{height:0;padding-top:27%;background:#d8cab0 url(img/hero-rail-3.webp) right top/194.44% auto no-repeat}
 @media(min-width:700px){.xh-f{padding-top:20%;background-size:100% auto}}
 @media(min-width:901px){.xh-f{padding-top:7%}}
 /* العنوان والزران في المساحة البيضاء تحت الصورة: العنوان، ثم «نرافقك بخبرةٍ وأمانة»، ثم الزران */
@@ -442,3 +442,6 @@ section.me#about .hn2{margin-top:6px}
 /* مسافات أوسع بين الصورة والعنوان والعبارة والزرين على الشاشات الواسعة */
 @media(min-width:700px){.xh .xh-t{padding-top:28px}.xh .xl{padding-top:8px}.xh .xh-t2{padding-top:0;padding-bottom:36px}.xh-t2 .xh-c{margin-top:22px}}
 @media(min-width:901px){.xh .xh-t:not(.xh-t2){max-width:640px}}
+
+/* الجوال: الصورة كاملة (الشمس والنخيل والبرج) وأقصر، مثل اللابتوب */
+@media(max-width:699.98px){.xh-p.xh-k>:is(img,canvas){aspect-ratio:1320/594;object-position:50% 50%}.xh-f{padding-top:20%;background-size:100% auto}}

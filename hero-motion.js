@@ -4,7 +4,7 @@ const VS='attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5
 const FS=`precision highp float;varying vec2 u;uniform sampler2D I,M;uniform float t;
 const vec2 Z=vec2(1320.,594.);
 vec3 px(vec2 p){return texture2D(I,p/Z).rgb;}
-void main(){vec2 p=u*Z,o=vec2(0.);vec3 m=texture2D(M,u).rgb;vec3 c;
+void main(){vec2 p=u*Z,o=vec2(0.);vec3 m=texture2D(M,u).rgb;m.r*=clamp((594.-p.y)/45.,0.,1.);vec3 c;
  if(m.g>.004){float g=.72+.28*sin(t*.6-p.x*.006);
   o.x+=m.g*g*(7.2*sin(t*1.45-p.x*.012)+2.2*sin(t*3.1+p.x*.08+p.y*.03));
   o.y+=m.g*g*(2.*sin(t*2.4+p.x*.10)+.7*sin(t*3.7-p.y*.05+p.x*.05));}
